@@ -1,0 +1,4310 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UNISEMA | Portal UAS</title>
+
+  <!-- CSS: tampilan portal -->
+  <style>
+    :root {
+      --sky: #95d2ff;
+      --baby: #c5e7ff;
+      --butter: #fff3c7;
+      --green: #c4eeac;
+      --ink: #243b4a;
+      --muted: #6b7880;
+      --line: #dce4e7;
+      --surface: #f4f9fa
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      background: #fff
+    }
+
+    body {
+      margin: 8px auto;
+      max-width: 420px;
+      min-height: calc(100dvh - 16px);
+      font: 14px/1.45 Arial,sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative
+    }
+
+    body[data-role=login] {
+      background: white;
+      max-width: 400px
+    }
+
+    header {
+      height: 60px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 4
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .brand:before {
+      content: "U";
+      background: var(--sky);
+      border-radius: 7px;
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      font-family: Georgia,serif;
+      font-size: 18px
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: #577080
+    }
+
+    header .eyebrow,footer,.profile,aside>.eyebrow,body[data-role=login] header {
+      display: none
+    }
+
+    #top .tag {
+      background: none;
+      padding: 0;
+      font-size: 10px;
+      color: #577080
+    }
+
+    #logout {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      padding: 0;
+      font-size: 17px
+    }
+
+    .shell {
+      min-height: calc(100dvh - 78px)
+    }
+
+    main {
+      padding: 14px 15px 88px;
+      min-width: 0
+    }
+
+    aside {
+      position: fixed;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100% - 2px),418px);
+      display: flex;
+      background: white;
+      border-top: 1px solid #e6edf0;
+      padding: 8px 7px;
+      gap: 4px;
+      z-index: 5;
+      border-radius: 0 0 19px 19px
+    }
+
+    .nav {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 4px;
+      font-size: 9px;
+      line-height: 1.15;
+      background: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 8px 2px;
+      min-height: 49px;
+      font-weight: 400
+    }
+
+    .nav.active {
+      background: #e0f2fd
+    }
+
+    .nav-icon {
+      display: block;
+      width: 18px;
+      height: 18px
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    h1,h2,h3,p {
+      margin: 0
+    }
+
+    h1 {
+      font-size: 23px;
+      line-height: 1.2;
+      font-weight: 600
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 17px 0 8px
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    small,.muted {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    p.muted,.page-heading p {
+      font-size: 12px;
+      margin: 7px 0 0
+    }
+
+    .page-heading {
+      margin-bottom: 12px
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px
+    }
+
+    .full {
+      width: 100%
+    }
+
+    button,input,select,textarea {
+      font: inherit;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer;
+      background: var(--sky);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 500
+    }
+
+    button.secondary {
+      background: white;
+      border-color: var(--line)
+    }
+
+    button:disabled {
+      background: #eff3f5;
+      color: #596a73;
+      cursor: not-allowed
+    }
+
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+      outline: 2px solid #4182a8;
+      outline-offset: 2px
+    }
+
+    input:not([type=radio]),select,textarea {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 9px 12px;
+      width: 100%;
+      min-width: 0
+    }
+
+    textarea {
+      border-radius: 5px;
+      resize: vertical;
+      min-height: 61px
+    }
+
+    label {
+      display: block;
+      font-size: 12px
+    }
+
+    label.field {
+      margin: 12px 0
+    }
+
+    label.field input:not([type=radio]),label.field select,label.field textarea {
+      margin-top: 6px
+    }
+
+    .radio-line {
+      display: flex;
+      gap: 15px
+    }
+
+    .radio-line label {
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    input[type=radio] {
+      accent-color: #263b48
+    }
+
+    .card,.sim-record,.sim-course,.calendar-card,.result-card,.progress-panel,.recent-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 13px;
+      margin: 9px 0;
+      min-width: 0
+    }
+
+    .empty {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      padding: 18px
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 600;
+      border-radius: 8px;
+      background: #edf0f2;
+      padding: 3px 7px;
+      white-space: nowrap
+    }
+
+    .tag.green {
+      background: #e1f6e3;
+      color: #398452
+    }
+
+    .tag.blue {
+      background: var(--baby)
+    }
+
+    .admin-greeting {
+      background: linear-gradient(105deg,#edf7fc,#c5e7ff);
+      padding: 18px;
+      border-radius: 11px;
+      margin: 0 0 15px;
+      min-height: 130px
+    }
+
+    .admin-greeting h1 {
+      font: normal 32px/1.2 Georgia,serif;
+      margin: 8px 0
+    }
+
+    .admin-greeting p {
+      font-size: 12px;
+      color: #627783
+    }
+
+    .section-heading h2 {
+      margin: 0
+    }
+
+    .section-heading {
+      margin: 14px 0 9px
+    }
+
+    .admin-metrics {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 5px
+    }
+
+    .metric {
+      background: var(--baby);
+      padding: 10px 7px;
+      text-align: left;
+      display: grid;
+      gap: 4px;
+      min-height: 68px;
+      border-radius: 10px
+    }
+
+    .metric:nth-child(2) {
+      background: var(--butter)
+    }
+
+    .metric:nth-child(3) {
+      background: var(--green)
+    }
+
+    .metric:nth-child(4) {
+      background: #e4edf5
+    }
+
+    .metric> .metric-icon {
+      display: none
+    }
+
+    .metric strong {
+      font-size: 20px;
+      font-weight: 500
+    }
+
+    .metric small {
+      font-size: 9px
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 7px
+    }
+
+    .module-grid button {
+      background: white;
+      border: 1px solid var(--line);
+      min-height: 77px;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 6px;
+      padding: 8px 2px
+    }
+
+    .module-grid b {
+      font-size: 10px;
+      font-weight: 500
+    }
+
+    .metric-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--baby);
+      padding: 8px;
+      display: grid;
+      place-items: center;
+      flex: none
+    }
+
+    .module-grid button:nth-child(3n+2) .metric-icon {
+      background: var(--butter)
+    }
+
+    .module-grid button:nth-child(3n) .metric-icon {
+      background: #e4f5df
+    }
+
+    .recent-card .row {
+      justify-content: flex-start;
+      padding: 10px 0
+    }
+
+    .recent-card .row+.row {
+      border-top: 1px solid var(--line)
+    }
+
+    .recent-card .metric-icon {
+      display: none
+    }
+
+    .recent-card b,.recent-card small {
+      display: block
+    }
+
+    .recent-card b {
+      font-size: 12px
+    }
+
+    .recent-heading button {
+      font-size: 10px;
+      padding: 4px;
+      border: 0;
+      background: transparent
+    }
+
+    .grouped-menu {
+      display: grid;
+      gap: 11px
+    }
+
+    .grouped-menu button {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      text-align: left;
+      background: white;
+      border: 1px solid var(--line);
+      padding: 12px
+    }
+
+    .grouped-menu button b {
+      font-size: 13px;
+      font-weight: 500
+    }
+
+    .grouped-menu .arrow {
+      margin-left: auto;
+      font-size: 21px
+    }
+
+    .back-home {
+      background: transparent!important;
+      padding: 0;
+      margin: 0 0 12px;
+      color: #657f91;
+      font-size: 10px
+    }
+
+    .sim-record,.sim-course {
+      display: grid;
+      gap: 8px
+    }
+
+    .sim-record>b,.sim-course>b,.course-title b,.identity-name {
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .sim-record-foot {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .sim-record-foot>div {
+      flex: 1;
+      display: grid;
+      font-size: 11px
+    }
+
+    .sim-record-foot button {
+      font-size: 11px;
+      padding: 5px 8px;
+      border-radius: 20px
+    }
+
+    .filter {
+      display: flex;
+      gap: 6px;
+      margin: 9px 0
+    }
+
+    .filter select {
+      font-size: 11px
+    }
+
+    .catalog-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    .catalog-summary>div {
+      background: var(--baby);
+      border-radius: 9px;
+      padding: 12px;
+      display: grid;
+      gap: 8px
+    }
+
+    .catalog-summary>div+div {
+      background: var(--green)
+    }
+
+    .catalog-summary strong {
+      font-size: 22px
+    }
+
+    .course-title {
+      flex: 1;
+      display: grid;
+      gap: 3px
+    }
+
+    .sim-course .row:first-child {
+      justify-content: flex-start
+    }
+
+    .sim-course>.row:nth-child(2) {
+      justify-content: space-between
+    }
+
+    .sim-course button.secondary {
+      background: #eff4f7;
+      border: 0
+    }
+
+    .progress-track,.course-progress {
+      height: 7px;
+      border-radius: 10px;
+      background: #e8eff1;
+      overflow: hidden
+    }
+
+    .progress-track i,.course-progress i {
+      display: block;
+      height: 100%;
+      background: #95d2ff
+    }
+
+    .progress-panel .progress-track i {
+      background: #7dc79d
+    }
+
+    .progress-panel h2 {
+      margin: 0
+    }
+
+    .progress-panel p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 6px 0
+    }
+
+    .last-result {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      text-align: left;
+      background: var(--butter);
+      padding: 14px;
+      gap: 8px
+    }
+
+    .last-result span {
+      display: grid;
+      flex: 1
+    }
+
+    .last-result strong {
+      font-size: 23px
+    }
+
+    .calendar-card {
+      display: grid;
+      gap: 10px
+    }
+
+    .calendar-controls {
+      display: flex;
+      gap: 4px
+    }
+
+    .calendar-controls button {
+      padding: 3px 7px
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7,1fr);
+      gap: 4px;
+      text-align: center
+    }
+
+    .week-grid span {
+      background: #f4f7f8;
+      border-radius: 6px;
+      padding: 8px 0;
+      font-weight: 600
+    }
+
+    .week-grid .scheduled-day {
+      background: var(--sky)
+    }
+
+    .week-grid .scheduled-day+.scheduled-day {
+      background: var(--butter)
+    }
+
+    .calendar-legend i {
+      display: inline-block;
+      background: var(--sky);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%
+    }
+
+    .agenda-day {
+      margin: 15px 0
+    }
+
+    .agenda-day h3 {
+      margin-bottom: 10px;
+      font-size: 13px
+    }
+
+    .agenda-row {
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 10px;
+      margin: 8px 0
+    }
+
+    .agenda-time {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 5px;
+      border-right: 2px solid var(--sky);
+      font-size: 12px
+    }
+
+    .agenda-row article {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px
+    }
+
+    .agenda-row article p {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .agenda-note,.note {
+      background: var(--butter);
+      border-radius: 8px;
+      padding: 13px;
+      font-size: 11px
+    }
+
+    .result-card {
+      display: grid;
+      gap: 8px
+    }
+
+    .identity-name {
+      display: block;
+      margin-top: 3px
+    }
+
+    .score-panel {
+      background: var(--butter);
+      padding: 10px;
+      border-radius: 8px;
+      display: grid;
+      gap: 5px
+    }
+
+    .score-panel strong {
+      font-size: 24px;
+      font-weight: 500
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 7px
+    }
+
+    .result-stats>div {
+      background: var(--green);
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      display: grid;
+      gap: 5px
+    }
+
+    .result-stats>div:nth-child(2) {
+      background: #f8e2e4
+    }
+
+    .result-stats>div:nth-child(3) {
+      background: var(--baby)
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 3px 0;
+      width: 100%
+    }
+
+    .monitoring .progress-track {
+      height: 6px
+    }
+
+    .bank-steps {
+      display: grid;
+      gap: 8px
+    }
+
+    .bank-steps input,.bank-steps select {
+      margin-top: 5px
+    }
+
+    .bank-status {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px
+    }
+
+    #generate {
+      margin-top: 8px
+    }
+
+    .choice-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0
+    }
+
+    .letter {
+      background: #edf5f8;
+      border-radius: 5px;
+      padding: 4px 7px
+    }
+
+    .question-editor .field {
+      margin: 8px 0
+    }
+
+    .question-editor .tag {
+      font-size: 9px
+    }
+
+    .question-editor input {
+      font-size: 12px;
+      padding: 7px 10px
+    }
+
+    #bankForm>.card:last-child {
+      display: grid;
+      background: var(--butter);
+      gap: 8px
+    }
+
+    #bankForm>.card:last-child button {
+      width: 100%
+    }
+
+    .record-list {
+      display: grid;
+      gap: 9px
+    }
+
+    .record {
+      background: white;
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 9px
+    }
+
+    .record-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    .record-fields dt {
+      font-size: 10px;
+      color: var(--muted)
+    }
+
+    .record-fields dd {
+      margin: 0;
+      font-size: 12px
+    }
+
+    .record-actions {
+      text-align: right
+    }
+
+    .clean-login {
+      min-height: calc(100dvh - 18px);
+      display: flex;
+      flex-direction: column;
+      background: white
+    }
+
+    .clean-hero {
+      height: 210px;
+      position: relative;
+      background: linear-gradient(145deg,#d6effd,#a8dbfb);
+      overflow: hidden;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 5px;
+      padding-bottom: 17px
+    }
+
+    .clean-hero:before,.clean-hero:after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff26;
+      width: 130px;
+      height: 130px;
+      right: -20px;
+      top: -40px
+    }
+
+    .clean-hero:after {
+      background: var(--butter);
+      width: 65px;
+      height: 65px;
+      left: -15px;
+      top: auto;
+      bottom: -8px
+    }
+
+    .clean-hero>svg:not(.wave) {
+      width: 134px;
+      height: 100px;
+      z-index: 1
+    }
+
+    .login-wordmark {
+      font: 28px Georgia,serif;
+      letter-spacing: 4px;
+      z-index: 1
+    }
+
+    .clean-hero .wave {
+      position: absolute;
+      width: 100%;
+      height: 36px;
+      bottom: -1px;
+      z-index: 2;
+      stroke: none
+    }
+
+    .clean-content {
+      padding: 20px
+    }
+
+    .clean-brand {
+      font-size: 10px;
+      color: #54758a;
+      margin-bottom: 12px
+    }
+
+    .clean-content h1 {
+      font-size: 24px
+    }
+
+    .clean-content p {
+      font-size: 14px;
+      line-height: 1.5
+    }
+
+    .role-choice {
+      display: grid;
+      gap: 12px;
+      margin: 35px 0 20px
+    }
+
+    .role-choice button {
+      display: flex;
+      text-align: left;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      border: 1px solid var(--line);
+      padding: 16px;
+      border-radius: 12px
+    }
+
+    .role-choice button>span:nth-child(2) {
+      flex: 1;
+      display: grid;
+      gap: 5px
+    }
+
+    .role-choice small {
+      font-size: 11px
+    }
+
+    .role-symbol {
+      background: var(--baby);
+      border-radius: 9px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      font-size: 24px
+    }
+
+    .role-choice button+button .role-symbol {
+      background: var(--butter)
+    }
+
+    .clean-support {
+      margin: auto 20px 18px;
+      padding-top: 19px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .clean-support small {
+      display: block;
+      margin-top: 9px
+    }
+
+    .clean-content form {
+      display: grid;
+      gap: 15px;
+      margin-top: 18px
+    }
+
+    .clean-content form input {
+      margin-top: 5px
+    }
+
+    .clean-submit {
+      width: 100%
+    }
+
+    .password-wrap,.password-field {
+      position: relative;
+      display: flex;
+      align-items: center
+    }
+
+    .password-wrap input,.password-field input {
+      padding-right: 44px
+    }
+
+    .password-toggle {
+      background: transparent;
+      border: 0;
+      padding: 6px;
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px
+    }
+
+    .error {
+      color: #ad3333;
+      font-size: 12px
+    }
+
+    dialog {
+      width: min(calc(100% - 40px),380px);
+      max-height: 88dvh;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      padding: 16px;
+      color: var(--ink)
+    }
+
+    dialog::backdrop {
+      background: #243b4a22;
+      backdrop-filter: blur(4px)
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .modal-top button {
+      border: 0;
+      padding: 3px 8px
+    }
+
+    .popup-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--baby)
+    }
+
+    #modal h2,#uiPopup h2 {
+      font-size: 19px;
+      margin: 12px 0
+    }
+
+    .edit-context {
+      background: #eaf6fd;
+      border-radius: 7px;
+      padding: 11px;
+      display: grid;
+      gap: 4px
+    }
+
+    #modal>.row {
+      display: flex;
+      flex-direction: column-reverse;
+      position: sticky;
+      bottom: -16px;
+      background: white;
+      padding: 10px 0;
+      gap: 8px
+    }
+
+    #modal>.row button {
+      width: 100%
+    }
+
+    #cancel {
+      border: 0;
+      color: var(--muted)
+    }
+
+    .popup-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px
+    }
+
+    .popup-actions button {
+      flex: 1
+    }
+
+    .question {
+      display: grid;
+      gap: 12px
+    }
+
+    .timer {
+      background: var(--butter);
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 700
+    }
+
+    .option {
+      display: block;
+      border: 1px solid var(--line);
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px
+    }
+
+    .option:has(input:checked) {
+      background: var(--baby)
+    }
+
+    .nums {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 6px;
+      margin: 10px 0
+    }
+
+    .nums button {
+      background: #f2f5f7
+    }
+
+    .nums .answered {
+      background: var(--green)
+    }
+
+    .nums .current {
+      border: 2px solid #5388aa
+    }
+
+    .exam-progress {
+      margin: 12px 0
+    }
+
+    .exam-head h1 {
+      font-size: 18px
+    }
+
+    [hidden] {
+      display: none!important
+    }
+
+    @media(max-width:440px) {
+      body {
+        margin: 0;
+        border-radius: 0;
+        min-height: 100dvh;
+        border: 0
+      }
+      aside {
+        bottom: 0;
+        width: 100%;
+        border-radius: 0;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom))
+      }
+      .clean-login {
+        min-height: 100dvh
+      }
+    }
+
+    .role-symbol svg {
+      width: 22px;
+      height: 22px
+    }
+
+    .role-symbol {
+      flex: none
+    }
+
+    .clean-hero>svg:not(.wave) path {
+      fill: white
+    }
+
+    .clean-hero>svg:not(.wave) circle {
+      fill: #233d53
+    }
+
+    .clean-hero>svg:not(.wave) path:last-of-type {
+      fill: none
+    }
+
+    .radio-line input {
+      margin: 0
+    }
+
+    .clean-content #roleBack {
+      margin-top: 15px
+    }
+
+    .bank-status:empty {
+      display: none
+    }
+
+    #bankModal {
+      margin-top: 10px
+    }
+
+    .sim-course:has(button.secondary) .metric-icon {
+      background: var(--green)
+    }
+
+    .sim-course:has(button:disabled) .metric-icon {
+      background: var(--butter)
+    }
+
+    @media(min-width:441px) {
+      body[data-role=login] {
+        min-height: min(720px,calc(100dvh - 16px))
+      }
+      .clean-login {
+        min-height: min(720px,calc(100dvh - 18px))
+      }
+    }
+
+    /* UNISEMA — reference-aligned visual system */
+    :root {
+      --sky: #95d2ff;
+      --baby: #c5e7ff;
+      --butter: #fff3c7;
+      --green: #c4eeac;
+      --ink: #263946;
+      --muted: #69737a;
+      --line: #dce2e5;
+      --surface: #f7fbfe;
+      --white: #fff;
+      --soft: #f1f5f9;
+      --blue-soft: #e0f2fe;
+      --pink: #f7e2e4
+    }
+
+    html {
+      background: #fff
+    }
+
+    body {
+      max-width: 400px;
+      margin: 10px auto;
+      min-height: calc(100dvh - 20px);
+      background: var(--surface);
+      border: 1px solid #dfe5e8;
+      border-radius: 18px;
+      font: 13px/1.45 "Inter","Segoe UI",Arial,sans-serif;
+      color: var(--ink);
+      overflow: clip
+    }
+
+    header {
+      height: 62px;
+      padding: 12px 15px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 4
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 650;
+      gap: 7px;
+      letter-spacing: .05px
+    }
+
+    .brand:before {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--sky);
+      font: 600 17px/1 Georgia,serif
+    }
+
+    #top {
+      gap: 7px
+    }
+
+    #top .tag {
+      display: none
+    }
+
+    #logout {
+      width: 31px;
+      height: 31px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      padding: 7px;
+      color: #647179;
+      background: white
+    }
+
+    svg {
+      display: block;
+      stroke-width: 1.75
+    }
+
+    .shell {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100dvh - 84px)
+    }
+
+    main {
+      order: 0;
+      flex: 1;
+      padding: 12px 14px 24px;
+      min-width: 0
+    }
+
+    aside {
+      order: 1;
+      position: sticky;
+      bottom: 0;
+      left: auto;
+      transform: none;
+      width: 100%;
+      border-radius: 0 0 17px 17px;
+      background: rgba(255,255,255,.98);
+      padding: 7px 6px;
+      gap: 5px;
+      border-top: 1px solid #edf0f2;
+      flex-shrink: 0
+    }
+
+    .nav {
+      border-radius: 10px;
+      font-size: 9px;
+      gap: 4px;
+      padding: 7px 1px;
+      min-height: 44px;
+      line-height: 1.15;
+      color: #293b45
+    }
+
+    .nav-icon {
+      width: 17px;
+      height: 17px
+    }
+
+    .nav.active {
+      background: var(--blue-soft)
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.23;
+      letter-spacing: -.2px
+    }
+
+    h2 {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 15px 0 8px
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    small,.muted {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .page-heading {
+      margin-bottom: 12px
+    }
+
+    .page-heading p,p.muted {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 6px 0 0
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      margin: 0 0 12px;
+      color: #657b87;
+      border: 0;
+      line-height: 1.4
+    }
+
+    .back-home svg {
+      width: 12px;
+      height: 12px
+    }
+
+    button {
+      border-radius: 9px;
+      background: var(--sky);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #244252;
+      font-weight: 500;
+      line-height: 1.35
+    }
+
+    button.secondary {
+      background: var(--white);
+      border: 1px solid var(--line)
+    }
+
+    button:disabled {
+      background: var(--soft);
+      color: #58666f
+    }
+
+    .card,.sim-record,.sim-course,.calendar-card,.result-card,.progress-panel,.recent-card,.record {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: white;
+      padding: 12px;
+      margin: 10px 0;
+      box-shadow: none
+    }
+
+    .tag {
+      font-size: 10px;
+      line-height: 1.1;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #f0f1f2;
+      color: #535b60
+    }
+
+    .tag.green {
+      background: #dcf5e4;
+      color: #318454
+    }
+
+    .tag.blue {
+      background: #dcefff;
+      color: #33739e
+    }
+
+    .admin-greeting {
+      min-height: 0;
+      padding: 17px 16px 24px;
+      border-radius: 12px;
+      background: linear-gradient(105deg,#e8f4fc 0%,#c5e7ff 100%);
+      margin: 0 0 14px
+    }
+
+    .admin-greeting .eyebrow {
+      font-size: 9px;
+      letter-spacing: 1.05px;
+      color: #5d7381
+    }
+
+    .admin-greeting h1 {
+      font-family: Georgia,"Times New Roman",serif;
+      font-weight: 400;
+      font-size: 32px;
+      letter-spacing: -.6px;
+      line-height: 1.12;
+      margin: 8px 0 4px
+    }
+
+    .admin-greeting p {
+      font-size: 11px;
+      color: #657681;
+      line-height: 1.6
+    }
+
+    .section-heading {
+      margin: 14px 0 9px
+    }
+
+    .admin-metrics {
+      gap: 5px
+    }
+
+    .metric {
+      border: 0;
+      border-radius: 10px;
+      min-height: 66px;
+      padding: 9px 8px;
+      gap: 8px;
+      align-content: space-between
+    }
+
+    .metric strong {
+      font-size: 18px;
+      line-height: 1.1;
+      font-weight: 500
+    }
+
+    .metric small {
+      font-size: 9px;
+      white-space: normal
+    }
+
+    .metric:nth-child(4) {
+      background: #e2edf6
+    }
+
+    .module-grid {
+      gap: 7px
+    }
+
+    .module-grid button {
+      min-height: 74px;
+      padding: 10px 2px;
+      gap: 7px;
+      border-radius: 10px
+    }
+
+    .module-grid b {
+      font-size: 10px;
+      font-weight: 500;
+      color: #253943
+    }
+
+    .metric-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      padding: 9px;
+      background: var(--baby);
+      color: #3b6075
+    }
+
+    .module-grid button:nth-child(3n+2) .metric-icon {
+      background: var(--butter);
+      color: #716643
+    }
+
+    .module-grid button:nth-child(3n) .metric-icon {
+      background: #e4f5df;
+      color: #4b735b
+    }
+
+    .recent-card {
+      padding: 0 12px;
+      margin: 9px 0
+    }
+
+    .recent-card .row {
+      padding: 12px 0;
+      min-height: 70px;
+      align-items: center
+    }
+
+    .recent-card b {
+      font-size: 12px;
+      font-weight: 500
+    }
+
+    .recent-card small {
+      font-size: 11px;
+      margin-top: 3px
+    }
+
+    .recent-heading button {
+      color: #697780;
+      font-size: 10px
+    }
+
+    .grouped-menu {
+      gap: 11px
+    }
+
+    .grouped-menu button {
+      min-height: 66px;
+      padding: 12px 13px;
+      gap: 9px;
+      border-radius: 9px;
+      color: #273238
+    }
+
+    .grouped-menu button b {
+      font-size: 13px;
+      font-weight: 500
+    }
+
+    .grouped-menu .metric-icon {
+      width: 35px;
+      height: 35px;
+      padding: 9px;
+      border-radius: 7px
+    }
+
+    .grouped-menu .arrow {
+      width: 13px;
+      height: 13px;
+      flex: none;
+      margin-left: auto
+    }
+
+    .sim-record,.sim-course {
+      gap: 7px
+    }
+
+    .sim-record>b,.sim-course>b,.course-title b,.identity-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #26343b
+    }
+
+    .sim-record-foot {
+      padding-top: 9px;
+      margin-top: 1px
+    }
+
+    .sim-record-foot>div {
+      font-size: 11px
+    }
+
+    .sim-record-foot button {
+      border-color: #e3e7e9;
+      border-radius: 999px;
+      padding: 4px 8px;
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      font-size: 11px
+    }
+
+    .sim-record-foot button svg {
+      width: 13px;
+      height: 13px
+    }
+
+    .audit-detail {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px
+    }
+
+    .filter-disclosure {
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .filter-disclosure summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .filter-disclosure summary svg {
+      width: 12px;
+      height: 12px
+    }
+
+    .filter-disclosure select {
+      margin-top: 7px
+    }
+
+    .catalog-summary {
+      gap: 7px
+    }
+
+    .catalog-summary>div {
+      padding: 12px;
+      gap: 13px
+    }
+
+    .catalog-summary strong {
+      font-size: 20px;
+      line-height: 1.1;
+      font-weight: 500
+    }
+
+    .sim-course .metric-icon {
+      width: 36px;
+      height: 36px;
+      padding: 10px
+    }
+
+    .sim-course .full {
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px
+    }
+
+    .sim-course button.secondary,.sim-course button:disabled {
+      background: var(--soft);
+      border: 0;
+      color: #45555f
+    }
+
+    .sim-course:has(button.secondary) .metric-icon {
+      background: var(--green);
+      color: #4c6c55
+    }
+
+    .sim-course:has(button:disabled) .metric-icon {
+      background: var(--butter);
+      color: #766b41
+    }
+
+    .student-metrics {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 7px;
+      margin: 12px 0
+    }
+
+    .student-metrics>div {
+      background: var(--baby);
+      border-radius: 9px;
+      padding: 10px;
+      display: grid;
+      gap: 7px
+    }
+
+    .student-metrics>div:nth-child(2) {
+      background: var(--green)
+    }
+
+    .student-metrics>div:nth-child(3) {
+      background: var(--butter)
+    }
+
+    .student-metrics svg {
+      width: 14px;
+      height: 14px
+    }
+
+    .student-metrics strong {
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1
+    }
+
+    .student-metrics small {
+      font-size: 10px
+    }
+
+    .progress-panel {
+      padding: 13px;
+      margin: 0 0 12px
+    }
+
+    .progress-panel strong {
+      font-size: 17px;
+      font-weight: 550
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 20px;
+      background: #e7edf0
+    }
+
+    .progress-panel p {
+      margin: 6px 0 8px
+    }
+
+    .dashboard-course {
+      padding: 12px;
+      gap: 8px;
+      margin: 10px 0
+    }
+
+    .dashboard-course>.row:first-child {
+      justify-content: space-between
+    }
+
+    .course-date {
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .course-date svg {
+      width: 12px;
+      height: 12px;
+      flex: none
+    }
+
+    .section-link {
+      background: none!important;
+      border: 0!important;
+      padding: 0;
+      color: #6c7d86;
+      font-size: 11px
+    }
+
+    .result-card {
+      padding: 13px;
+      gap: 8px;
+      margin: 10px 0
+    }
+
+    .result-card>hr {
+      margin: 7px 0
+    }
+
+    .result-card>b {
+      font-size: 14px;
+      font-weight: 600
+    }
+
+    .score-panel {
+      padding: 10px;
+      border-radius: 8px;
+      gap: 4px;
+      background: var(--butter)
+    }
+
+    .score-panel strong {
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 500
+    }
+
+    .result-stats {
+      gap: 7px
+    }
+
+    .result-stats>div {
+      padding: 9px 5px;
+      border-radius: 6px;
+      gap: 8px
+    }
+
+    .result-stats>div:nth-child(2) {
+      background: var(--pink)
+    }
+
+    .result-stats b {
+      font-weight: 600;
+      font-size: 13px
+    }
+
+    .result-stats small {
+      font-size: 10px;
+      color: #475a63
+    }
+
+    .monitoring {
+      gap: 8px
+    }
+
+    .monitoring hr {
+      margin: 4px 0
+    }
+
+    .monitoring .progress-track {
+      height: 7px
+    }
+
+    input:not([type=radio]),select,textarea {
+      border: 1px solid #e3e6e8;
+      background: #fff;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 12px;
+      line-height: 1.35
+    }
+
+    input[readonly],select:disabled {
+      background: #fafbfc;
+      color: #839099
+    }
+
+    textarea {
+      border-radius: 6px;
+      min-height: 54px
+    }
+
+    label,.field {
+      font-size: 12px;
+      color: #53616a
+    }
+
+    .radio-line {
+      gap: 13px
+    }
+
+    .radio-line label {
+      font-size: 12px
+    }
+
+    .radio-line input {
+      accent-color: #16252e
+    }
+
+    .bank-steps {
+      gap: 9px
+    }
+
+    .bank-amount {
+      display: flex;
+      align-items: end;
+      gap: 8px
+    }
+
+    .bank-amount>label {
+      flex: 1;
+      min-width: 0
+    }
+
+    #generate {
+      margin: 0;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #f0f2f4;
+      color: #34454f;
+      flex: none
+    }
+
+    .bank-status {
+      font-size: 10px
+    }
+
+    .bank-status:empty {
+      display: none
+    }
+
+    .question-editor {
+      padding: 11px
+    }
+
+    .question-editor h3 {
+      font-size: 13px
+    }
+
+    .question-editor .field {
+      margin: 8px 0
+    }
+
+    .question-editor .choice-row {
+      gap: 8px;
+      margin: 6px 0
+    }
+
+    .question-editor .letter {
+      font-size: 11px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      color: #597080;
+      background: #e9f4fa
+    }
+
+    .question-editor .choice-row:has(input[data-correct="true"]) .letter {
+      background: var(--green);
+      color: #43634f
+    }
+
+    .question-editor input:not([type=radio]) {
+      padding: 5px 10px;
+      min-height: 28px
+    }
+
+    #bankForm>.bank-footer {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0
+    }
+
+    .bank-weight {
+      background: var(--butter);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px
+    }
+
+    #bankForm>.bank-footer button {
+      border-radius: 999px;
+      background: var(--sky)
+    }
+
+    #bankForm>.bank-footer button:disabled {
+      background: #e9eef2;
+      color: #67727a
+    }
+
+    dialog {
+      width: min(calc(100% - 34px),348px);
+      padding: 16px;
+      border-radius: 13px;
+      border-color: var(--line)
+    }
+
+    dialog::backdrop {
+      background: #e7f5fc77;
+      backdrop-filter: blur(2px)
+    }
+
+    #modal h2,#uiPopup h2 {
+      font-size: 18px;
+      margin: 12px 0 5px
+    }
+
+    .modal-top button svg,.popup-mark svg {
+      width: 15px;
+      height: 15px
+    }
+
+    .popup-mark {
+      height: 32px;
+      width: 32px;
+      background: var(--baby);
+      border-radius: 8px
+    }
+
+    .edit-context {
+      margin: 10px 0;
+      background: #eaf6fd;
+      padding: 10px;
+      border-radius: 6px;
+      gap: 3px
+    }
+
+    .edit-context b {
+      font-size: 13px;
+      font-weight: 500
+    }
+
+    #modal>.row {
+      position: static;
+      border-top: 1px solid var(--line);
+      margin-top: 16px;
+      padding: 15px 0 0;
+      gap: 6px
+    }
+
+    #modal>.row button {
+      padding: 12px;
+      border-radius: 9px
+    }
+
+    #modal #cancel {
+      font-size: 12px
+    }
+
+    #modal .modal-caption {
+      margin: 0 0 10px
+    }
+
+    body[data-role=exam] main {
+      padding-bottom: 20px
+    }
+
+    .admin-greeting h1 {
+      overflow-wrap: anywhere
+    }
+
+    .clean-content h1 {
+      font-family: inherit;
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -.35px
+    }
+
+    .clean-content .role-choice button {
+      border-radius: 11px
+    }
+
+    .clean-login {
+      min-height: calc(100dvh - 22px)
+    }
+
+    @media(max-width:420px) {
+      body {
+        max-width: none;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        min-height: 100dvh
+      }
+      .shell {
+        min-height: calc(100dvh - 62px)
+      }
+      aside {
+        border-radius: 0;
+        padding-bottom: calc(7px + env(safe-area-inset-bottom))
+      }
+      .clean-login {
+        min-height: 100dvh
+      }
+    }
+
+    /* Final reference refinements — landing and authentication */
+    body[data-role="login"] {
+      max-width: 400px;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden
+    }
+
+    .clean-login {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100dvh - 22px)
+    }
+
+    .clean-hero {
+      height: 210px;
+      flex: none;
+      background: linear-gradient(150deg,#b5e2ff 0%,#d1ebff 100%);
+      padding-bottom: 21px;
+      gap: 3px
+    }
+
+    .clean-hero:before {
+      width: 160px;
+      height: 160px;
+      top: -69px;
+      right: -42px;
+      background: #ffffff20
+    }
+
+    .clean-hero:after {
+      width: 68px;
+      height: 68px;
+      left: -8px;
+      bottom: -15px;
+      background: #fff3c7cc
+    }
+
+    .clean-hero>svg:not(.wave) {
+      width: 145px;
+      height: 101px
+    }
+
+    .clean-hero .wave {
+      height: 36px
+    }
+
+    .login-wordmark {
+      font: 29px/1.2 Georgia,"Times New Roman",serif;
+      letter-spacing: 4px;
+      color: #233d53
+    }
+
+    .clean-content {
+      padding: 20px 20px 12px
+    }
+
+    .clean-brand {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .05px;
+      color: #567487;
+      margin: 0 0 14px
+    }
+
+    .clean-content p.muted {
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 10px 0 0
+    }
+
+    .role-choice {
+      gap: 12px;
+      margin: 36px 0 20px
+    }
+
+    .role-choice button {
+      min-height: 85px;
+      padding: 15px 16px;
+      gap: 12px;
+      border: 1px solid #e0e5e7;
+      background: #fff;
+      border-radius: 11px
+    }
+
+    .role-choice button:hover {
+      background: #f7fbfe;
+      border-color: #b5d9ed
+    }
+
+    .role-choice b {
+      font-weight: 600;
+      font-size: 15px;
+      color: #263946
+    }
+
+    .role-choice small {
+      font-size: 11px;
+      line-height: 1.45;
+      color: #6b7880
+    }
+
+    .role-symbol {
+      width: 50px;
+      height: 50px;
+      border-radius: 11px
+    }
+
+    .role-symbol svg {
+      width: 22px;
+      height: 22px
+    }
+
+    .role-arrow {
+      width: 15px;
+      height: 15px;
+      color: #64747c;
+      flex: none
+    }
+
+    .clean-support {
+      font-size: 12px;
+      margin: auto 20px 18px;
+      border-top: 1px solid #e4e7e9;
+      padding-top: 19px
+    }
+
+    .clean-support small {
+      font-size: 10px;
+      margin-top: 8px
+    }
+
+    .clean-content form input {
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 14px
+    }
+
+    .clean-content form label {
+      font-size: 13px;
+      color: #405460;
+      font-weight: 500
+    }
+
+    .clean-content .password-wrap input {
+      padding-right: 44px
+    }
+
+    .clean-submit {
+      border-radius: 9px;
+      min-height: 44px;
+      font-weight: 600
+    }
+
+    #roleBack {
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    #roleBack svg {
+      width: 13px;
+      height: 13px
+    }
+
+    @media(max-width:420px) {
+      body[data-role="login"] {
+        max-width: none;
+        border-radius: 0;
+        min-height: 100dvh
+      }
+      .clean-login {
+        min-height: 100dvh
+      }
+    }
+
+    /* Header frame: keep the rounded top edge intact while scrolling. */
+    body:not([data-role="login"]) {
+      overflow: visible;
+      isolation: isolate;
+    }
+
+    body:not([data-role="login"]) > header {
+      top: 0;
+      border-radius: 17px 17px 0 0;
+      background: #fff;
+      background-clip: padding-box;
+      min-height: 62px;
+      height: auto;
+      flex-shrink: 0;
+    }
+
+    body:not([data-role="login"]) > header .brand {
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    body:not([data-role="login"]) > header #top {
+      flex-shrink: 0;
+    }
+
+    @media(max-width:420px) {
+      body: not([data-role="login"]) > header {
+        border-radius: 0;
+        padding-top: max(12px,env(safe-area-inset-top));
+      }
+    }
+
+    .role-choice button:nth-child(3) .role-symbol {
+      background: var(--butter)
+    }
+
+    .role-choice button:nth-child(4) .role-symbol {
+      background: var(--green)
+    }
+
+    .grading-metrics {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 7px
+    }
+
+    .grading-metrics .metric {
+      padding: 12px 9px
+    }
+
+    .grading-metrics .metric strong {
+      font-size: 23px
+    }
+
+    .grading-status {
+      background: var(--butter);
+      color: #72551c
+    }
+
+    .grading-answer {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #f4f9fa;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      margin: 8px 0;
+      line-height: 1.6
+    }
+
+    .grading-score {
+      display: grid;
+      grid-template-columns: 1fr 92px;
+      gap: 10px;
+      align-items: center
+    }
+
+    .grading-score input {
+      border-radius: 8px;
+      text-align: center
+    }
+
+    .grading-summary {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 6px;
+      margin: 8px 0
+    }
+
+    .grading-summary div {
+      background: var(--baby);
+      border-radius: 8px;
+      padding: 9px;
+      display: grid;
+      gap: 3px
+    }
+
+    .grading-summary div:nth-child(2) {
+      background: var(--butter)
+    }
+
+    .grading-summary div:nth-child(3) {
+      background: var(--green)
+    }
+
+    .grading-summary strong {
+      font-size: 20px
+    }
+
+    .grading-controls {
+      display: grid;
+      gap: 8px
+    }
+
+    .grading-course .progress-track {
+      margin: 8px 0
+    }
+
+    .grading-answer-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px
+    }
+
+    .essay-input {
+      min-height: 160px;
+      line-height: 1.5;
+      margin: 12px 0
+    }
+
+    .grading-footer {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .grading-pending {
+      background: var(--butter);
+      border-radius: 8px;
+      padding: 13px;
+      display: grid;
+      gap: 4px
+    }
+
+    .grading-pending b {
+      font-size: 14px
+    }
+
+    .grading-complete {
+      background: var(--green)
+    }
+
+    .grading-error {
+      color: #a33131;
+      font-size: 12px
+    }
+
+    .audit-info {
+      display: grid;
+      gap: 9px;
+      margin: 9px 0
+    }
+
+    .audit-info>div {
+      display: grid;
+      gap: 3px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .audit-info b {
+      font-size: 12px
+    }
+
+    .grade-history {
+      padding: 10px 0
+    }
+
+    .grade-history summary {
+      cursor: pointer;
+      font-weight: 600
+    }
+
+    .grade-history article {
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f4f9fa
+    }
+
+    .grade-history article p {
+      margin-top: 6px
+    }
+
+    .grade-history article b {
+      font-size: 12px
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div>
+      <div class="brand">UNISEMA.</div>
+      <div class="eyebrow">Academic Examination Portal</div>
+    </div>
+    <div id="top" class="row"></div>
+  </header>
+  <div id="root"></div>
+  <footer>UNISEMA · Portal UAS · Bantuan @BAUNISEMAROBOT</footer>
+  <dialog id="modal">
+    <div class="modal-top">
+      <span class="popup-mark" id="modalMark"></span>
+      <button type="button" class="secondary" id="modalX" aria-label="Tutup">×</button>
+    </div>
+    <h2 id="mt"></h2>
+    <div id="mb"></div>
+    <div class="row">
+      <button class="secondary" id="cancel">Batal</button>
+      <button id="confirm">Konfirmasi</button>
+    </div>
+  </dialog>
+  <dialog id="uiPopup" aria-labelledby="uiTitle" aria-describedby="uiMessage">
+    <div class="popup-mark" id="uiMark" aria-hidden="true">!</div>
+    <h2 id="uiTitle"></h2>
+    <p id="uiMessage"></p>
+    <div class="popup-actions">
+      <button type="button" class="secondary" id="uiCancel">Batal</button>
+      <button type="button" id="uiOkay">OK</button>
+    </div>
+  </dialog>
+
+  <!-- JavaScript: fungsi dan integrasi Google Apps Script -->
+  <script>
+    const $ = id => document.getElementById(id), root = $('root');
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    } [c]));
+    // ==================================================
+    // KONFIGURASI GOOGLE APPS SCRIPT — URL /exec
+    // ==================================================
+    const roleLabels = {
+      admin: 'Admin BAU',
+      student: 'Mahasiswa',
+      dosen: 'Dosen',
+      kaprodi: 'Kaprodi'
+    };
+    const isStaff = () => ['dosen', 'kaprodi'].includes(user?.role);
+    const isEssay = q => ['ESAI', 'ESSAY'].includes(str(q?.type ?? q?.Jenis_Soal).toUpperCase());
+    const resultFinal = v => !!v && str(v.Status).toUpperCase() !== 'NONAKTIF' && (['DINILAI', 'FINAL', 'SELESAI_DINILAI'].includes(str(v.Status_Penilaian).toUpperCase())) && v.Nilai_Akhir !== null && v.Nilai_Akhir !== '' && v.Nilai_Akhir !== undefined && Number.isFinite(Number(v.Nilai_Akhir));
+    const API_URL = "https://script.google.com/macros/s/AKfycbwV-fq3XoYdrqa-a4pqIEeIqI3FJgWXnhWXGycfHIB0zPIIZDZn-eGPo_EO8MD_yBdf6w/exec";
+    let user = null, page = 'Dashboard', filter = '', query = '', active = null, idx = 0, interval = null;
+    let prodis = [], students = [], courses = [], questions = [], sessions = [], raw = {}, offset = 0, saving = false, finishing = false;
+    const now = () => Date.now() + offset;
+    const STORAGE_KEY = 'UNISEMA:portal:v2:' + API_URL;
+    let restoring = false, modalContext = null, modalValues = {}, mutationDepth = 0;
+    let pendingStart = '', autoSaveTimer = null, autoSavePromise = null, retryCount = 0, saveDue=0;
+
+    function readStorage(key) {
+      try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) { return null; }
+    }
+    function writeStorage(key, value) {
+      try { sessionStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+    }
+    function removeStorage(key) {
+      try { sessionStorage.removeItem(key); } catch (e) {}
+    }
+    function examKey(sid) { return STORAGE_KEY + ':exam:' + user.id + ':' + sid; }
+    function rememberExam() {
+      return active && user && writeStorage(examKey(active.id), {
+        pending: active.pending, idx, deadline: active.deadline
+      });
+    }
+    function rememberPage() {
+      if (!user || restoring) return;
+      writeStorage(STORAGE_KEY, {
+        token: user.token, role: user.role, id: user.id, page, filter, query,
+        calendarShift, bankProdi, bankKode, bankDraft: bankDirty ? bankDraft : null,
+        gradeCourse, gradeStatus, gradeSearch,
+        grade: gradingEdit ? {id:gradingEdit.id,version:gradingEdit.data.version,
+          editing:gradingEdit.editing,dirty:gradingEdit.dirty,scores:gradingEdit.scores,reason:gradingEdit.reason} : null,
+        exam: active ? {id:active.id,kode:active.kode} : null, pendingStart,
+        modal: modalContext ? {context:modalContext,values:modalValues} : null,
+        mutation: mutationDepth > 0 || finishing
+      });
+    }
+    function forceLogin(e) {
+      return /Sesi login berakhir|Akun tidak aktif|Program studi tidak aktif|password berubah/i.test(e.message);
+    }
+    function beginMutation() {
+      mutationDepth++;
+      refreshVersion++;
+      rememberPage();
+    }
+    function endMutation() {
+      mutationDepth = Math.max(0, mutationDepth - 1);
+      lastSync = Date.now();
+      rememberPage();
+    }
+    function clearModalDraft() {
+      modalContext = null; modalValues = {};
+      rememberPage();
+    }
+    const str = x => String(x ?? '');
+    const score = x => Number(x).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+
+    // ==================================================
+    // 01. Koneksi Google Apps Script
+    // ==================================================
+    async function api(action, payload = {}) {
+      const p = { ...payload, token: user?.token };
+      let r;
+      if (window.google?.script?.run) {
+        r = await new Promise((resolve, reject) => google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).cbt(action, p));
+      } else {
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(API_URL)) throw Error('URL Web App CBT belum dikonfigurasi.');
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({ ...p, action }),
+          redirect: 'follow'
+        });
+        if (!res.ok) throw Error('Server tidak dapat diakses.');
+        r = await res.json();
+      }
+      if (r.status !== 'success') throw Error(r.message || 'Permintaan gagal.');
+      // Apply the acknowledged record immediately; server sync follows in the background.
+      if (user?.role === 'admin' && action === 'saveRecord' && r.data) {
+        const key = ({'Akun Mahasiswa':'NIM','Akun Dosen':'NIP','Akun Kaprodi':'NIP','Program Studi':'Kode_Prodi','Mata Kuliah':'Kode_Matkul','Jadwal UAS':'ID_Ujian','Dosen Pengampu':'ID_Pengampu','Bank Soal':'ID_Soal'})[payload.sheet];
+        if (key) {
+          const list = raw[payload.sheet] ||= [];
+          const at = list.findIndex(x => str(x[key]) === str(r.data[key]));
+          if (at < 0) list.push(r.data); else list[at] = r.data;
+          try{deriveData();}catch(e){console.warn('Data tersimpan; perbarui tampilan:',e.message);}
+        }
+      }
+      return r.data;
+    }
+    const pname = k => raw['Program Studi']?.find(x => str(x.Kode_Prodi) === str(k))?.Nama_Prodi || str(k);
+
+    // ==================================================
+    // 02. Utilitas data dan sinkronisasi spreadsheet
+    // ==================================================
+    function dateWib(d, t) {
+      const day = str(d), time = str(t);
+      const fmt = (v, opt) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', ...opt }).format(new Date(v));
+      let a = day.includes('T') ? (() => {
+        const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(new Date(day)).map(x => [x.type, x.value]));
+        return p.year + '-' + p.month + '-' + p.day
+      })() : day;
+      if (/^\d{2}\/\d{2}\/\d{4}$/.test(a)) a = a.split('/').reverse().join('-');
+      let b = time.includes('T') ? fmt(time, {
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }) : time.slice(0, 5);
+      return a && b ? a + 'T' + b : '';
+    }
+
+    function adminName(id) {
+      const k = str(id);
+      if (!k) return '—';
+      return (raw['Direktori Admin'] || []).find(x => str(x.NIP) === k)?.Nama || (raw['Log Aktivitas'] || []).slice().reverse().find(x => str(x.NIP_Admin) === k && x.Nama_Admin)?.Nama_Admin || (str(user?.id) === k ? user.nama : 'Nama admin tidak tersedia');
+    }
+
+    function studentName(nim) {
+      return students.find(x => str(x.nim) === str(nim))?.nama || (str(user?.nim) === str(nim) ? user.nama : 'Nama tidak tersedia')
+    }
+
+    function sessionMap(r, results) {
+      const v = results.find(x => str(x.ID_Sesi) === str(r.ID_Sesi));
+      return {
+        id: str(r.ID_Sesi),
+        nim: str(r.NIM),
+        kode: str(r.ID_Ujian),
+        done: r.Status !== 'MENGERJAKAN' || !!v,
+        status: r.Status,
+        deadline: new Date(r.Batas_Waktu).getTime(),
+        count: Number(r.Jumlah_Soal),
+        answers: {},
+        result: v
+      };
+    }
+    let syncPending = null, lastSync = 0, refreshVersion = 0;
+
+    async function refresh() {
+      const owner = user, version = ++refreshVersion;
+      if (isStaff()) {
+        const d = await api('gradingDashboard');
+        if (user !== owner || version !== refreshVersion) return;
+        raw = d;
+      } else if (user.role === 'admin') {
+        const names = [
+          'Akun Mahasiswa',
+          'Program Studi',
+          'Mata Kuliah',
+          'Jadwal UAS',
+          'Bank Soal',
+          'Sesi Ujian',
+          'Hasil Ujian',
+          'Jawaban Mahasiswa',
+          'Log Aktivitas'
+        ];
+        const data = await api('adminDashboard');
+        if (user !== owner || version !== refreshVersion) return;
+        raw = data;
+      } else {
+        const d = await api('dashboard');
+        if (user !== owner || version !== refreshVersion) return;
+        offset = d.serverNow - Date.now();
+        raw = {
+          'Program Studi': d.prodi ? [d.prodi] : [],
+          'Mata Kuliah': d.courses,
+          'Jadwal UAS': d.exams,
+          'Sesi Ujian': d.sessions,
+          'Hasil Ujian': d.results,
+          'Jawaban Mahasiswa': d.answers || []
+        };
+      }
+      deriveData();
+    }
+
+    function deriveData() {
+      prodis = (raw['Program Studi'] || []).filter(x => user.role === 'admin' || !x.Status || x.Status === 'AKTIF').map(x => x.Nama_Prodi);
+      students = (raw['Akun Mahasiswa'] || []).map(x => ({
+        nim: str(x.NIM),
+        nama: x.Nama,
+        prodi: pname(x.Kode_Prodi)
+      }));
+      if (user.role === 'student') user.prodi = pname(user.prodiCode);
+      const exams = raw['Jadwal UAS'] || [], master = raw['Mata Kuliah'] || [];
+      courses = master.flatMap(c => {
+        const es = exams.filter(e => str(e.Kode_Matkul) === str(c.Kode_Matkul));
+        return (es.length ? es : [null]).map(e => ({
+          kode: e ? str(e.ID_Ujian) : 'course:' + str(c.Kode_Matkul),
+          courseId: str(c.Kode_Matkul),
+          nama: c.Nama_Matkul,
+          prodi: pname(c.Kode_Prodi),
+          prodiCode: str(c.Kode_Prodi),
+          durasi: Number(e?.Durasi_Menit || 0),
+          buka: e ? dateWib(e.Tanggal_Buka, e.Jam_Buka) : '',
+          tutup: e ? dateWib(e.Tanggal_Tutup, e.Jam_Tutup) : '',
+          open: e?.open ?? (e ? new Date(dateWib(e.Tanggal_Buka, e.Jam_Buka) + '+07:00').getTime() : NaN),
+          close: e?.close ?? (e ? new Date(dateWib(e.Tanggal_Tutup, e.Jam_Tutup) + '+07:00').getTime() : NaN),
+          count: e?.count ?? (raw['Bank Soal'] || []).filter(q => str(q.ID_Ujian) === str(e?.ID_Ujian)).length,
+          scheduled: !!e,
+          courseStatus: c.Status || 'AKTIF',
+          status: e ? (e.Status || 'AKTIF') : 'NONAKTIF'
+        }));
+      });
+      questions = (raw['Bank Soal'] || []).sort((a, b) => a.Nomor_Soal - b.Nomor_Soal).map(q => ({
+        kode: str(q.ID_Ujian),
+        q: str(q.Pertanyaan),
+        a: [q.Pilihan_A, q.Pilihan_B, q.Pilihan_C, q.Pilihan_D].map(str),
+        key: 'ABCD'.indexOf(q.Kunci_Jawaban),
+        type: isEssay(q) ? 'ESAI' : 'PG',
+        rubric: str(q.Kriteria_Penilaian),
+        status: q.Status || 'AKTIF'
+      }));
+      sessions = (raw['Sesi Ujian'] || []).filter(r => str(r.Status).trim().toUpperCase() !== 'RESET').map(r => sessionMap(r, raw['Hasil Ujian'] || []));
+      for (const a of raw['Jawaban Mahasiswa'] || []) {
+        const ss = sessions.find(x => x.id === str(a.ID_Sesi));
+        if (ss) ss.answers[str(a.ID_Soal)] = a.Jawaban;
+      }
+    }
+
+    async function reload() {
+      await refresh();
+      lastSync = Date.now();
+      render();
+    }
+
+    async function refreshButton(btn){
+      if(!btn||btn.disabled||mutationDepth)return;
+      const label=btn.textContent;btn.disabled=true;btn.textContent='Memperbarui…';
+      try{if(syncPending)await syncPending;else await reload();}catch(e){uiAlert(e.message);}
+      finally{btn.disabled=false;btn.textContent=label;}
+    }
+    function syncInBackground() {
+      if (!user || syncPending || mutationDepth || restoring || active || gradingEdit || bankDirty ||
+          document.hidden || document.querySelector('dialog[open]') ||
+          Date.now() - lastSync < (user.role === 'student' ? 45000 : 25000)) return;
+      const owner = user, examAtRefresh = active;
+      syncPending = refresh().then(() => {
+        if (user !== owner || mutationDepth) return;
+        lastSync = Date.now();
+        if (active && active === examAtRefresh && (!sessions.some(s => s.id === active.id && s.status !== 'NONAKTIF') || !courses.some(c => c.kode === active.kode))) {
+          clearInterval(interval);
+          active = null;
+          page = 'Dashboard';
+          render();
+          uiAlert('Sesi ujian tidak tersedia. Silakan mulai ujian kembali jika jadwal masih terbuka.');
+          return;
+        }
+        if (!active && !bankDirty && !gradingEdit && document.activeElement?.id !== 'gradeSearch' && !document.querySelector('dialog[open]') && page !== 'Bank Soal' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'SELECT') render();
+      }).catch(e => {
+        if (user === owner && /Akun tidak aktif|Sesi login berakhir|Program studi tidak aktif/.test(e.message)) {
+          login();
+          uiAlert(e.message)
+        } else console.warn('Sinkronisasi tertunda:', e.message)
+      }).finally(() => {
+        syncPending = null
+      });
+    }
+    const popupQueue = [];
+    let popupBusy = false;
+
+    // ==================================================
+    // 03. Dialog, konfirmasi, dan validasi
+    // ==================================================
+    function showPopup(message, title, yes, choice) {
+      return new Promise(resolve => {
+        popupQueue.push({
+          message,
+          title,
+          yes,
+          choice,
+          resolve
+        });
+        nextPopup()
+      });
+    }
+
+    function nextPopup() {
+      if (popupBusy || !popupQueue.length) return;
+      popupBusy = true;
+      const p = popupQueue.shift(), d = $('uiPopup');
+      $('uiTitle').textContent = p.title;
+      $('uiMessage').textContent = String(p.message);
+      $('uiMark').textContent = p.choice ? '?' : '!';
+      $('uiCancel').hidden = !p.choice;
+      $('uiOkay').textContent = p.yes;
+      let result = false;
+      d.oncancel = e => {
+        e.preventDefault();
+        d.close()
+      };
+      $('uiCancel').onclick = () => d.close();
+      $('uiOkay').onclick = () => {
+        result = true;
+        d.close()
+      };
+      d.onclose = () => {
+        popupBusy = false;
+        p.resolve(result);
+        nextPopup()
+      };
+      d.showModal();
+      (p.choice ? $('uiCancel') : $('uiOkay')).focus();
+    }
+
+    function uiAlert(message, title = 'Pemberitahuan') {
+      return showPopup(message, title, 'Mengerti', false)
+    }
+
+    function uiConfirm(message, title = 'Konfirmasi', yes = 'Lanjutkan') {
+      return showPopup(message, title, yes, true)
+    }
+
+    function validateForm(form) {
+      const bad = Array.from(form.elements).find(el => el.willValidate && !el.validity.valid);
+      if (!bad) return true;
+      const label = bad.closest('label')?.textContent.trim() || bad.placeholder || 'Kolom ini';
+      uiAlert(label + ': ' + bad.validationMessage, 'Periksa isian').then(() => bad.focus());
+      return false;
+    }
+
+    async function logout() {
+      if(mutationDepth||finishing)return;
+      if (!await uiConfirm(bankDirty ? 'Perubahan soal belum disimpan. Yakin ingin keluar?' : 'Apakah kamu yakin ingin keluar dari Portal UAS?', 'Keluar dari portal?', 'Ya, keluar')) return;
+      try { await api('logout'); } catch (e) {}
+      try {
+        for (let i=sessionStorage.length-1;i>=0;i--) {
+          const key=sessionStorage.key(i);
+          if(key?.startsWith(STORAGE_KEY + ':exam:'))sessionStorage.removeItem(key);
+        }
+      } catch(e) {}
+      login();
+    }
+    const menus = {
+      admin: ['Dashboard', 'Data Mahasiswa', 'Program Studi', 'Mata Kuliah', 'Bank Soal', 'Jadwal UAS', 'Monitoring Ujian', 'Rekap Nilai'],
+      student: ['Dashboard', 'Mata Kuliah', 'Jadwal UAS', 'Hasil Ujian']
+    };
+    const iconPaths = [
+      '<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',
+      '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 4a4 4 0 0 1 0 8m5 9v-2a4 4 0 0 0-3-3"/><circle cx="10" cy="8" r="4"/>',
+      '<path d="m2 9 10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6m4-2v5"/>',
+      '<path d="M12 6C9 4 5 4 3 5v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 1zm0 0v15"/>',
+      '<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="M9 10h6m-6 4h6m-6 4h4"/>',
+      '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/>',
+      '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      '<rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="4" width="4" height="17" rx="1"/><rect x="17" y="9" width="4" height="12" rx="1"/>',
+      '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5M12 7v5l3 2"/>',
+      '<path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>',
+      '<path d="m14 5 5 5M4 20l4-1L20 7l-3-3L5 16l-1 4z"/>',
+      '<path d="m9 18 6-6-6-6"/>',
+      '<path d="m12 19-7-7 7-7m-7 7h14"/>',
+      '<path d="m6 6 12 12M18 6 6 18"/>',
+      '<circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/>',
+      '<path d="m5 12 4 4L19 6"/>'
+    ];
+    const icons = iconPaths.map(p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>');
+    $('modalMark').innerHTML = icons[10];
+    $('modalX').innerHTML = icons[13];
+    const eyeOpen = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const eyeClosed = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 5.1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.8M6.4 6.4C3.5 8.5 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.6-1.6M10 10a3 3 0 0 0 4 4"/></svg>';
+
+    function passwordField(name, required = true, autocomplete = 'new-password') {
+      return '<span class="password-wrap"><input type="password" name="' + esc(name) + '" autocomplete="'
+        + esc(autocomplete) + '" ' + (required ? 'required' : '') + ' placeholder="Masukkan password"><button type="button" class="password-toggle" aria-label="Tampilkan password" aria-pressed="false">'
+        + eyeOpen + '</button></span>';
+    }
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.password-toggle');
+      if (!btn) return;
+      const input = btn.parentElement.querySelector('input');
+      const visible = input.type === 'password';
+      input.type = visible ? 'text' : 'password';
+      btn.innerHTML = visible ? eyeClosed : eyeOpen;
+      btn.setAttribute('aria-pressed', String(visible));
+      btn.setAttribute('aria-label', visible ? 'Sembunyikan password' : 'Tampilkan password');
+    });
+
+    // ==================================================
+    // 04. Login dan autentikasi pengguna
+    // ==================================================
+    function login(selectedRole = '') {
+      removeStorage(STORAGE_KEY);
+      clearTimeout(autoSaveTimer);autoSaveTimer=null;saveDue=0;
+      pendingStart = ''; modalContext = null; modalValues = {};
+      mutationDepth = 0;
+      if ($('modal').open) $('modal').close();
+      gradingEdit = null;
+      gradeCourse = '';
+      gradeStatus = '';
+      gradeSearch = '';
+      document.body.dataset.role = "login";
+      clearInterval(interval);
+      active = null;
+      user = null;
+      raw = {};
+      prodis = [];
+      students = [];
+      courses = [];
+      questions = [];
+      sessions = [];
+      bankDirty = false;
+      root.innerHTML = `<section class="clean-login"><div class="clean-hero"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M12 43 80 9l68 34-68 34z" fill="#fff" stroke="#233d53" stroke-width="2" stroke-linejoin="round"/><path d="M39 67v25c13 13 26 18 41 18s28-5 41-18V67L80 89z" fill="#fff" stroke="#233d53" stroke-width="2" stroke-linejoin="round"/><path d="M148 43v42" stroke="#233d53" stroke-width="3" stroke-linecap="round"/><circle cx="148" cy="88" r="4" fill="#233d53"/></svg><div class="login-wordmark">UNISEMA.</div><svg class="wave" viewBox="0 0 400 44" preserveAspectRatio="none"><path fill="white" d="M0 28 Q70 -6 180 19 T400 7 V44 H0Z"/></svg></div><section class="clean-content"><div class="clean-brand">COMPUTER BASED TEST</div><h1>${selectedRole ? 'Masuk sebagai ' + (roleLabels[selectedRole] || 'Mahasiswa') : 'Selamat datang.' }</h1><p class="muted">${selectedRole ? 'Masukkan identitas dan password untuk mengakses Portal Ujian Akhir Semester.' : 'Pilih akses untuk masuk ke Portal Ujian Akhir Semester.' }</p>${!selectedRole ? '<div class="role-choice"><button data-role-choice="student"><span class="role-symbol">' + icons[2]
+        + '</span><span><b>Mahasiswa</b><small>Akses jadwal, ujian, dan hasil nilai.</small></span><span class="role-arrow">'
+        + icons[11] + '</span></button><button data-role-choice="admin"><span class="role-symbol"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-4 8-8 10-4-2-8-5-8-10V7zM9 12l2 2 4-5"/></svg></span><span><b>Admin</b><small>Kelola data dan pelaksanaan ujian.</small></span><span class="role-arrow">'
+        + icons[11] + '</span></button>' + staffRoleButtons() + '</div>' : '<button class="secondary" id="roleBack">' + icons[12] + ' Kembali</button>' }<form id="login" novalidate ${selectedRole ? '' : 'hidden' }><label>${selectedRole === 'student' ? 'NIM' : 'NIP' }<input name="id" required autocomplete="username"></label><label>Password${passwordField('pw', true, 'current-password') }</label><button type="submit" class="clean-submit">Masuk</button><p id="err" class="error" role="alert"></p></form></section><p class="clean-support">Butuh bantuan? @BAUNISEMAROBOT<br><small>© 2026 UNISEMA</small></p></section>`;
+      $('top').innerHTML = '';
+      root.querySelectorAll('[data-role-choice]').forEach(b => b.onclick = () => login(b.dataset.roleChoice));
+      if ($('roleBack')) $('roleBack').onclick = () => login();
+      $('login').onsubmit = async e => {
+        e.preventDefault();
+        if (!validateForm(e.target)) return;
+        const f = new FormData(e.target), btn = e.target.querySelector('button[type=submit]');
+        btn.disabled = true;
+        btn.textContent = 'Memeriksa akun…';
+        $('err').textContent = '';
+        try {
+          const u = await api('login', {
+            id: str(f.get('id')).trim(),
+            password: f.get('pw'),
+            role: selectedRole
+          });
+          if (u.role !== selectedRole || !u.token || !u.id) throw Error('Akun atau sesi tidak valid untuk akses yang dipilih.');
+          user = {
+            ...u,
+            nim: u.role === 'student' ? str(u.id) : '',
+            nip: u.role !== 'student' ? str(u.id) : '',
+            prodiCode: u.prodi
+          };
+          page = 'Dashboard';
+          lastSync = 0;
+          filter = '';
+          query = '';
+          bankProdi = '';
+          bankKode = '';
+          bankDirty = false;
+          rememberPage();
+          await reload();
+          // After token expiry, restore an unfinished exam only from a verified server session.
+          if (user.role === 'student') {
+            const unfinished=sessions.find(s=>!s.done&&readStorage(examKey(s.id)));
+            if(unfinished)try{await resumeExam(unfinished.id);}catch(e){uiAlert(e.message);}
+          }
+        }
+        catch (e) {
+          user = null;
+          removeStorage(STORAGE_KEY);
+          if($('err'))$('err').textContent=e.message;else{login(selectedRole);$('err').textContent=e.message;}
+          btn.disabled = false;
+          btn.textContent = 'Masuk';
+        }
+      }
+    }
+
+    // ==================================================
+    // 05. Komponen tampilan dan navigasi
+    // ==================================================
+    function shown() {
+      return courses.filter(c => (user.role === 'admin' ? (!filter || c.prodi === filter) : c.prodi === user.prodi) && (!query || c.nama.toLowerCase().includes(query.toLowerCase())))
+    }
+
+    function state(c) {
+      if (c.courseStatus === 'NONAKTIF') return 'Nonaktif';
+      const ss = sessions.find(x => x.nim === user.nim && x.kode === c.kode);
+      return ss ? ss.status === 'NONAKTIF' ? 'Nonaktif' : ss.done ? 'Selesai' : 'Sedang dikerjakan' : !c.scheduled ? 'Belum dijadwalkan' : c.status !== 'AKTIF' || !c.count || !Number.isFinite(c.open) || now() < c.open ? 'Belum dibuka' : now() >= c.close ? 'Ditutup' : 'Tersedia'
+    }
+
+    function badge(s) {
+      return '<span class="tag ' + (['Selesai', 'Tersedia', 'AKTIF', 'Aktif'].includes(s) ? 'green' : '') + '">'
+        + esc(s === 'AKTIF' ? 'Aktif' : s === 'NONAKTIF' ? 'Nonaktif' : s) + '</span>'
+    }
+
+    function tbl(h, rows) {
+      return rows.length ? '<div class="record-list" role="list">' + rows.map(r => '<article class="record" role="listitem"><div class="record-head"><small>' + esc(h[0]) + ' · ' + r[0]
+        + '</small><h3>' + r[1] + '</h3></div><dl class="record-fields">' + r.slice(2).map((x, i) => h[i + 2] === 'Aksi' ? '' : '<div><dt>' + esc(h[i + 2]) + '</dt><dd>' + x + '</dd></div>').join('')
+        + '</dl>' + (h.includes('Aksi') ? '<div class="record-actions">' + r[h.indexOf('Aksi')] + '</div>' : '')
+        + '</article>').join('') + '</div>' : '<div class="card empty"><h3>Belum ada data</h3><p>Data akan ditampilkan di sini.</p></div>'
+    }
+
+    function title(t, sub) {
+      return '<div class="page-heading"><h1>' + t + '</h1><p class="muted">' + sub + '</p></div>'
+    }
+
+    function fields(name, label, type = 'text') {
+      return '<label class="field">' + label + '<input name="' + name + '" type="' + type + '" required></label>'
+    }
+
+    function sel(name, label, opts) {
+      return '<label class="field">' + label + '<select name="' + name + '" required>' + opts.map(x => '<option value="' + esc(x[0]) + '">' + esc(x[1]) + '</option>').join('')
+        + '</select></label>'
+    }
+
+    function form(t, html, fn, context = null) {
+      modalContext=context; modalValues={};
+      $('mt').textContent = t;
+      $('modalMark').innerHTML = t.startsWith('Edit') ? icons[10] : icons[4];
+      $('mb').innerHTML = (t.startsWith('Edit') ? '<p class="muted modal-caption">Perbarui informasi ' + esc(t.slice(5)) + ' yang dipilih.</p>' : '')
+        + '<form id="modalform" novalidate>' + html + '<p id="modalError" class="error" role="alert"></p></form>';
+      $('confirm').textContent = t.startsWith('Edit') ? 'Simpan perubahan' : 'Simpan';
+      const mf=$('modalform');
+      mf.addEventListener('input',()=>{
+        modalValues=Object.fromEntries([...new FormData(mf)].filter(([key])=>!/password/i.test(key)));
+        rememberPage();
+      });
+      $('confirm').onclick = async() => {
+        if ($('confirm').disabled || !validateForm($('modalform'))) return;
+        const btn = $('confirm'), label=btn.textContent, values=Object.fromEntries(new FormData(mf));
+        btn.disabled=true; $('cancel').disabled=true; $('modalX').disabled=true;
+        btn.textContent='Menyimpan…'; mf.setAttribute('aria-busy','true');
+        mf.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=true);
+        $('modalError').textContent='';
+        beginMutation();
+        try {
+          await fn(values);
+          clearModalDraft();
+          $('modal').close();
+          render();
+          uiAlert('Perubahan berhasil disimpan.', 'Berhasil');
+        } catch (e) {
+          if ($('modalError')) $('modalError').textContent=e.message; else uiAlert(e.message);
+        } finally {
+          btn.disabled=false; btn.textContent=label;
+          $('cancel').disabled=false; $('modalX').disabled=false;
+          mf.removeAttribute('aria-busy');
+          mf.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=false);
+          endMutation();
+        }
+      };
+      $('modal').showModal();
+      rememberPage();
+    }
+    $('modal').addEventListener('close',clearModalDraft);
+    $('cancel').onclick = () => $('modal').close();
+    $('modalX').onclick = () => {
+      if (!$('confirm').disabled) $('modal').close()
+    };
+    $('modal').addEventListener('cancel', e => {
+      if ($('confirm').disabled) e.preventDefault()
+    });
+
+    // ==================================================
+    // 06. Dashboard dan agenda mahasiswa
+    // ==================================================
+    function courseProgress(c) {
+      let x = sessions.find(s => s.nim === user.nim && s.kode === c.kode);
+      return x ? (x.done ? 100 : Math.round(Object.keys(x.answers).length / Math.max(x.count, 1) * 100)) : 0
+    }
+    let calendarShift = 0;
+
+    function calendarWeek(list) {
+      const today = new Date(now() + 7 * 3600000);
+      today.setUTCHours(0, 0, 0, 0);
+      const monday = new Date(today);
+      monday.setUTCDate(today.getUTCDate() - (today.getUTCDay() + 6) % 7 + calendarShift * 7);
+      const dates = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(monday);
+        d.setUTCDate(d.getUTCDate() + i);
+        return d
+      });
+      const keys = new Set(list.map(c => c.buka.slice(0, 10)));
+      return '<section class="calendar-card"><div class="row"><h3>' + esc(monday.toLocaleDateString('id-ID', {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC'
+      })) + '</h3><div class="calendar-controls"><button class="secondary" id="weekPrev" aria-label="Minggu sebelumnya">‹</button><button class="secondary" id="weekNext" aria-label="Minggu berikutnya">›</button></div></div><div class="week-grid">'
+        + ['S', 'S', 'R', 'K', 'J', 'S', 'M'].map(d => '<small>' + d + '</small>').join('') + dates.map(d => '<span class="' + (keys.has(d.toISOString().slice(0, 10)) ? 'scheduled-day' : '') + '">' + d.getUTCDate()
+        + '</span>').join('') + '</div><small class="calendar-legend"><i></i> Ujian terjadwal</small></section>';
+    }
+
+    function studentAgenda(cs) {
+      const list = cs.filter(c => c.scheduled && c.status === 'AKTIF' && c.buka).sort((a, b) => a.buka.localeCompare(b.buka));
+      const grouped = {};
+      for (const c of list)(grouped[c.buka.slice(0, 10)] ??= []).push(c);
+      return calendarWeek(list) + (list.length ? Object.entries(grouped).map(([date, items]) => '<section class="agenda-day"><h3>'
+        + esc(new Date(date + 'T12:00:00+07:00').toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'Asia/Jakarta'
+      })) + '</h3>' + items.map(c => '<div class="agenda-row"><div class="agenda-time"><b>' + esc(c.buka.slice(11, 16).replace(':', '.'))
+        + '</b><small>' + esc(c.tutup.slice(0, 10) === date ? c.tutup.slice(11, 16).replace(':', '.') : c.tutup.replace('T', ' '))
+        + '</small></div><article><b>' + esc(c.nama) + '</b><p>Ujian akhir semester</p><small>' + c.durasi
+        + ' menit · CBT</small></article></div>').join('') + '</section>').join('') : '<div class="card empty">Belum ada jadwal ujian.</div>')
+        + '<p class="agenda-note">Kerjakan ujian melalui halaman Mata kuliah sesuai jadwal.</p>';
+    }
+
+    function studentCatalog(cs) {
+      return '<div class="catalog-summary"><div><strong>' + new Set(cs.map(c => c.courseId)).size + '</strong><small>Total mata kuliah</small></div><div><strong>'
+        + cs.filter(c => state(c) === 'Selesai').length + '</strong><small>Ujian selesai</small></div></div>'
+        + (cs.length ? cs.map(c => {
+        let st = state(c);
+        return '<article class="sim-course"><div class="row"><span class="metric-icon">' + icons[3] + '</span><div class="course-title"><small>'
+          + esc(c.courseId) + '</small><b>' + esc(c.nama) + '</b></div></div><div class="row"><small>'
+          + c.count + ' soal · ' + c.durasi + ' menit</small>' + badge(st) + '</div>' + (st === 'Selesai' ? '<button class="secondary full" data-page="Hasil Ujian">Lihat hasil</button>' : '<button class="full" data-start="' + esc(c.kode) + '" '
+          + (!['Tersedia', 'Sedang dikerjakan'].includes(st) ? 'disabled' : '') + '>' + (st === 'Tersedia' ? 'Mulai ujian' : st === 'Sedang dikerjakan' ? 'Lanjutkan ujian' : 'Belum tersedia')
+          + '</button>') + '</article>'
+      }).join('') : '<div class="card empty">Belum ada mata kuliah.</div>')
+    }
+
+    function coursecards() {
+      let cs = shown();
+      return cs.length ? '<div class="cards">' + cs.map(c => '<section class="card"><div class="book-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4c4-1 7 0 8 2v15c-2-2-5-3-8-2zm18 0c-4-1-7 0-8 2v15c2-2 5-3 8-2z"/></svg></div><div class="row"><small>'
+        + esc(c.kode) + '</small>' + badge(state(c)) + '</div><h3 style="margin-top:14px">' + esc(c.nama)
+        + '</h3><p class="muted">' + esc(c.prodi) + ' · ' + c.durasi + ' menit · ' + c.count + ' soal</p>'
+        + (user.role === 'student' ? '<button class="full" data-start="' + esc(c.kode) + '" ' + (!['Tersedia', 'Sedang dikerjakan'].includes(state(c)) ? 'disabled' : '')
+        + '>' + (state(c) === 'Sedang dikerjakan' ? 'Lanjutkan ujian' : state(c) === 'Selesai' ? 'Ujian selesai' : 'Mulai Ujian')
+        + '</button>' : '') + '<div class="course-progress" aria-label="Progres ujian"><i style="width:'
+        + courseProgress(c) + '%"></i></div></section>').join('') + '</div>' : '<div class="card empty"><div class="symbol">▤</div><h2>Belum ada mata kuliah</h2><p class="muted">Data akan tersedia setelah admin menambahkan mata kuliah.</p></div>'
+    }
+
+    function filters() {
+      return '<div class="filter">' + (user.role === 'admin' ? '<select id="filter"><option value="">Semua program studi</option>'
+        + prodis.map(p => '<option ' + (p === filter ? 'selected' : '') + '>' + esc(p) + '</option>').join('')
+        + '</select>' : '<span class="tag blue">' + esc(user.prodi) + '</span>') + '<input id="search" placeholder="Cari mata kuliah" value="'
+        + esc(query) + '"><button class="secondary" id="apply">Cari</button></div>'
+    }
+
+    function render() {
+      if(!user)return;
+      rememberPage();
+      if (isStaff()) {
+        renderGrading();
+        return;
+      }
+      let admin = user.role === 'admin';
+      document.body.dataset.role = user.role;
+      $('top').innerHTML = '<span class="tag blue">' + (admin ? 'Admin BAU' : 'Mahasiswa') + '</span><button class="secondary" id="logout" aria-label="Keluar">'
+        + icons[9] + '</button>';
+      $('logout').onclick = logout;
+      root.innerHTML = '<div class="shell"><aside><div class="profile"><div class="avatar">' + (admin ? 'BA' : 'M')
+        + '</div><div><b>' + esc(user.nama) + '</b><br><small>' + esc(admin ? 'Administrator' : user.prodi)
+        + '</small></div></div><div class="eyebrow">Menu utama</div>' + (admin ? [
+        ['Dashboard', 'Beranda', 0, ['Dashboard']],
+        ['Master Data', 'Data', 1, ['Master Data', 'Data Mahasiswa', 'Program Studi', 'Mata Kuliah', 'Log Aktivitas']],
+        ['Kelola Ujian', 'Ujian', 4, ['Kelola Ujian', 'Bank Soal', 'Jadwal UAS']],
+        ['Monitoring Ujian', 'Pantau', 6, ['Monitoring Ujian']],
+        ['Rekap Nilai', 'Nilai', 7, ['Rekap Nilai']]
+      ] : menus.student.map((n, i) => [n, ['Beranda', 'Mata kuliah', 'Jadwal UAS', 'Hasil ujian'][i], [0, 3, 5, 7][i], [n]])).map(([n, label, icon, children]) => '<button class="nav ' + (children.includes(page) ? 'active' : '') + '" data-page="' + n + '" '
+        + (children.includes(page) ? 'aria-current="page"' : '') + '><span class="nav-icon">' + icons[icon]
+        + '</span>' + label + '</button>').join('') + '</aside><main id="main"></main></div>';
+      let m = $('main'), cs = shown();
+      if (page === 'Dashboard') {
+        if (admin) {
+          let metrics = [
+            ['Data Mahasiswa', (raw['Akun Mahasiswa'] || []).length, 'Mahasiswa', 1],
+            ['Program Studi', prodis.length, 'Prodi', 2],
+            ['Mata Kuliah', (raw['Mata Kuliah'] || []).length, 'Matkul', 3],
+            ['Monitoring Ujian', sessions.filter(x => !x.done).length, 'Sesi aktif', 6]
+          ];
+          m.innerHTML = '<section class="admin-greeting"><div class="eyebrow">' + esc(new Date(now()).toLocaleDateString('id-ID', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'Asia/Jakarta'
+          })) + '</div><h1>Halo, ' + esc(user.nama) + '.</h1><p>Biro Administrasi Umum</p></section><div class="row section-heading"><h2>Ringkasan akademik</h2></div><div class="admin-metrics">'
+            + metrics.map(([p, n, l, i]) => '<button class="metric" data-page="' + p + '"><span class="metric-icon">' + icons[i] + '</span><strong>' + n
+            + '</strong><small>' + l + '</small></button>').join('') + '</div><div class="row section-heading"><h2>Menu pengelolaan</h2></div><div class="module-grid">'
+            + [
+            ['Data Mahasiswa', 'Mahasiswa', 1],
+            ['Program Studi', 'Program studi', 2],
+            ['Mata Kuliah', 'Mata kuliah', 3],
+            ['Bank Soal', 'Bank soal', 4],
+            ['Jadwal UAS', 'Jadwal UAS', 5],
+            ['Monitoring Ujian', 'Pantau ujian', 6],
+            ['Rekap Nilai', 'Rekap nilai', 7],
+            ['Log Aktivitas', 'Log aktivitas', 8]
+          ].map(([p, l, i]) => '<button data-page="' + p + '"><span class="metric-icon">' + icons[i] + '</span><b>' + l + '</b></button>').join('')
+            + '</div>';
+          m.innerHTML += '<div class="row section-heading recent-heading"><h2>Aktivitas terbaru</h2><button class="secondary" data-page="Log Aktivitas">Lihat semua</button></div>'
+            + ((raw['Log Aktivitas'] || []).length ? '<div class="recent-card">' + (raw['Log Aktivitas'] || []).slice(-2).reverse().map(r => '<div class="row"><span class="metric-icon">' + icons[4] + '</span><div><b>' + esc(r.Aktivitas) + ' · '
+            + esc(r.Nama_Sheet) + '</b><small>' + esc(r.Nama_Admin || adminName(r.NIP_Admin)) + '</small></div></div>').join('')
+            + '</div>' : '<div class="card empty">Belum ada aktivitas.</div>');
+        } else {
+          let done = cs.filter(c => state(c) === 'Selesai').length, total = cs.length, pct = total ? Math.round(done / total * 100) : 0;
+          let ranked = cs.slice().sort((a, b) => {
+            const priority = {
+              'Sedang dikerjakan': 0,
+              'Tersedia': 1,
+              'Belum dibuka': 2,
+              'Selesai': 3,
+              'Ditutup': 4,
+              'Belum dijadwalkan': 5
+            };
+            return (priority[state(a)] ?? 6) - (priority[state(b)] ?? 6) || a.open - b.open
+          });
+          m.innerHTML = '<section class="admin-greeting"><div class="eyebrow">' + esc(new Date(now()).toLocaleDateString('id-ID', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'Asia/Jakarta'
+          })) + '</div><h1>Halo, ' + esc(user.nama) + '.</h1><p>' + esc(user.nim) + ' · ' + esc(user.prodi)
+            + '</p><p>Selamat mengerjakan ujian.</p></section><section class="progress-panel"><div class="row"><h2>Progres ujian</h2><strong>'
+            + pct + '%</strong></div><p>' + done + ' dari ' + total + ' ujian telah diselesaikan</p><div class="progress-track"><i style="width:'
+            + pct + '%"></i></div></section><section class="student-metrics">' + [[3, total, 'Total ujian'], [15, done, 'Selesai'], [14, total - done, 'Belum ujian']].map(([i, n, label]) => '<div>' + icons[i] + '<strong>' + n + '</strong><small>' + label + '</small></div>').join('')
+            + '</section><div class="row section-heading"><h2>Ujian saya</h2><button class="section-link" data-page="Mata Kuliah">Lihat semua →</button></div>'
+            + (ranked.length ? ranked.slice(0, 3).map(c => {
+            let st = state(c), date = c.buka ? new Date(c.buka + '+07:00').toLocaleDateString('id-ID', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+              timeZone: 'Asia/Jakarta'
+            }) : 'Belum dijadwalkan';
+            return '<article class="sim-course dashboard-course"><div class="row"><small>' + esc(c.courseId) + '</small>'
+              + badge(st) + '</div><b>' + esc(c.nama) + '</b><small class="course-date">' + icons[5]
+              + esc(date) + '</small><small>' + c.count + ' soal · ' + c.durasi + ' menit</small>' + (st === 'Selesai' ? '<button class="secondary full" data-page="Hasil Ujian">Lihat hasil</button>' : ['Tersedia', 'Sedang dikerjakan'].includes(st) ? '<button class="full" data-start="' + esc(c.kode) + '">'
+              + (st === 'Tersedia' ? 'Mulai ujian' : 'Lanjutkan ujian') + '</button>' : '<button class="secondary full" data-page="Jadwal UAS">Lihat jadwal</button>')
+              + '</article>'
+          }).join('') : '<div class="card empty">Belum ada ujian.</div>');
+        }
+      }
+      else if (admin && ['Master Data', 'Kelola Ujian'].includes(page)) {
+        let master = page === 'Master Data';
+        m.innerHTML = '<div class="page-heading"><h1>' + (master ? 'Data' : 'Ujian') + '</h1><p>Pilih menu pengelolaan.</p></div><div class="admin-actions grouped-menu">'
+          + (master ? [['Data Mahasiswa', 'Akun dan identitas mahasiswa', 1], ['Program Studi', 'Daftar program studi', 2], ['Mata Kuliah', 'Mata kuliah per program studi', 3]] : [['Bank Soal', 'Paket soal dan kunci jawaban', 4], ['Jadwal UAS', 'Tanggal dan durasi ujian', 5]]).map(([p, d, i]) => '<button data-page="' + p + '"><span class="metric-icon">' + icons[i] + '</span><span><b>'
+          + ({
+          'Data Mahasiswa': 'Mahasiswa',
+          'Program Studi': 'Program studi',
+          'Mata Kuliah': 'Mata kuliah',
+          'Bank Soal': 'Bank soal'
+        } [p] || p) + '</b></span><span class="arrow">' + icons[11] + '</span></button>').join('') + '</div>'
+      }
+      else if (admin && page === 'Log Aktivitas') m.innerHTML = title('Log aktivitas', 'Riwayat perubahan oleh admin BAU.') + tbl(['Waktu', 'Nama admin', 'Aktivitas', 'Data', 'ID'], (raw['Log Aktivitas'] || []).slice().reverse().map(r => [esc(r.Timestamp), esc(r.Nama_Admin || adminName(r.NIP_Admin)), esc(r.Aktivitas), esc(r.Nama_Sheet), esc(r.ID_Data)]));
+      else if (admin && ['Data Mahasiswa', 'Program Studi', 'Mata Kuliah'].includes(page)) {
+        renderMaster(m);
+      }
+      else if (page === 'Mata Kuliah') m.innerHTML = title('Mata kuliah', 'Daftar mata kuliah dan status pengerjaan ujian.') + studentCatalog(cs);
+      else if (page === 'Bank Soal') {
+        m.innerHTML = title('Bank soal', 'Atur paket soal per mata kuliah.');
+        renderBank(m)
+      }
+      else if (!admin && page === 'Jadwal UAS') m.innerHTML = title('Jadwal UAS', 'Agenda pelaksanaan ujian · Waktu Indonesia Barat') + studentAgenda(cs);
+      else if (page === 'Jadwal UAS') m.innerHTML = title(page, 'Jadwal dan durasi pengerjaan. Waktu WIB.') + filters()
+        + tbl(['Mata kuliah', 'Prodi', 'Buka', 'Tutup', 'Durasi', ...(admin ? ['Status', 'Dibuat oleh', 'Diubah oleh', 'Aksi'] : [])], cs.map(c => [
+        esc(c.nama),
+        esc(c.prodi),
+        esc(c.buka || 'Belum dijadwalkan'),
+        esc(c.tutup || '—'),
+        c.durasi ? c.durasi + ' menit' : '—',
+        ...(admin ? [
+          esc(c.status),
+          esc(adminName((raw['Jadwal UAS'] || []).find(x => str(x.ID_Ujian) === c.kode)?.Dibuat_Oleh)),
+          esc(adminName((raw['Jadwal UAS'] || []).find(x => str(x.ID_Ujian) === c.kode)?.Diubah_Oleh)),
+          '<button class="secondary" data-schedule="' + esc(c.kode) + '">' + (c.scheduled ? 'Edit' : 'Atur jadwal')
+            + '</button>'
+        ] : [])
+      ]));
+      else if (page === 'Hasil Ujian' || page === 'Rekap Nilai') {
+        m.innerHTML = title(admin ? 'Nilai' : 'Hasil ujian', admin ? 'Rekap hasil ujian seluruh mahasiswa.' : 'Hasil ujian kamu.') + (sessions.filter(x => x.done && x.result && (admin || x.nim === user.nim)).map(x => {
+          let c = courses.find(y => y.kode === x.kode), v = x.result, final = resultFinal(v), inactive = str(v.Status).toUpperCase() === 'NONAKTIF';
+          return '<section class="result-card"><div class="row"><div><small>NIM ' + esc(x.nim) + '</small><b class="identity-name">'
+            + esc(admin ? studentName(x.nim) : user.nama) + '</b></div>' + (inactive ? badge('NONAKTIF') : gradeBadge(final))
+            + '</div><hr><b>' + esc(c?.nama || x.kode) + '</b>' + (inactive ? '<div class="grading-pending"><b>Hasil ujian nonaktif</b><small>Data tetap tercatat, tetapi tidak digunakan.</small></div>' : final ? '<div class="score-panel grading-complete"><small>Nilai akhir</small><strong>' + score(v.Nilai_Akhir)
+            + '/100</strong></div><div class="result-stats"><div><b>' + score(v.Nilai_PG) + '</b><small>PG / 65</small></div><div><b>'
+            + score(v.Nilai_Esai) + '</b><small>Esai / 35</small></div><div><b>' + esc(v.Jawaban_Benar)
+            + '/20</b><small>PG benar</small></div></div>' : '<div class="grading-pending"><b>Menunggu penilaian esai</b><small>Ujian telah dikumpulkan. Nilai akhir akan muncul otomatis setelah kelima esai selesai dinilai.</small></div>')
+            + '</section>'
+        }).join('') || '<div class="card empty">Belum ada hasil ujian.</div>') + '<button class="secondary full" id="refresh">Perbarui hasil</button>'
+      }
+      else if (page === 'Monitoring Ujian') {
+        m.innerHTML = title('Pantau', 'Monitoring pengerjaan ujian mahasiswa.') + (sessions.map(x => {
+          let n = Object.values(x.answers).filter(v => str(v).trim()).length;
+          let total = x.count || 0;
+          return '<article class="sim-record monitoring"><small>' + esc(x.nim) + '</small><b>' + esc(studentName(x.nim))
+            + '</b><small>' + esc(students.find(y => y.nim === x.nim)?.prodi || '') + '</small><hr><div class="row"><small>Progres jawaban</small><span class="tag '
+            + (x.done ? 'green' : 'blue') + '">' + n + '/' + total + '</span></div><div class="progress-track"><i style="width:'
+            + Math.min(100, total ? n / total * 100 : 0) + '%"></i></div><small>' + esc(x.status === 'NONAKTIF' ? 'Nonaktif' : x.done ? 'Selesai' : 'Sedang mengerjakan')
+            + '</small><small>' + esc(courses.find(c => c.kode === x.kode)?.nama || x.kode) + '</small></article>'
+        }).join('') || '<div class="card empty">Belum ada sesi ujian.</div>') + '<button class="secondary full" id="refresh">Perbarui data</button>'
+      }
+      if (page !== 'Dashboard' && !['Mata Kuliah', 'Bank Soal', 'Jadwal UAS'].includes(page)) {
+        m.insertAdjacentHTML('afterbegin', '<button class="back-home" data-page="Dashboard">' + icons[12] + ' Kembali ke beranda</button>')
+      }
+      if ($('weekPrev')) $('weekPrev').onclick = () => {
+        calendarShift--;
+        render()
+      };
+      if ($('weekNext')) $('weekNext').onclick = () => {
+        calendarShift++;
+        render()
+      };
+      if ($('apply')) $('apply').onclick = () => {
+        filter = $('filter')?.value || '';
+        query = $('search').value;
+        render()
+      };
+      if ($('refresh')) $('refresh').onclick = () => refreshButton($('refresh'));
+      root.querySelectorAll('[data-page]').forEach(b => b.onclick = async() => {
+        if(mutationDepth)return;
+        if (page === 'Bank Soal' && bankDirty && !await uiConfirm('Perubahan soal belum disimpan. Keluar dari halaman?')) return;
+        try {
+          bankDirty = false;
+          page = b.dataset.page;
+          filter = '';
+          query = '';
+          render();
+          if (['Monitoring Ujian', 'Rekap Nilai', 'Hasil Ujian', 'Dashboard'].includes(page)) syncInBackground()
+        } catch (e) {
+          uiAlert(e.message)
+        }
+      });
+      m.querySelectorAll('[data-start]').forEach(b => b.onclick = () => begin(b.dataset.start));
+      m.querySelectorAll('[data-schedule]').forEach(b => b.onclick = () => schedule(courses.find(x => x.kode === b.dataset.schedule)));
+    }
+
+    function input(name, label, value = '', type = 'text', required = true, readonly = false) {
+      if (type === 'password') return '<label class="field">' + esc(label) + passwordField(name, required) + '</label>';
+      return '<label class="field">' + label + '<input name="' + name + '" type="' + type + '" value="' + esc(value) + '" '
+        + (required ? 'required' : '') + ' ' + (readonly ? 'readonly' : '') + '></label>'
+    }
+
+    function select(name, label, options, value = '') {
+      return '<label class="field">' + label + '<select required name="' + name + '"><option value="">Pilih</option>'
+        + options.map(([k, v]) => '<option value="' + esc(k) + '" ' + (str(k) === str(value) ? 'selected' : '') + '>' + esc(v) + '</option>').join('')
+        + '</select></label>'
+    }
+    const statusOptions = [['AKTIF', 'Aktif'], ['NONAKTIF', 'Nonaktif']];
+    const masterConfig = {
+      'Data Mahasiswa': ['Akun Mahasiswa', 'NIM', ['NIM', 'Nama', 'Kode_Prodi', 'Status']],
+      'Program Studi': ['Program Studi', 'Kode_Prodi', ['Kode_Prodi', 'Nama_Prodi', 'Status']],
+      'Mata Kuliah': ['Mata Kuliah', 'Kode_Matkul', ['Kode_Matkul', 'Nama_Matkul', 'Kode_Prodi', 'Status']]
+    };
+
+    // ==================================================
+    // 07. Pengelolaan data oleh Admin BAU
+    // ==================================================
+    function renderMaster(m) {
+      let[sheet, key, cols] = masterConfig[page], rs = (raw[sheet] || []).filter(r => !filter || pname(r.Kode_Prodi) === filter).slice().sort((a, b) => pname(a.Kode_Prodi).localeCompare(pname(b.Kode_Prodi)));
+      const label = sheet === 'Mata Kuliah' ? 'mata kuliah' : sheet === 'Program Studi' ? 'program studi' : 'mahasiswa';
+      m.innerHTML = title(label[0].toUpperCase() + label.slice(1), sheet === 'Mata Kuliah' ? 'Kelola mata kuliah berdasarkan program studi.' : 'Kelola daftar ' + label + ' UNISEMA.')
+        + '<button class="full" id="add">+ Tambah ' + label + '</button>' + (sheet === 'Program Studi' ? '' : '<details class="filter-disclosure" ' + (filter ? 'open' : '') + '><summary>' + icons[11] + ' '
+        + (filter ? esc(filter) : 'Filter program studi') + '</summary><select id="masterFilter"><option value="">Semua program studi</option>'
+        + prodis.map(p => '<option ' + (p === filter ? 'selected' : '') + '>' + esc(p) + '</option>').join('')
+        + '</select></details>') + (rs.length ? rs.map((r, i) => '<article class="sim-record"><div class="row"><small>' + esc(r[key]) + '</small>' + badge(r.Status)
+        + '</div><b>' + esc(r.Nama || r.Nama_Prodi || r.Nama_Matkul) + '</b>' + (sheet === 'Program Studi' ? '' : '<small>' + esc(pname(r.Kode_Prodi)) + '</small>')
+        + '<div class="sim-record-foot"><div><small>Diubah oleh</small><span>' + esc(adminName(r.Diubah_Oleh || r.Dibuat_Oleh))
+        + '</span>' + (r.Dibuat_Oleh && r.Diubah_Oleh && r.Dibuat_Oleh !== r.Diubah_Oleh ? '<details class="audit-detail"><summary>Riwayat pengelola</summary>Dibuat: '
+        + esc(adminName(r.Dibuat_Oleh)) + '<br>Diubah: ' + esc(adminName(r.Diubah_Oleh)) + '</details>' : '')
+        + '</div><button class="secondary" data-edit="' + i + '">' + icons[10] + ' Edit</button></div>'
+        + (sheet === 'Akun Mahasiswa' ? '<button class="secondary full" data-reset-password="' + i + '">Reset password</button>' : '')
+        + '</article>').join('') : '<div class="card empty">Belum ada data.</div>');
+      $('add').onclick = () => editMaster(sheet, key, null);
+      if ($('masterFilter')) $('masterFilter').onchange = e => {
+        filter = e.target.value;
+        render()
+      };
+      m.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editMaster(sheet, key, rs[+b.dataset.edit]));
+      m.querySelectorAll('[data-reset-password]').forEach(b => b.onclick = () => resetStudentPassword(rs[+b.dataset.resetPassword]));
+    }
+
+    function resetStudentPassword(r) {
+      if (!r) return;
+      const id = str(r.NIM);
+      form('Reset password mahasiswa', '<p class="muted">' + esc(r.Nama) + ' · ' + esc(id) + '</p><p class="muted">Password lama tidak dapat ditampilkan. Masukkan password baru minimal 8 karakter.</p>'
+        + input('Password', 'Password baru', '', 'password') + input('ConfirmPassword', 'Ulangi password baru', '', 'password'), async f => {
+        if (f.Password.length < 8) throw Error('Password minimal 8 karakter.');
+        if (f.Password !== f.ConfirmPassword) throw Error('Konfirmasi password tidak sama.');
+        await api('saveRecord', {
+          sheet: 'Akun Mahasiswa',
+          id,
+          data: { Password: f.Password }
+        });
+      }, {kind:'password',id});
+    }
+
+    function editMaster(sheet, key, r) {
+      const x = r || {}, prodiOptions = (raw['Program Studi'] || []).filter(x => x.Status === 'AKTIF').map(x => [x.Kode_Prodi, x.Nama_Prodi]);
+      let html = (r ? '<div class="edit-context"><small>' + esc(x[key]) + '</small><b>' + esc(x.Nama || x.Nama_Prodi || x.Nama_Matkul)
+        + '</b></div>' : '') + input(key, key === 'Kode_Matkul' ? 'Kode mata kuliah' : key.replaceAll('_', ' '), x[key] || '', 'text', true, !!r);
+      if (sheet === 'Akun Mahasiswa') html += input('Nama', 'Nama', x.Nama) + select('Kode_Prodi', 'Program studi', prodiOptions, x.Kode_Prodi)
+        + input('Password', r ? 'Password baru (opsional)' : 'Password', '', 'password', !r);
+      else if (sheet === 'Program Studi') html += input('Nama_Prodi', 'Nama program studi', x.Nama_Prodi);
+      else html += input('Nama_Matkul', 'Nama mata kuliah', x.Nama_Matkul) + select('Kode_Prodi', 'Program studi', prodiOptions, x.Kode_Prodi)
+        + input('NIP_Dosen', 'NIP dosen pengampu', x.NIP_Dosen || '', 'text', false);
+      html += '<label class="field">Status ' + (sheet === 'Mata Kuliah' ? 'mata kuliah' : '') + '</label><div class="radio-line">'
+        + statusOptions.map(([v, l]) => '<label><input type="radio" name="Status" value="' + v + '" ' + ((x.Status || 'AKTIF') === v ? 'checked' : '') + '>'
+        + l + '</label>').join('') + '</div>';
+      form((r ? 'Edit ' : 'Tambah ') + (sheet === 'Mata Kuliah' ? 'mata kuliah' : sheet === 'Program Studi' ? 'program studi' : 'mahasiswa'), html, async f => {
+        if (!r && (raw[sheet] || []).some(x => str(x[key]) === f[key].trim())) throw Error('ID sudah terdaftar.');
+        if (f.Password === '') delete f.Password;
+        await api('saveRecord', {
+          sheet,
+          id: f[key].trim(),
+          data: f
+        });
+      }, {kind:'master',sheet,key,id:r?str(r[key]):null});
+    }
+
+    function schedule(c) {
+      const e = (raw['Jadwal UAS'] || []).find(x => str(x.ID_Ujian) === c.kode), id = e ? c.kode : 'UAS-' + c.courseId;
+      form('Atur jadwal · ' + c.nama, input('buka', 'Waktu buka (WIB)', c.buka, 'datetime-local') + input('tutup', 'Waktu tutup (WIB)', c.tutup, 'datetime-local')
+        + input('Durasi_Menit', 'Durasi menit', c.durasi || '', 'number') + select('Status', 'Status', statusOptions, e?.Status || 'AKTIF'), async f => {
+        if (f.tutup <= f.buka || +f.Durasi_Menit < 1) throw Error('Jadwal tidak valid');
+        await api('saveRecord', {
+          sheet: 'Jadwal UAS',
+          id,
+          data: {
+            ID_Ujian: id,
+            Kode_Matkul: c.courseId,
+            Tanggal_Buka: f.buka.slice(0, 10),
+            Jam_Buka: f.buka.slice(11),
+            Tanggal_Tutup: f.tutup.slice(0, 10),
+            Jam_Tutup: f.tutup.slice(11),
+            Durasi_Menit: +f.Durasi_Menit,
+            Status: f.Status
+          }
+        });
+      }, {kind:'schedule',kode:c.kode});
+    }
+    let bankProdi = '', bankKode = '', bankDraft = [], bankDirty = false;
+
+    function groupedCards() {
+      if (user.role !== 'admin') return coursecards();
+      let selected = shown();
+      if (!selected.length) return coursecards();
+      let saved = filter;
+      let html = '';
+      for (const p of prodis) {
+        let count = selected.filter(c => c.prodi === p).length;
+        if (!count) continue;
+        filter = p;
+        html += '<section class="bank-group"><div class="row"><h2>' + esc(p) + '</h2><span class="tag blue">' + count
+          + ' mata kuliah</span></div>' + coursecards() + '</section>'
+      }
+      filter = saved;
+      return '<div class="program-grid">' + html + '</div>'
+    }
+
+    // ==================================================
+    // 08. Bank soal dan pengaturan ujian
+    // ==================================================
+    function renderBank(m) {
+      m.innerHTML += '<section class="card"><div class="bank-steps"><label>Program studi<select id="bp"><option value="">Pilih program studi</option>'
+        + prodis.map(p => '<option value="' + esc(p) + '" ' + (p === bankProdi ? 'selected' : '') + '>' + esc(p) + '</option>').join('')
+        + '</select></label><label>Mata kuliah<select id="bk" disabled><option value="">Pilih mata kuliah</option></select></label><div class="bank-amount"><label>Paket soal<input id="bn" type="number" value="25" readonly disabled></label><button id="generate" disabled>Atur</button></div></div><div id="bankStatus" class="bank-status" role="status"></div></section><div id="bankModal"><div id="editor"></div></div>';
+      async function leave() {
+        return !bankDirty || await uiConfirm('Perubahan soal belum disimpan. Pindah mata kuliah?')
+      }
+      function load() {
+        let c = courses.find(c => c.kode === bankKode && c.prodi === bankProdi);
+        bankDraft = c ? questions.filter(q => q.kode === c.kode).map(q => ({
+          q: q.q,
+          a: [...q.a],
+          key: q.key,
+          type: q.type,
+          rubric: q.rubric,
+          status: q.status
+        })) : [];
+        bankDirty = false;
+        rememberPage();
+        $('bn').disabled = !c;
+        $('generate').disabled = !c;
+        $('bn').value = 25;
+        $('bankStatus').textContent = c ? bankDraft.length + ' soal tersimpan untuk ' + c.nama + '.' : 'Pilih program studi dan mata kuliah.';
+        draw()
+      }
+      function fill() {
+        let cs = courses.filter(c => c.prodi === bankProdi && c.scheduled);
+        $('bk').innerHTML = '<option value="">' + (cs.length ? 'Pilih mata kuliah' : 'Belum ada jadwal ujian') + '</option>'
+          + cs.map(c => '<option value="' + esc(c.kode) + '">' + esc(c.nama) + ' · ' + esc(c.kode) + '</option>').join('');
+        $('bk').disabled = !cs.length;
+        if (!cs.some(c => c.kode === bankKode)) bankKode = '';
+        $('bk').value = bankKode;
+      }
+      function draw() {
+        let c = courses.find(c => c.kode === bankKode);
+        $('editor').innerHTML = !c ? '' : !bankDraft.length ? '<div class="card empty"><h2>Belum ada soal</h2><p>Klik Atur untuk membuat 20 PG dan 5 esai.</p></div>' : '<div class="row section-heading"><h2>Paket soal</h2><span class="tag blue">' + bankDraft.length
+          + ' soal</span></div><form id="bankForm" novalidate>' + bankDraft.map((q, i) => '<section class="card question-editor"><div class="row"><h3>Soal ' + (i + 1) + '</h3><span class="tag">'
+          + (isEssay(q) ? 'Esai · 7 poin' : 'PG · 3,25 poin') + (q.status === 'NONAKTIF' ? ' · Nonaktif' : '')
+          + '</span></div><label class="field">Pertanyaan<textarea required data-i="' + i + '" data-f="q" placeholder="Masukkan pertanyaan">'
+          + esc(q.q) + '</textarea></label>' + (isEssay(q) ? '<label class="field">Kriteria penilaian (0–7)<textarea required data-i="' + i
+          + '" data-f="rubric" placeholder="Pedoman penilaian esai">' + esc(q.rubric) + '</textarea></label>' : Array.from('ABCD').map((a, j) => '<label class="choice-row"><span class="letter">' + a + '</span><input required data-i="' + i + '" data-f="'
+          + j + '" data-correct="' + (q.key === j) + '" placeholder="Pilihan ' + a + '" value="' + esc(q.a[j])
+          + '"></label>').join('') + '<label class="field">Kunci jawaban</label><div class="radio-line">'
+          + Array.from('ABCD').map((a, j) => '<label><input type="radio" name="key-' + i + '" required data-i="' + i + '" data-f="key" value="' + j + '" '
+          + (q.key === j ? 'checked' : '') + '>' + a + '</label>').join('') + '</div>') + '</section>').join('')
+          + '<div class="bank-footer"><div class="bank-weight">20 PG × 3,25 + 5 esai × 7 = 100 poin</div><button type="submit" '
+          + (!bankDirty ? 'disabled' : '') + '>Simpan paket soal</button></div></form>';
+        let f = $('bankForm');
+        if (!f) return;
+        f.oninput = e => {
+          let t = e.target;
+          if (t.dataset.i === undefined) return;
+          let q = bankDraft[+t.dataset.i], k = t.dataset.f;
+          if (k === 'q') q.q = t.value; else if (k === 'rubric') q.rubric = t.value; else if (k === 'key') {
+            q.key = t.value === '' ? null : +t.value;
+            t.closest('.question-editor').querySelectorAll('.choice-row input').forEach((el, j) => el.dataset.correct = String(j === q.key));
+          } else q.a[+k] = t.value;
+          bankDirty = true;
+          rememberPage();
+          f.querySelector('button[type=submit]').disabled = false
+        };
+        f.onsubmit = async e => {
+          e.preventDefault();
+          if (!validateForm(f)) return;
+          if (sessions.some(s => s.kode === bankKode)) {
+            uiAlert('Paket soal tidak dapat diubah setelah ujian dimulai.');
+            return
+          }
+          if (bankDraft.length !== 25 || bankDraft.filter(isEssay).length !== 5 || bankDraft.some(q => !q.q.trim() || (isEssay(q) ? !q.rubric?.trim() : q.a.some(a => !a.trim()) || q.key === null || q.key < 0))) {
+            uiAlert('Lengkapi semua pertanyaan, pilihan dan kunci.');
+            return
+          }
+          let btn = f.querySelector('button[type=submit]');
+          if(btn.disabled || mutationDepth)return;
+          btn.disabled = true;
+          btn.textContent='Menyimpan paket…';
+          beginMutation();
+          f.querySelectorAll('input,textarea,select').forEach(x => x.disabled = true);
+          $('bp').disabled = true;
+          $('bk').disabled = true;
+          $('generate').disabled = true;
+          try {
+            const saved=await api('saveQuestions', {
+              examId: bankKode,
+              questions: bankDraft.map(q => ({
+                Jenis_Soal: isEssay(q) ? 'ESAI' : 'PG',
+                Bobot: isEssay(q) ? 7 : 3.25,
+                Pertanyaan: q.q,
+                Pilihan_A: isEssay(q) ? '' : q.a[0],
+                Pilihan_B: isEssay(q) ? '' : q.a[1],
+                Pilihan_C: isEssay(q) ? '' : q.a[2],
+                Pilihan_D: isEssay(q) ? '' : q.a[3],
+                Kunci_Jawaban: isEssay(q) ? '' : 'ABCD'[q.key],
+                Kriteria_Penilaian: isEssay(q) ? q.rubric : ''
+              }))
+            });
+            bankDirty=false;
+            if(Array.isArray(saved.records)){
+              raw['Bank Soal']=(raw['Bank Soal']||[]).filter(q=>str(q.ID_Ujian)!==bankKode).concat(saved.records);
+              deriveData();
+            }else await refresh();
+            load();
+            rememberPage();
+            $('bankStatus').textContent = 'Seluruh soal berhasil disimpan.';
+            uiAlert('Paket soal berhasil disimpan.', 'Berhasil');
+          }
+          catch (e) {
+            uiAlert(e.message)
+          } finally {
+            btn.disabled = false;
+            btn.textContent='Simpan paket soal';
+            endMutation();
+            f.querySelectorAll('input,textarea,select').forEach(x => x.disabled = false);
+            $('bp').disabled = false;
+            $('bk').disabled = false;
+            $('generate').disabled = false;
+          }
+        }
+      }
+      $('bp').onchange = async e => {
+        if (!await leave()) {
+          e.target.value = bankProdi;
+          return
+        }
+        bankProdi = e.target.value;
+        bankKode = '';
+        fill();
+        load()
+      };
+      $('bk').onchange = async e => {
+        if (!await leave()) {
+          e.target.value = bankKode;
+          return
+        }
+        bankKode = e.target.value;
+        load()
+      };
+      $('generate').onclick = async() => {
+        let pg = bankDraft.filter(q => !isEssay(q)), es = bankDraft.filter(isEssay);
+        if ((pg.length > 20 || es.length > 5) && !await uiConfirm('Sesuaikan paket menjadi 20 PG dan 5 esai? Soal yang melebihi kuota akan dihapus dari draf.')) return;
+        bankDraft = Array.from({ length: 25 }, (_, i) => i < 20 ? (pg[i] || {
+          q: '',
+          a: ['', '', '', ''],
+          key: null,
+          type: 'PG',
+          rubric: ''
+        }) : (es[i - 20] || {
+          q: '',
+          a: ['', '', '', ''],
+          key: null,
+          type: 'ESAI',
+          rubric: ''
+        }));
+        bankDirty = true;
+        rememberPage();
+        draw();
+        $('editor').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      };
+      fill();
+      if(bankDirty && bankKode && bankDraft.length){
+        $('bn').disabled=false; $('generate').disabled=false;
+        $('bankStatus').textContent='Draf soal belum disimpan.';
+        draw();
+      }else load();
+    }
+
+    async function resetSessionNotice(e) {
+      if (!/sudah direset|telah direset/i.test(e.message)) return false;
+      clearInterval(interval);
+      clearTimeout(autoSaveTimer);
+      if (active && user) removeStorage(examKey(active.id));
+      active = null;
+      pendingStart='';
+      if ($('modal').open) $('modal').close();
+      page = 'Dashboard';
+      try {
+        await reload()
+      } catch (err) {
+        render();
+      }
+      uiAlert('Sesi ujian tidak tersedia. Silakan mulai kembali jika jadwal masih terbuka.');
+      return true;
+    }
+
+    // ==================================================
+    // 09. Pelaksanaan ujian mahasiswa
+    // ==================================================
+    function acceptExam(d, preferredIndex = 0) {
+      offset=d.serverNow-Date.now();
+      const r=d.session,q=d.questions;
+      const draft=readStorage(examKey(str(r.ID_Sesi)));
+      active={id:str(r.ID_Sesi),kode:str(r.ID_Ujian),nim:user.nim,session:r,q,answers:{},pending:{},deadline:new Date(r.Batas_Waktu).getTime(),done:false};
+      for(const a of d.answers||[]){
+        const i=q.findIndex(x=>str(x.id)===str(a.ID_Soal));
+        if(i<0)continue;
+        const v=isEssay(q[i])?str(a.Jawaban):'ABCD'.indexOf(a.Jawaban);
+        if(isEssay(q[i])?!!v.trim():v>=0)active.answers[i]=v;
+      }
+      if(draft && draft.deadline===active.deadline){
+        for(const [key,val] of Object.entries(draft.pending||{})){
+          const i=q.findIndex(x=>str(x.id)===key);
+          if(i<0)continue;
+          if(isEssay(q[i]) && typeof val==='string' && val.length<=12000){
+            active.pending[key]=val;
+            if(val.trim())active.answers[i]=val;else delete active.answers[i];
+          }else if(!isEssay(q[i])&&/^[A-D]$/.test(val)){
+            active.pending[key]=val;active.answers[i]='ABCD'.indexOf(val);
+          }
+        }
+      }
+      idx=Math.max(0,Math.min(q.length-1,Number(draft?.idx ?? preferredIndex)||0));
+      pendingStart='';retryCount=0;
+      $('top').innerHTML='<span class="tag blue">'+esc(user.nama)+'</span>';
+      updateExamRaw(active);rememberExam();rememberPage();
+      exam();if(Object.keys(active?.pending||{}).length)queueSave(1500+Math.random()*2000);
+    }
+    async function resumeExam(sid){
+      const d=await api('resume',{sessionId:sid});
+      if(d.result){
+        const draft=readStorage(examKey(sid));
+        removeStorage(examKey(sid));
+        await showResult(false,d.result);
+        if(draft && Object.keys(draft.pending||{}).length)uiAlert('Ujian sudah berakhir. Perubahan jawaban yang masih tertunda tidak dapat dikirim setelah batas waktu.');
+        return;
+      }
+      acceptExam(d);
+    }
+    async function begin(k) {
+      const c=courses.find(x=>x.kode===k),ss=sessions.find(x=>x.kode===k&&x.nim===user.nim);
+      if(!c||ss?.done||mutationDepth)return;
+      async function start(){
+        const btn=$('confirm'),old=btn.textContent;
+        if(mutationDepth)return;
+        pendingStart=k;beginMutation();
+        btn.disabled=true;$('cancel').disabled=true;btn.textContent='Memuat ujian…';
+        try{
+          const d=await api(ss?'resume':'start',ss?{sessionId:ss.id}:{examId:k});
+          if($('modal').open)$('modal').close();
+          if(d.result){pendingStart='';await showResult(false,d.result);return;}
+          acceptExam(d);
+        }catch(e){if(!await resetSessionNotice(e))uiAlert(e.message);}
+        finally{pendingStart='';endMutation();btn.disabled=false;btn.textContent=old;$('cancel').disabled=false;}
+      }
+      if(ss&&!ss.done){await start();return;}
+      $('modalMark').innerHTML=icons[6];
+      $('mt').textContent='Mulai ujian?';
+      $('mb').textContent=c.nama+' · '+c.count+' soal · '+c.durasi+' menit. 20 PG (65 poin) dan 5 esai (35 poin). Nilai akhir tersedia setelah penilaian esai. Timer dimulai setelah konfirmasi.';
+      $('confirm').textContent='Mulai ujian';$('confirm').onclick=start;$('modal').showModal();
+    }
+
+    // Each answer is recorded locally immediately; network I/O is batched.
+    function answerCount(s){return Object.keys(s.answers).length;}
+    function answerPayload(s){return Object.entries(s.pending).map(([questionId,answer])=>({questionId,answer}));}
+    function setSaveStatus(message){if($('saveStatus'))$('saveStatus').textContent=message;}
+    function markAnswer(s,i,v){
+      if(active!==s||finishing||now()>=s.deadline)return;
+      const q=s.q[i],key=str(q.id),value=isEssay(q)?str(v):'ABCD'[v];
+      if(isEssay(q)&&!value.trim())delete s.answers[i];else s.answers[i]=v;
+      s.pending[key]=value;
+      const bar=root.querySelector('.exam-progress .progress-track i');
+      if(bar)bar.style.width=answerCount(s)/s.q.length*100+'%';
+      const nav=root.querySelector('[data-num="'+i+'"]');
+      if(nav)nav.classList.toggle('answered',s.answers[i]!==undefined);
+      if($('answerCount'))$('answerCount').textContent=answerCount(s)+' / '+s.q.length+' dijawab';
+      const stored=rememberExam();
+      setSaveStatus(stored?'Jawaban tersimpan sementara. Menunggu sinkronisasi…':'Jawaban belum tersimpan ke server. Jangan tutup halaman.');
+      if(!autoSavePromise)queueSave();
+      if(!stored)queueSave(500);
+    }
+    function queueSave(delay){
+      if(!active||finishing)return;
+      const left=active.deadline-now();
+      const wait=delay??(left<60000?2000+Math.random()*2000:15000+Math.random()*10000);
+      const due=Date.now()+wait;
+      if(autoSaveTimer&&saveDue<=due)return;
+      clearTimeout(autoSaveTimer);saveDue=due;
+      autoSaveTimer=setTimeout(()=>{autoSaveTimer=null;saveDue=0;flushAnswers();},Math.max(100,wait));
+    }
+    async function flushAnswers(){
+      if(autoSavePromise)return autoSavePromise;
+      const s=active;
+      if(!s||finishing||!Object.keys(s.pending).length)return true;
+      if(now()>=s.deadline){finish(s);return false;}
+      if(!navigator.onLine){setSaveStatus('Koneksi terputus. Jawaban menunggu sinkronisasi.');queueSave(5000+Math.random()*3000);return false;}
+      const batch=answerPayload(s);
+      saving=true;setSaveStatus('Menyinkronkan jawaban…');
+      autoSavePromise=(async()=>{
+        try{
+          const d=await api('saveBatch',{sessionId:s.id,answers:batch});
+          if(active!==s)return false;
+          if(d.result){await showResult(true,d.result);return false;}
+          if(!d.saved)throw Error('Server belum mengonfirmasi penyimpanan.');
+          for(const item of batch)if(s.pending[item.questionId]===item.answer)delete s.pending[item.questionId];
+          offset=d.serverNow-Date.now();retryCount=0;updateExamRaw(s);rememberExam();
+          setSaveStatus(Object.keys(s.pending).length?'Ada perubahan baru, menunggu sinkronisasi…':'Semua jawaban tersimpan di server.');
+          return true;
+        }catch(e){
+          if(active===s){
+            if(await resetSessionNotice(e))return false;
+            retryCount++;
+            setSaveStatus(forceLogin(e)?'Sesi login berakhir. Muat ulang lalu masuk kembali; draf tersimpan di tab ini.':'Sinkronisasi tertunda. Jawaban akan dicoba lagi.');
+            if(forceLogin(e)){rememberExam();login('student');uiAlert('Sesi login berakhir. Masuk kembali untuk melanjutkan ujian.');}
+          }
+          return false;
+        }finally{
+          saving=false;autoSavePromise=null;
+          if(active===s&&!finishing&&Object.keys(s.pending).length)queueSave(retryCount?Math.min(15000,3000*Math.pow(2,Math.min(retryCount,3)))+Math.random()*2000:undefined);
+        }
+      })();
+      return autoSavePromise;
+    }
+    function exam() {
+      document.body.dataset.role = 'exam';
+      let s = active;
+      if (!s || s.done) return;
+      clearInterval(interval);
+      const localOK=rememberExam();rememberPage();
+      let q = s.q[idx], c = courses.find(x => x.kode === s.kode);
+      root.innerHTML = '<main><div class="row exam-head"><div><div class="eyebrow">Ujian berlangsung · ' + esc(user.prodi)
+        + '</div><h1>' + esc(c?.nama||s.kode) + '</h1></div><div class="timer" id="time"></div></div><div class="exam-progress"><span>Soal '
+        + (idx + 1) + ' / ' + s.q.length + '</span><div class="progress-track"><i style="width:' + (Object.keys(s.answers).length / s.q.length * 100)
+        + '%"></i></div></div><div class="question"><div class="card"><small>PERTANYAAN ' + (idx + 1)
+        + ' DARI ' + s.q.length + '</small><h2>' + esc(q.q) + '</h2>' + (isEssay(q) ? '<span class="tag blue">Esai · 7 poin</span><label class="field">Jawaban kamu<textarea id="essayAnswer" maxlength="12000" class="essay-input" placeholder="Tuliskan jawaban esai">'
+        + esc(s.answers[idx] || '') + '</textarea></label><button class="secondary full" id="saveEssay">Simpan jawaban esai</button>' : q.a.map((a, i) => '<label class="option"><input type="radio" name="ans" value="' + i + '" '
+        + (s.answers[idx] === i ? 'checked' : '') + '> ' + String.fromCharCode(65 + i) + '. ' + esc(a)
+        + '</label>').join('')) + '<div class="row"><button class="secondary" id="prev" ' + (!idx ? 'disabled' : '')
+        + '>Sebelumnya</button><button id="next" ' + (idx === s.q.length - 1 ? 'disabled' : '') + '>Selanjutnya</button></div></div><div class="card"><h3>Navigasi soal</h3><div class="nums">'
+        + s.q.map((q, i) => '<button data-num="' + i + '" class="' + (s.answers[i] !== undefined ? 'answered ' : '') + (idx === i ? 'current' : '')
+        + '">' + (i + 1) + '</button>').join('') + '</div><p id="answerCount">' + Object.keys(s.answers).length + ' / '
+        + s.q.length + ' dijawab</p><small id="saveStatus" role="status">Jawaban tersimpan di server.</small><p><button class="full" id="finish">Selesaikan ujian</button></p><button class="secondary full" id="back">Kembali dashboard</button></div></div></main>';
+      setSaveStatus(Object.keys(s.pending).length?(localOK?'Jawaban tersimpan sementara. Menunggu sinkronisasi…':'Jawaban belum tersimpan ke server. Jangan tutup halaman.'):'Semua jawaban tersimpan di server.');
+      root.querySelectorAll('[name=ans]').forEach(b=>b.onchange=()=>{
+        markAnswer(s,idx,+b.value);
+        exam();
+      });
+      if($('essayAnswer')){
+        $('essayAnswer').oninput=()=>markAnswer(s,idx,$('essayAnswer').value);
+        $('saveEssay').onclick=async()=>{
+          clearTimeout(autoSaveTimer);autoSaveTimer=null;
+          await flushAnswers();
+        };
+      }
+      root.querySelectorAll('[data-num]').forEach(b=>b.onclick=()=>{idx=+b.dataset.num;exam();});
+      $('prev').onclick=()=>{if(idx>0){idx--;exam();}};
+      $('next').onclick=()=>{if(idx<s.q.length-1){idx++;exam();}};
+      $('back').onclick=async()=>{
+        clearTimeout(autoSaveTimer);autoSaveTimer=null;
+        const ok=await flushAnswers();
+        if(active!==s)return;
+        if(!ok||Object.keys(s.pending).length){uiAlert('Masih ada jawaban yang belum tersimpan di server. Sambungkan internet atau coba lagi sebelum kembali.');return;}
+        updateExamRaw(s);clearInterval(interval);active=null;page='Dashboard';rememberPage();
+        render();syncInBackground();
+      };
+      $('finish').onclick=async()=>{
+        if(!await uiConfirm('Jawaban yang dikumpulkan tidak dapat diubah kembali.','Selesaikan ujian?','Kumpulkan'))return;
+        if(active===s&&!s.done)finish(s);
+      };
+      tick();
+      if(active===s&&!finishing)interval=setInterval(tick,500);
+    }
+    function updateExamRaw(s){
+      if(!s||!s.session)return;
+      const list=raw['Sesi Ujian']||[];
+      const at=list.findIndex(x=>str(x.ID_Sesi)===s.id);
+      if(at<0)list.push(s.session);else list[at]=s.session;
+      raw['Sesi Ujian']=list;
+      const other=(raw['Jawaban Mahasiswa']||[]).filter(x=>str(x.ID_Sesi)!==s.id);
+      raw['Jawaban Mahasiswa']=other.concat(Object.keys(s.answers).map(i=>({ID_Sesi:s.id,ID_Soal:s.q[i].id,Jawaban:'1'})));
+      deriveData();
+    }
+    async function showResult(expired=false,result=null){
+      const s=active,unconfirmed=!!(s&&Object.keys(s.pending).length);
+      if(s&&user)removeStorage(examKey(s.id));
+      clearInterval(interval);clearTimeout(autoSaveTimer);autoSaveTimer=null;
+      if(result){
+        if(s)updateExamRaw(s);
+        const list=raw['Hasil Ujian']||[],at=list.findIndex(x=>str(x.ID_Sesi)===str(result.ID_Sesi));
+        if(at<0)list.push(result);else list[at]=result;
+        raw['Hasil Ujian']=list;
+        const session=(raw['Sesi Ujian']||[]).find(x=>str(x.ID_Sesi)===str(result.ID_Sesi));
+        if(session&&session.Status==='MENGERJAKAN')session.Status=expired?'WAKTU_HABIS':'SELESAI';
+        deriveData();
+      }
+      active=null;pendingStart='';page='Hasil Ujian';rememberPage();
+      render();
+      if(!result){
+        try{await reload();}catch(e){uiAlert('Data hasil terbaru belum dapat dimuat. Gunakan Perbarui hasil.');}
+      }else lastSync=0; // Refresh from the server in the normal background cycle.
+      if(expired&&unconfirmed)uiAlert('Waktu ujian telah habis. Jawaban yang masih tertunda tidak dapat dikirim setelah batas waktu.');
+    }
+    async function finish(s){
+      if(finishing||active!==s)return;
+      finishing=true;clearInterval(interval);clearTimeout(autoSaveTimer);autoSaveTimer=null;
+      rememberExam();rememberPage();
+      root.querySelectorAll('button,input,textarea').forEach(x=>x.disabled=true);
+      setSaveStatus('Mengumpulkan jawaban…');
+      try{
+        if(autoSavePromise)await autoSavePromise;
+        if(active!==s)return;
+        const batch=answerPayload(s);
+        const expired=now()>=s.deadline;
+        const d=await api('submit',{sessionId:s.id,answers:batch});
+        if(!d.result)throw Error('Server belum mengonfirmasi pengumpulan.');
+        // Server reports whether the final batch was accepted before the deadline.
+        if(d.batchAccepted===true||(!expired&&d.batchAccepted!==false))s.pending={};
+        await showResult(d.batchAccepted===false||expired,d.result);
+      }catch(e){
+        if(await resetSessionNotice(e))return;
+        if(active===s){
+          rememberExam();
+          if(now()>=s.deadline){
+            setSaveStatus('Waktu habis. Pengumpulan belum terkonfirmasi. Sambungkan internet dan coba lagi.');
+            $('finish').disabled=false;$('finish').onclick=()=>finish(s);
+          }else{
+            finishing=false;exam();queueSave(3000+Math.random()*2000);
+          }
+          uiAlert('Belum berhasil mengumpulkan ujian: '+e.message);
+        }
+      }finally{finishing=false;rememberPage();}
+    }
+    function tick(){
+      if(!active||active.done||finishing)return;
+      const sec=Math.max(0,Math.ceil((active.deadline-now())/1000));
+      if($('time'))$('time').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+      if(!sec){clearInterval(interval);finish(active);}
+    }
+    window.addEventListener('online',()=>{if(active&&!finishing)queueSave(1000+Math.random()*2000);});
+    window.addEventListener('pagehide',()=>{if(active)rememberExam();rememberPage();});
+    window.addEventListener('beforeunload',e=>{
+      if(active&&Object.keys(active.pending).length&&!rememberExam()){
+        e.preventDefault();e.returnValue='';
+      }
+    });
+
+    let gradeOpenVersion=0;
+    let gradingEdit = null, gradeCourse = '', gradeStatus = '', gradeSearch = '';
+
+    // ==================================================
+    // 10. Dashboard dosen dan kaprodi
+    // ==================================================
+    function staffRoleButtons() {
+      return ['dosen', 'kaprodi'].map((r, i) => '<button data-role-choice="' + r + '"><span class="role-symbol">' + icons[i ? 2 : 4] + '</span><span><b>'
+        + roleLabels[r] + '</b><small>' + (i ? 'Pantau penilaian seluruh mata kuliah prodi.' : 'Periksa jawaban dan berikan nilai esai.')
+        + '</small></span><span class="role-arrow">' + icons[11] + '</span></button>').join('')
+    }
+
+    function gradeBadge(final) {
+      return '<span class="tag ' + (final ? 'green' : 'grading-status') + '">' + (final ? 'Sudah dinilai' : 'Menunggu penilaian')
+        + '</span>'
+    }
+
+    function scopedCourses() {
+      if (!str(user?.prodiCode) || !str(user?.id)) return [];
+      return courses.filter(c => c.prodiCode === str(user.prodiCode) && (user.role === 'kaprodi' || (raw['Mata Kuliah'] || []).some(r => str(r.Kode_Matkul) === c.courseId && (Array.isArray(r.NIP_Dosen_List) ? r.NIP_Dosen_List.map(str).includes(str(user.id)) : str(r.NIP_Dosen) === str(user.id)))))
+    }
+
+    function staffName(id) {
+      return (raw['Akun Dosen'] || []).find(d => str(d.NIP) === str(id))?.Nama || str(id) || 'Belum ditetapkan'
+    }
+
+    function courseTeacher(c) {
+      let o = (raw['Mata Kuliah'] || []).find(r => str(r.Kode_Matkul) === c.courseId);
+      return o?.Nama_Dosen || staffName(o?.NIP_Dosen)
+    }
+
+    function staffSessions() {
+      let keys = new Set(scopedCourses().map(c => c.kode));
+      return sessions.filter(s => keys.has(s.kode) && s.done && s.result)
+    }
+
+    function renderGrading() {
+      rememberPage();
+      document.body.dataset.role = user.role;
+      let kap = user.role === 'kaprodi', cc = scopedCourses(), ss = staffSessions(), done = ss.filter(s => resultFinal(s.result)).length;
+      $('top').innerHTML = '<span class="tag blue">' + roleLabels[user.role] + '</span><button class="secondary" id="logout" aria-label="Keluar">'
+        + icons[9] + '</button>';
+      $('logout').onclick = async() => {
+        if (gradingEdit?.dirty && !await uiConfirm('Keluar tanpa menyimpan perubahan?')) return;
+        logout()
+      };
+      let nav = [['Dashboard', 'Beranda', 0], ['Penilaian Esai', 'Penilaian', 4], ['Rekap Nilai', 'Rekap nilai', 7]];
+      root.innerHTML = '<div class="shell"><aside>' + nav.map(([p, l, i]) => '<button class="nav ' + (p === page ? 'active' : '') + '" data-page="' + p + '"><span class="nav-icon">' + icons[i]
+        + '</span>' + l + '</button>').join('') + '</aside><main id="main"></main></div>';
+      let m = $('main');
+      if (gradingEdit) {
+        root.querySelectorAll('aside [data-page]').forEach(b => b.onclick = async() => {
+          if(mutationDepth)return;
+          if (gradingEdit?.dirty && !await uiConfirm('Keluar tanpa menyimpan perubahan nilai?')) return;
+          gradingEdit = null;
+          page = b.dataset.page;
+          gradeCourse = '';
+          gradeStatus = '';
+          gradeSearch = '';
+          renderGrading()
+        });
+        drawGradingEditor(m);
+        return
+      }
+      const courseCard = c => {
+        let a = ss.filter(x => x.kode === c.kode), n = a.filter(x => resultFinal(x.result)).length;
+        return '<article class="sim-course grading-course"><div class="row"><span class="metric-icon">' + icons[3]
+          + '</span><div class="course-title"><small>' + esc(c.courseId) + '</small><b>' + esc(c.nama)
+          + '</b></div></div><small>Dosen pengampu: ' + esc(courseTeacher(c)) + '</small><div class="row"><small>'
+          + n + ' dari ' + a.length + ' peserta dinilai</small><span class="tag blue">' + (a.length - n)
+          + ' menunggu</span></div><div class="progress-track"><i style="width:' + (a.length ? n / a.length * 100 : 0)
+          + '%"></i></div><button class="full" data-course="' + esc(c.kode) + '" ' + (!c.scheduled ? 'disabled' : '')
+          + '>' + (c.scheduled ? 'Lihat penilaian' : 'Belum ada jadwal UAS') + '</button></article>'
+      };
+      let summary = '<div class="grading-metrics"><div class="metric"><strong>' + cc.length + '</strong><small>Mata kuliah</small></div><div class="metric"><strong>'
+        + (ss.length - done) + '</strong><small>Menunggu</small></div><div class="metric"><strong>' + done
+        + '</strong><small>Sudah dinilai</small></div></div>';
+      if (page === 'Dashboard') m.innerHTML = '<section class="admin-greeting"><div class="eyebrow">PORTAL PENILAIAN UAS</div><h1>Halo, '
+        + esc(user.nama) + '.</h1><p>' + roleLabels[user.role] + ' · ' + esc(pname(user.prodiCode)) + '</p><p>'
+        + (kap ? 'Pantau dan nilai ujian di program studi kamu.' : 'Periksa dan nilai esai mata kuliah yang kamu ampu.')
+        + '</p></section><h2>Ringkasan penilaian</h2>' + summary + '<section class="progress-panel"><div class="row"><h2>Progres penilaian</h2><strong>'
+        + (ss.length ? Math.round(done / ss.length * 100) : 0) + '%</strong></div><p>' + done + ' dari '
+        + ss.length + ' ujian selesai dinilai</p><div class="progress-track"><i style="width:" data-pct></i></div></section><div class="module-grid" style="grid-template-columns:repeat(2,1fr)">'
+        + nav.slice(1).map(([p, l, i]) => '<button data-page="' + p + '"><span class="metric-icon">' + icons[i] + '</span><b>' + l + '</b></button>').join('')
+        + '</div><div class="row section-heading"><h2>Mata kuliah</h2><button class="section-link" data-page="Penilaian Esai">Lihat semua →</button></div>'
+        + (cc.slice(0, 3).map(courseCard).join('') || '<div class="card empty">Belum ada mata kuliah.</div>');
+      else if (page === 'Penilaian Esai' && !gradeCourse) {
+        m.innerHTML = title('Penilaian', kap ? 'Seluruh mata kuliah dalam program studi kamu.' : 'Pilih mata kuliah yang kamu ampu.') + summary
+          + '<div class="note">20 PG × 3,25 = 65 poin · 5 esai × 7 = 35 poin. Nilai akhir tersedia setelah semua esai dinilai.</div><h2>Daftar mata kuliah</h2>'
+          + (cc.map(courseCard).join('') || '<div class="card empty">Belum ada mata kuliah yang ditetapkan.</div>')
+          + '<button class="secondary full" id="refreshStaff">Perbarui data</button>';
+      } else {
+        let recap = page === 'Rekap Nilai';
+        let rows = ss.filter(s => (!gradeCourse || s.kode === gradeCourse) && (!gradeStatus || (gradeStatus === 'done') === resultFinal(s.result)) && (!gradeSearch || (studentName(s.nim) + ' ' + s.nim).toLowerCase().includes(gradeSearch.toLowerCase())));
+        m.innerHTML = (!recap ? '<button class="back-home" id="allGradeCourses">' + icons[12] + ' Semua mata kuliah</button>' : '') + title(recap ? 'Rekap nilai' : esc(cc.find(c => c.kode === gradeCourse)?.nama || 'Penilaian esai'), recap ? 'Hasil akhir, penilai awal, dan pengedit terakhir.' : 'Pilih mahasiswa untuk memeriksa lima jawaban esai.')
+          + '<div class="note">20 PG × 3,25 = 65 poin<br>5 esai × 7 = 35 poin<br>Nilai akhir muncul otomatis setelah seluruh esai dinilai.</div><section class="card grading-controls"><label>Mata kuliah<select id="gradeCourse"><option value="">Semua mata kuliah</option>'
+          + cc.filter(c => c.scheduled).map(c => '<option value="' + esc(c.kode) + '" ' + (gradeCourse === c.kode ? 'selected' : '') + '>' + esc(c.nama) + '</option>').join('')
+          + '</select></label><label>Status penilaian<select id="gradeStatus"><option value="">Semua status</option><option value="pending" '
+          + (gradeStatus === 'pending' ? 'selected' : '') + '>Menunggu penilaian</option><option value="done" '
+          + (gradeStatus === 'done' ? 'selected' : '') + '>Sudah dinilai</option></select></label><form id="gradeSearchForm"><label>Cari mahasiswa<input id="gradeSearch" placeholder="Nama atau NIM" value="'
+          + esc(gradeSearch) + '"></label><button type="submit" class="secondary full" style="margin-top:6px">Cari</button></form></section><div class="row section-heading"><h2>Daftar mahasiswa</h2><small>'
+          + rows.length + ' peserta</small></div>' + (rows.map(s => {
+          let c = cc.find(c => c.kode === s.kode), v = s.result, f = resultFinal(v);
+          return '<article class="result-card"><div class="row"><div><small>NIM ' + esc(s.nim) + '</small><b class="identity-name">'
+            + esc(studentName(s.nim)) + '</b></div>' + gradeBadge(f) + '</div><hr><b>' + esc(c?.nama || s.kode)
+            + '</b><small>Pengampu: ' + esc(c ? courseTeacher(c) : '—') + '</small>' + (f ? '<div class="score-panel grading-complete"><small>Nilai akhir</small><strong>' + score(v.Nilai_Akhir)
+            + '/100</strong></div>' + auditSummary(v) : '<div class="grading-pending"><small>Nilai akhir belum tersedia</small></div>')
+            + '<button class="' + (f ? 'secondary ' : '') + 'full" data-grade="' + esc(s.id) + '">' + (f ? 'Detail / koreksi nilai' : 'Periksa & nilai esai')
+            + '</button></article>'
+        }).join('') || '<div class="card empty">Tidak ada peserta sesuai filter.</div>') + '<button class="secondary full" id="refreshStaff">Perbarui data</button>';
+      }
+      if (m.querySelector('[data-pct]')) m.querySelector('[data-pct]').style.width = (ss.length ? done / ss.length * 100 : 0) + '%';
+      root.querySelectorAll('[data-page]').forEach(b => b.onclick = () => {
+        if(mutationDepth)return;
+        page = b.dataset.page;
+        gradeCourse = '';
+        gradeStatus = '';
+        gradeSearch = '';
+        renderGrading()
+      });
+      m.querySelectorAll('[data-course]').forEach(b => b.onclick = () => {
+        gradeCourse = b.dataset.course;
+        gradeStatus = '';
+        gradeSearch = '';
+        page = 'Penilaian Esai';
+        renderGrading()
+      });
+      m.querySelectorAll('[data-grade]').forEach(b => b.onclick = () => openGrading(b.dataset.grade));
+      if ($('allGradeCourses')) $('allGradeCourses').onclick = () => {
+        gradeCourse = '';
+        gradeStatus = '';
+        gradeSearch = '';
+        renderGrading()
+      };
+      if ($('gradeSearchForm')) $('gradeSearchForm').onsubmit = e => {
+        e.preventDefault();
+        gradeSearch = $('gradeSearch').value.trim();
+        renderGrading()
+      };
+      if ($('gradeCourse')) $('gradeCourse').onchange = e => {
+        gradeCourse = e.target.value;
+        renderGrading()
+      };
+      if ($('gradeStatus')) $('gradeStatus').onchange = e => {
+        gradeStatus = e.target.value;
+        renderGrading()
+      };
+      if ($('refreshStaff')) $('refreshStaff').onclick = () => refreshButton($('refreshStaff'));
+    }
+
+    // ==================================================
+    // 11. Riwayat dan audit penilaian
+    // ==================================================
+    function auditTime(v) {
+      if (!v) return '—';
+      let d = new Date(v);
+      if (!Number.isFinite(d.getTime())) return str(v);
+      return d.toLocaleString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      }) + ' WIB'
+    }
+
+    function auditPerson(name, id, role) {
+      let n = name || (id ? staffName(id) : 'Belum tercatat');
+      return esc(n) + (role ? ' · ' + esc(roleLabels[str(role).toLowerCase()] || role) : '')
+    }
+
+    function auditSummary(v) {
+      v = v || {};
+      let first = auditPerson(v.Nama_Penilai_Awal || v.Nama_Penilai, v.NIP_Penilai_Awal || v.NIP_Penilai, v.Role_Penilai_Awal || v.Role_Penilai), editor = auditPerson(v.Nama_Pengedit_Terakhir || v.Nama_Pengedit, v.NIP_Pengedit_Terakhir || v.NIP_Pengedit, v.Role_Pengedit_Terakhir || v.Role_Pengedit), hasEditor = !!(v.Nama_Pengedit_Terakhir || v.NIP_Pengedit_Terakhir || v.Nama_Pengedit || v.NIP_Pengedit);
+      return '<div class="audit-info"><div><small>Dinilai pertama kali oleh</small><b>' + first + '</b><small>'
+        + esc(auditTime(v.Waktu_Penilaian_Awal || v.Waktu_Penilaian)) + '</small></div><div><small>Terakhir diedit oleh</small><b>'
+        + (hasEditor ? editor : Object.prototype.hasOwnProperty.call(v, 'NIP_Pengedit_Terakhir') || Object.prototype.hasOwnProperty.call(v, 'Nama_Pengedit_Terakhir') ? 'Belum pernah diedit' : 'Belum tercatat')
+        + '</b>' + (hasEditor ? '<small>' + esc(auditTime(v.Waktu_Edit_Terakhir || v.Waktu_Edit)) + '</small>' : '')
+        + '</div></div>'
+    }
+
+    function gradeHistory(history) {
+      if (!Array.isArray(history) || !history.length) return '<p class="muted">Riwayat perubahan belum tersedia.</p>';
+      return '<details class="audit-detail grade-history"><summary>Riwayat perubahan nilai (' + history.length
+        + ')</summary>' + history.slice().reverse().map(h => '<article><div class="row"><b>' + auditPerson(h.name, h.nip, h.role) + '</b><span class="tag '
+        + (h.action === 'EDIT' ? 'blue' : 'green') + '">' + (h.action === 'EDIT' ? 'Koreksi' : 'Penilaian awal')
+        + '</span></div><small>' + esc(auditTime(h.timestamp)) + '</small>' + (h.previousTotal !== null && h.previousTotal !== undefined ? '<p>Nilai akhir: ' + esc(score(h.previousTotal)) + ' → ' + esc(score(h.newTotal)) + '</p>' : '<p>Nilai akhir: ' + esc(score(h.newTotal)) + '</p>')
+        + (Array.isArray(h.changes) ? h.changes.map(c => '<p class="muted">Esai ' + esc(c.number) + ': ' + esc(c.before ?? '—') + ' → ' + esc(c.after) + ' poin</p>').join('') : '')
+        + (h.reason ? '<p class="muted">Alasan: ' + esc(h.reason) + '</p>' : '') + '</article>').join('')
+        + '</details>'
+    }
+
+    // ==================================================
+    // 12. Input dan koreksi nilai esai
+    // ==================================================
+    async function openGrading(id) {
+      if(mutationDepth)return;
+      let selected = staffSessions().find(s => s.id === id);
+      if (!selected) return;
+      let owner = user;
+      const request=++gradeOpenVersion, currentPage=page;
+      const button=[...root.querySelectorAll('[data-grade]')].find(b=>b.dataset.grade===id);
+      if(button?.disabled)return;
+      const label=button?.textContent;if(button){button.disabled=true;button.textContent='Memuat jawaban…';}
+      try {
+        let d = await api('getGrading', { sessionId: id });
+        if (user !== owner || request!==gradeOpenVersion || page!==currentPage) return;
+        if (!Array.isArray(d.essays) || d.essays.length !== 5 || d.essays.some(q => !str(q.id)) || new Set(d.essays.map(q => str(q.id))).size !== 5) throw Error('Paket esai belum lengkap (harus 5 soal unik).');
+        if (d.pg === null || d.pg === '' || !Number.isFinite(Number(d.pg)) || Number(d.pg) < 0 || Number(d.pg) > 65) throw Error('Nilai pilihan ganda belum valid. Hubungi BAU.');
+        let final = resultFinal(d.result || selected.result);
+        gradingEdit = {
+          id,
+          data: d,
+          result: d.result || selected.result || {},
+          final,
+          editing: !final,
+          reason: '',
+          scores: d.essays.map(q => q.score === null || q.score === undefined || q.score === '' ? '' : String(q.score)),
+          dirty: false
+        };
+        gradingEdit.original = [...gradingEdit.scores];
+        renderGrading()
+      } catch (e) {
+        uiAlert(e.message)
+      }finally{if(button){button.disabled=false;button.textContent=label;}}
+    }
+
+    function drawGradingEditor(m) {
+      let g = gradingEdit, d = g.data;
+      m.innerHTML = '<button class="back-home" id="gradeBack">' + icons[12] + ' Kembali ke daftar</button>'
+        + title(g.final && !g.editing ? 'Detail penilaian' : 'Penilaian esai', g.final && !g.editing ? 'Nilai yang sudah tersimpan dan riwayat perubahan.' : 'Periksa setiap jawaban sesuai kriteria.')
+        + '<section class="card"><small>' + esc(d.nim) + '</small><b class="identity-name">' + esc(d.studentName)
+        + '</b><p class="muted">' + esc(d.courseName) + '</p><p class="muted">Dosen pengampu: ' + esc(d.teacherName)
+        + '</p><hr><small>PG benar: ' + esc(d.correct) + '/20 · Dinilai otomatis</small></section>' + (g.final ? '<section class="card"><div class="row"><h3>Informasi penilaian</h3>' + gradeBadge(true) + '</div>'
+        + auditSummary(g.result) + gradeHistory(d.history) + '</section>' : '') + '<div class="grading-summary"><div><small>PG / 65</small><strong>'
+        + score(d.pg) + '</strong></div><div><small>Esai / 35</small><strong id="essayTotal">—</strong></div><div><small>Akhir / 100</small><strong id="finalTotal">—</strong></div></div><form id="gradeForm" novalidate>'
+        + d.essays.map((q, i) => '<section class="card"><div class="row"><h3>Soal esai ' + (i + 1) + '</h3><span class="tag blue">7 poin</span></div><p style="margin-top:10px">'
+        + esc(q.question) + '</p><div class="grading-answer-label">Jawaban mahasiswa</div><div class="grading-answer">'
+        + (str(q.answer).trim() ? esc(q.answer) : '<i>Tidak dijawab</i>') + '</div><div class="grading-answer-label">Kriteria penilaian</div><div class="note" style="margin:5px 0 10px">'
+        + esc(q.rubric || 'Nilai 0–7 berdasarkan ketepatan dan kelengkapan jawaban.') + '</div><label class="grading-score"><span>Nilai esai (0–7)<br><small>Desimal diperbolehkan</small></span><input aria-label="Nilai esai '
+        + (i + 1) + '" data-grade-index="' + i + '" type="number" inputmode="decimal" min="0" max="7" step="0.01" required '
+        + (!g.editing ? 'disabled' : '') + ' value="' + esc(g.scores[i]) + '" placeholder="0–7"></label></section>').join('')
+        + '<div class="card grading-footer"><div class="row"><b id="gradeProgress"></b><span class="tag blue">5 esai</span></div><div class="progress-track"><i id="gradeBar"></i></div><small>Nilai akhir langsung tersedia untuk mahasiswa saat penilaian selesai disimpan.</small>'
+        + (g.final && g.editing ? '<label class="field">Alasan perubahan nilai<textarea id="gradeReason" required placeholder="Jelaskan alasan koreksi nilai.">'
+        + esc(g.reason) + '</textarea></label>' : '') + '<p id="gradeError" role="alert" class="grading-error"></p>'
+        + (g.editing ? '<button type="submit" id="saveGrades">' + (g.final ? 'Simpan perubahan nilai' : 'Simpan & selesaikan penilaian')
+        + '</button>' : '<button type="button" id="editGrades">Koreksi nilai</button>') + '</div></form>';
+      let f = $('gradeForm');
+      function update() {
+        let valid = g.scores.map(x => x.trim() !== '' && Number.isFinite(+x) && +x >= 0 && +x <= 7 && Math.abs(+x * 100 - Math.round(+x * 100)) < 1e-7), n = valid.filter(Boolean).length, total = g.scores.reduce((v, x, i) => v + (valid[i] ? +x : 0), 0);
+        $('essayTotal').textContent = score(total);
+        $('finalTotal').textContent = n === 5 ? score(+d.pg + total) : '—';
+        $('gradeProgress').textContent = n + ' dari 5 esai dinilai';
+        $('gradeBar').style.width = n * 20 + '%';
+        if ($('saveGrades')) $('saveGrades').disabled = n !== 5 || (g.final && (!g.reason.trim() || !g.scores.some((v, i) => Number(v) !== Number(g.original[i]))));
+      }
+      update();
+      if ($('editGrades')) $('editGrades').onclick = () => {
+        g.editing = true;
+        renderGrading()
+      };
+      f.oninput = e => {
+        if (e.target.id === 'gradeReason') {
+          g.reason = e.target.value;
+          g.dirty = true;
+          rememberPage();
+          update();
+          return
+        }
+        let i = e.target.dataset.gradeIndex;
+        if (i === undefined) return;
+        g.scores[+i] = e.target.value;
+        g.dirty = true;
+        rememberPage();
+        update()
+      };
+      $('gradeBack').onclick = async() => {
+        if (g.dirty && !await uiConfirm('Keluar tanpa menyimpan nilai esai?')) return;
+        gradingEdit = null;
+        renderGrading()
+      };
+      f.onsubmit = async e => {
+        e.preventDefault();
+        if (!g.editing || !validateForm(f) || $('saveGrades').disabled) return;
+        if (!await uiConfirm(g.final ? 'Simpan koreksi nilai? Nilai mahasiswa akan diperbarui dan perubahan dicatat.' : 'Simpan kelima nilai esai? Nilai akhir akan langsung tersedia untuk mahasiswa.', g.final ? 'Konfirmasi koreksi nilai' : 'Selesaikan penilaian?', 'Simpan nilai')) return;
+        let btn = $('saveGrades');
+        if(mutationDepth)return;
+        beginMutation();
+        btn.disabled = true;
+        btn.textContent='Menyimpan nilai…';
+        f.querySelectorAll('input,textarea').forEach(x => x.disabled = true);
+        $('gradeBack').disabled = true;
+        root.querySelectorAll('aside button,#logout').forEach(x => x.disabled = true);
+        $('logout').disabled = true;
+        try {
+          const saved=await api('saveEssayGrades', {
+            sessionId: g.id,
+            grades: d.essays.map((q, i) => ({ questionId: q.id, score: +g.scores[i] })),
+            version: d.version,
+            reason: g.final ? g.reason.trim() : ''
+          });
+          gradingEdit=null;
+          if(saved.result){
+            const list=raw['Hasil Ujian']||[];
+            const at=list.findIndex(x=>str(x.ID_Sesi)===str(g.id));
+            if(at>=0)list[at]=saved.result;else list.push(saved.result);
+            raw['Hasil Ujian']=list;deriveData();renderGrading();
+          }else{try{await reload();}catch(e){renderGrading();}}
+          rememberPage();
+          uiAlert(g.final ? 'Perubahan nilai tersimpan.' : 'Penilaian tersimpan. Nilai akhir sudah tersedia untuk mahasiswa.', g.final ? 'Koreksi berhasil' : 'Penilaian selesai')
+        } catch (e) {
+          if (/sudah direset/i.test(e.message)) {
+            gradingEdit = null;
+            try {
+              await reload()
+            } catch (err) {
+              renderGrading()
+            }
+            uiAlert(e.message);
+            return;
+          }
+          $('gradeError').textContent = e.message;
+          f.querySelectorAll('input,textarea').forEach(x => x.disabled = false);
+          $('gradeBack').disabled = false;
+          root.querySelectorAll('aside button').forEach(x => x.disabled = false);
+          $('logout').disabled = false;
+          btn.textContent=g.final?'Simpan perubahan nilai':'Simpan & selesaikan penilaian';
+          update()
+        }finally{endMutation();}
+      };
+    }
+    // KONTRAK BACKEND untuk rilis produksi (Google Apps Script):
+    // login: role dosen/kaprodi, NIP, role dan kode prodi dari akun server.
+    // saveRecord Mata Kuliah: kolom NIP_Dosen diisi BAU; server juga mendukung relasi Dosen Pengampu.
+    // gradingDashboard: struktur sheet raw yang telah difilter di server; Mata Kuliah.NIP_Dosen, Akun Dosen, Hasil Ujian.Status_Penilaian.
+    // getGrading: sessionId -> nim, studentName, courseName, teacherName, correct, pg, version, essays[{id,question,answer,rubric,score}], result, history.
+    // result: Status_Penilaian, Nilai_PG, Nilai_Esai, Nilai_Akhir, Nama_Penilai_Awal, NIP_Penilai_Awal, Role_Penilai_Awal, Waktu_Penilaian_Awal,
+    // Nama_Pengedit_Terakhir, NIP_Pengedit_Terakhir, Role_Pengedit_Terakhir, Waktu_Edit_Terakhir. gradingDashboard memakai field yang sama.
+    // history: [{action:'INITIAL'|'EDIT',name,nip,role,timestamp,previousTotal,newTotal,reason,changes:[{number,before,after}]}] urutan lama ke baru.
+    // saveEssayGrades: sessionId, grades[{questionId,score}], version, reason. Validasi akses, lima ID unik, 0–7, versi dan simpan secara atomik.
+    // Untuk koreksi nilai yang sudah final, alasan wajib; arsipkan nilai sebelumnya dan perubahan setiap esai.
+    // Identitas penilai awal dan editor serta waktu WIB/ISO ditentukan server dari token dan jam server; jangan percaya identitas client.
+    // Jangan menimpa penilai awal ketika koreksi. Update hasil dan tambah log audit dalam satu operasi dengan lock server.
+    // Pastikan dosen hanya akses mata kuliah yang ditugaskan; kaprodi hanya prodi sendiri, termasuk getGrading, saveEssayGrades dan hasil dashboard.
+    // start/resume: questions[{id,q,type,a}] dengan type PG/ESAI; jangan kirim kunci/rubrik ke mahasiswa.
+    // submit: hitung PG benar*3.25; simpan MENUNGGU dan Nilai_Akhir kosong; dashboard mahasiswa hanya kirim nilai setelah DINILAI.
+    // SaveQuestions: Jenis_Soal, Bobot, Kriteria_Penilaian; tepat 20 PG dan 5 esai.
+    function restoreModal(saved){
+      const c=saved?.context, values=saved?.values||{};
+      if(!c||user.role!=='admin')return;
+      if(c.kind==='master'&&Object.values(masterConfig).some(x=>x[0]===c.sheet&&x[1]===c.key)){
+        const old=c.id?(raw[c.sheet]||[]).find(x=>str(x[c.key])===str(c.id)):null;
+        if(c.id&&!old)return;
+        editMaster(c.sheet,c.key,old||null);
+      }else if(c.kind==='schedule'){
+        const course=courses.find(x=>x.kode===c.kode);if(!course)return;schedule(course);
+      }else if(c.kind==='password'){
+        const r=(raw['Akun Mahasiswa']||[]).find(x=>str(x.NIM)===str(c.id));if(!r)return;resetStudentPassword(r);
+      }else return;
+      const form=$('modalform');if(!form)return;
+      for(const el of form.elements){
+        if(!el.name||el.type==='password'||el.readOnly||!Object.hasOwn(values,el.name))continue;
+        if(el.type==='radio')el.checked=el.value===values[el.name];else el.value=values[el.name];
+      }
+      modalValues=values;
+    }
+    async function restorePortal(){
+      const saved=readStorage(STORAGE_KEY);
+      if(!saved?.token){login();return;}
+      restoring=true;
+      document.body.dataset.role='login';
+      root.innerHTML='<section class="clean-content"><h1>Memulihkan sesi…</h1><p class="muted">Sedang memeriksa akun dan halaman terakhir.</p></section>';
+      user={token:saved.token};
+      try{
+        const u=await api('sessionInfo');
+        if(!u.id||!roleLabels[u.role]||u.id!==saved.id||u.role!==saved.role)throw Error('Sesi login berakhir');
+        user={...u,token:saved.token,nim:u.role==='student'?str(u.id):'',nip:u.role!=='student'?str(u.id):'',prodiCode:u.prodi};
+        const allowed=u.role==='admin'?[...menus.admin,'Master Data','Kelola Ujian','Log Aktivitas']:u.role==='student'?menus.student:['Dashboard','Penilaian Esai','Rekap Nilai'];
+        page=allowed.includes(saved.page)?saved.page:'Dashboard';
+        filter=str(saved.filter);query=str(saved.query);calendarShift=Number(saved.calendarShift)||0;
+        bankProdi=str(saved.bankProdi);bankKode=str(saved.bankKode);
+        if(page==='Bank Soal'&&Array.isArray(saved.bankDraft)){bankDraft=saved.bankDraft;bankDirty=true;}
+        gradeCourse=str(saved.gradeCourse);gradeStatus=str(saved.gradeStatus);gradeSearch=str(saved.gradeSearch);
+        await refresh();lastSync=Date.now();
+        if(u.role==='student'&&(saved.exam||saved.pendingStart)){
+          const sid=saved.exam?.id||sessions.find(s=>s.kode===saved.pendingStart)?.id;
+          if(sid)await resumeExam(str(sid));else render();
+        }else{
+          render();
+          if(isStaff()&&saved.grade){
+            await openGrading(saved.grade.id);
+            if(gradingEdit&&gradingEdit.data.version===saved.grade.version&&saved.grade.dirty&&Array.isArray(saved.grade.scores)&&saved.grade.scores.length===5){
+              Object.assign(gradingEdit,{editing:!!saved.grade.editing,dirty:true,scores:saved.grade.scores.map(str),reason:str(saved.grade.reason)});
+              renderGrading();
+            }else if(gradingEdit&&saved.grade.dirty)uiAlert('Nilai telah berubah di server. Draf lama tidak diterapkan agar tidak menimpa penilaian terbaru.');
+          }
+          if(saved.modal&&!saved.mutation)restoreModal(saved.modal);
+        }
+        if(saved.mutation&&!active)uiAlert('Halaman telah dipulihkan. Periksa data terbaru sebelum mengulangi aksi yang sedang berlangsung saat refresh. Sistem tidak mengirim ulang perubahan secara otomatis.');
+        if(saved.pendingStart&&!active&&!sessions.some(s=>s.kode===saved.pendingStart))uiAlert('Permintaan mulai ujian belum dapat dikonfirmasi. Periksa jadwal dan lanjutkan dari halaman ujian.');
+      }catch(e){
+        if(forceLogin(e)){login();uiAlert(e.message);}
+        else if(await resetSessionNotice(e)){/* authoritative invalidation */}
+        else{
+          user=null;
+          root.innerHTML='<section class="clean-content"><h1>Sesi belum dapat dimuat</h1><p class="muted">Periksa koneksi internet, lalu coba lagi.</p><button class="full" id="retryRestore">Coba lagi</button><button class="secondary full" id="loginAgain">Masuk kembali</button></section>';
+          $('retryRestore').onclick=restorePortal;$('loginAgain').onclick=()=>login();
+        }
+      }finally{restoring=false;rememberPage();}
+    }
+    restorePortal();
+    setInterval(()=>{if(user&&!active&&!gradingEdit&&!bankDirty)syncInBackground();},20000+Math.floor(Math.random()*10000));
+
+  </script>
+</body>
+</html>
