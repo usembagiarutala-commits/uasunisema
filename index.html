@@ -2816,29 +2816,1294 @@
       }
     }
 
+
+    /* Formulir Biro Akademik. Bagian judul, isi, dan tindakan terpisah. */
+    body[data-role=admin] #modal .modal-top,
+    body[data-role=admin] #uiPopup .popup-mark { display: none; }
+
+    body[data-role=admin] #modal {
+      width: min(460px, calc(100vw - 32px));
+      max-width: calc(100vw - 32px);
+      max-height: min(820px, calc(100dvh - 32px));
+      padding: 0;
+      background: #fff;
+      border: 1px solid #dbe3e9;
+      border-radius: 18px;
+      box-shadow: 0 16px 52px rgba(37, 57, 72, .16);
+      overflow: hidden;
+      color: var(--ink);
+    }
+    body[data-role=admin] #modal[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    body[data-role=admin] #modal > #mt {
+      flex: 0 0 auto;
+      padding: 20px 24px 15px;
+      margin: 0;
+      border-bottom: 1px solid #e6ecf0;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+    body[data-role=admin] #modal > #modalTools {
+      flex: 0 0 auto;
+      padding: 14px 24px 12px;
+      border-bottom: 1px solid #e6ecf0;
+      background: #fff;
+    }
+    body[data-role=admin] #modal > #mb {
+      min-height: 0;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #c4d0d9 transparent;
+      padding: 18px 24px 20px;
+    }
+    body[data-role=admin] #modal > .row {
+      flex: 0 0 auto;
+      position: static;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 10px;
+      margin: 0;
+      padding: 14px 24px;
+      border-top: 1px solid #e6ecf0;
+      background: #fff;
+    }
+    body[data-role=admin] #modal > .row button {
+      min-height: 42px;
+      width: 100%;
+      margin: 0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+    }
+    body[data-role=admin] #modal #cancel {
+      border: 1px solid #dbe3e9;
+      background: white;
+      color: #334b5b;
+    }
+    body[data-role=admin] #modal #cancel:disabled {
+      background: #f3f5f7;
+      color: #87939b;
+    }
+    body[data-role=admin] #modal #confirm:not(:disabled) {
+      background: var(--sky);
+      color: #213746;
+    }
+    body[data-role=admin] #modalform {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+      margin: 0;
+    }
+    body[data-role=admin] #modalform > label.field,
+    body[data-role=admin] #modalform .field {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #334b5b;
+    }
+    body[data-role=admin] #modal input:not([type=radio]),
+    body[data-role=admin] #modal select,
+    body[data-role=admin] #modal textarea {
+      width: 100%;
+      min-height: 42px;
+      min-width: 0;
+      margin: 0;
+      border: 1px solid #d8e2e9;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: #263946;
+      font-weight: 400;
+      background: #fff;
+    }
+    body[data-role=admin] #modal input:read-only { background: #f5f8fa; color: #667984; }
+    body[data-role=admin] #modal select:disabled,
+    body[data-role=admin] #modal input:disabled,
+    body[data-role=admin] #modal textarea:disabled { background: #f5f8fa; }
+    body[data-role=admin] #modal select { appearance: none; cursor: pointer; }
+    /* Kalender bawaan peramban tetap dapat diklik; tanggal dan waktu dipilih pada satu kolom. */
+    body[data-role=admin] #modal input[type=datetime-local]::-webkit-calendar-picker-indicator {
+      opacity: 1;
+      cursor: pointer;
+      width: 18px;
+      height: 18px;
+      padding: 3px;
+      margin: 0;
+    }
+    body[data-role=admin] #modal textarea { min-height: 92px; resize: vertical; }
+    body[data-role=admin] #modal .field-error,
+    body[data-role=admin] #modal #modalError { font-size: 12px; line-height: 1.45; }
+    body[data-role=admin] #modal #modalError { margin: 0; white-space: pre-wrap; }
+    body[data-role=admin] #modal #modalError:empty { display: none; }
+    body[data-role=admin] #modal .edit-context {
+      display: grid;
+      gap: 3px;
+      margin: 0;
+      border: 1px solid #e1eaf1;
+      border-radius: 9px;
+      background: #f5faff;
+      padding: 11px 13px;
+      overflow-wrap: anywhere;
+    }
+    body[data-role=admin] #modal .edit-context small { color: #5e7483; font-size: 11px; }
+    body[data-role=admin] #modal .edit-context b { color: #263946; font-size: 14px; font-weight: 600; }
+    body[data-role=admin] #modal .radio-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0;
+    }
+    body[data-role=admin] #modal .radio-line label {
+      flex: 1 1 100px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 11px;
+      border: 1px solid #dbe3e9;
+      border-radius: 8px;
+      color: #334b5b;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    body[data-role=admin] #modal .radio-line label:has(input:checked) {
+      background: #eff8fd;
+      border-color: #9ad2f6;
+    }
+    /* Ikon mata hanya untuk fungsi menampilkan atau menyembunyikan kata sandi. */
+    body[data-role=admin] #modal .password-wrap input { padding-right: 48px; }
+    body[data-role=admin] #modal .password-toggle {
+      right: 7px; width: 34px; height: 34px; padding: 7px;
+      color: #536b7c; border: 0; background: transparent;
+    }
+    body[data-role=admin] #modal .password-toggle svg { width: 19px; height: 19px; }
+    body[data-role=admin] #modal .password-toggle:hover { background: #eef6fc; }
+    body[data-role=admin] #modal .password-toggle:disabled { opacity: .5; cursor: not-allowed; }
+    body[data-role=admin] #modal .schedule-note {
+      margin: 0; background: #f5f8fa; border: 1px solid #e1e8ed; border-radius: 8px;
+      padding: 10px 12px; color: #536775; font-size: 12px; line-height: 1.5;
+    }
+    body[data-role=admin] #modal .form-note { color: #697b86; font-size: 12px; margin: 0; line-height: 1.5; }
+    body[data-role=admin] #modal .form-status { display: grid; gap: 6px; }
+    body[data-role=admin] #modal .form-status > label { font-size: 13px; font-weight: 500; color: #334b5b; }
+
+    body[data-role=admin] #modal.bank-dialog { width: min(640px, calc(100vw - 32px)); height: min(652px, calc(100dvh - 32px)); }
+    .bank-context { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; align-items: start; }
+    .bank-context .bank-context-name { min-width: 0; }
+    .bank-context small { display: block; color: #637b8b; font-size: 11px; font-weight: 500; line-height: 1.4; }
+    .bank-context strong { display: block; color: #203847; font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+    .bank-context .bank-context-code { text-align: right; overflow-wrap: anywhere; max-width: 130px; }
+    .bank-context .bank-context-code b { font-size: 13px; font-weight: 500; }
+    .bank-navigation { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr); gap: 9px; align-items: stretch; margin: 13px 0 0; }
+    body[data-role=admin] #modal .bank-navigation button,
+    body[data-role=admin] #modal .bank-navigation select {
+      min-height: 40px;
+      padding: 8px 7px;
+      font-size: 12px;
+      text-align: center;
+      margin: 0;
+      border-radius: 8px;
+    }
+    body[data-role=admin] #modal .bank-navigation select { background: #eef7ff; border-color: #c5e7ff; font-weight: 600; }
+    body[data-role=admin] #modal .bank-navigation button:disabled { color: #93a1aa; background: #f4f6f8; border-color: #e5eaee; }
+    .bank-dialog .bank-question-step {
+      display: grid;
+      gap: 15px;
+      margin: 0;
+      min-width: 0;
+    }
+    .bank-dialog .bank-question-step h3 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 650;
+      color: #263946;
+    }
+    .bank-dialog .bank-question-step h3 span {
+      color: #617584;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .bank-answer-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px 12px; }
+    body[data-role=admin] #modal .bank-answer-grid textarea { min-height: 55px; height: 55px; padding: 8px 10px; }
+    body[data-role=admin] #modal .bank-key { display: grid; gap: 6px; }
+    body[data-role=admin] #modal .bank-key select { max-width: 100%; }
+    .bank-preview { margin-top: 12px; display: grid; gap: 12px; }
+    .bank-preview h2 { margin: 0; overflow-wrap: anywhere; }
+    .bank-preview .muted { margin: 0; }
+    .bank-preview .bank-status-note { background: #f5f8fa; border: 1px solid #e1e8ed; border-radius: 8px; padding: 10px 12px; color: #536775; margin: 0; font-size: 12px; line-height: 1.5; }
+
+    body[data-role=admin] #uiPopup[data-simple="true"] {
+      width: min(340px, calc(100vw - 32px));
+      padding: 24px;
+      text-align: center;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(37,57,72,.13);
+    }
+    body[data-role=admin] #uiPopup[data-simple="true"] #uiMessage {
+      font-weight: 600; font-size: 16px; margin: 0; color: var(--ink);
+    }
+    body[data-role=admin] #uiPopup[data-simple="true"] .popup-actions { margin-top: 20px; }
+    body[data-role=admin] #uiPopup[data-simple="true"] #uiOkay { min-height: 42px; border-radius: 8px; font-weight: 600; }
+
+    @media(max-width:480px) {
+      body[data-role=admin] #modal, body[data-role=admin] #modal.bank-dialog {
+        width: calc(100vw - 20px); max-width: calc(100vw - 20px);
+        max-height: calc(100dvh - 20px); border-radius: 14px;
+      }
+      body[data-role=admin] #modal.bank-dialog { height: min(652px, calc(100dvh - 20px)); }
+      body[data-role=admin] #modal > #mt { padding: 16px 16px 12px; font-size: 17px; }
+      body[data-role=admin] #modal > #modalTools { padding: 12px 16px; }
+      body[data-role=admin] #modal > #mb { padding: 14px 16px 16px; }
+      body[data-role=admin] #modal > .row { padding: 12px 16px; }
+      body[data-role=admin] #modal input:not([type=radio]),
+      body[data-role=admin] #modal select,
+      body[data-role=admin] #modal textarea { font-size: 16px; }
+      body[data-role=admin] #modal .bank-navigation select { font-size: 13px; }
+      .bank-navigation { gap: 6px; }
+      .bank-context .bank-context-code { max-width: 100px; }
+      .bank-answer-grid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+      .bank-dialog .bank-question-step { gap: 12px; }
+    }
+    @media(max-height:500px) {
+      body[data-role=admin] #modal > #mt { padding-top: 9px; padding-bottom: 9px; }
+      body[data-role=admin] #modal > #modalTools { padding-top: 8px; padding-bottom: 8px; }
+      body[data-role=admin] #modal > .row { padding-top: 8px; padding-bottom: 8px; }
+      .bank-context strong { font-size: 13px; }
+      .bank-navigation { margin-top: 7px; }
+    }
+    /* Aksi Biro Akademik: tombol ringkas, rata kanan; filter selalu terbuka. */
+    body[data-role=admin] .admin-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+    body[data-role=admin] .admin-heading-row h1 {
+      margin: 0;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    body[data-role=admin] .action-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      flex: 0 0 auto;
+      max-width: 100%;
+      min-height: 35px;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+      white-space: normal;
+      margin: 0;
+    }
+    body[data-role=admin] .admin-heading-row .action-button {
+      margin-left: auto;
+      background: var(--sky);
+      color: #203747;
+    }
+    body[data-role=admin] .visible-filters {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      border: 1px solid #dfe8ee;
+      border-radius: 11px;
+      background: #fff;
+      align-items: end;
+    }
+    body[data-role=admin] .visible-filters.single { grid-template-columns: minmax(0,1fr); }
+    body[data-role=admin] .visible-filters label {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+      font-size: 12px;
+      color: #526876;
+      font-weight: 500;
+    }
+    body[data-role=admin] .visible-filters select,
+    body[data-role=admin] .visible-filters input {
+      width: 100%;
+      min-width: 0;
+      min-height: 38px;
+      margin: 0;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid #d9e3ea;
+      border-radius: 8px;
+      background: #fff;
+      color: #304655;
+    }
+    body[data-role=admin] .bank-preview .bank-heading {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    body[data-role=admin] .bank-preview .bank-heading > div { flex: 1 1 120px; min-width: 0; }
+    body[data-role=admin] .bank-preview .bank-heading .action-button { margin-left: auto; }
+    body[data-role=admin] .bank-preview .bank-meta {
+      display:flex; gap: 8px; align-items:center; flex-wrap: wrap; margin-top: 6px;
+    }
+    body[data-role=admin] .bank-preview .bank-meta p { margin: 0; }
+    body[data-role=admin] .bank-preview .bank-actions {
+      display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 7px;
+    }
+    body[data-role=admin] .bank-preview .bank-actions:empty { display: none; }
+    body[data-role=admin] .record-head.with-action { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    body[data-role=admin] .record-head.with-action .record-title { flex:1 1 120px; min-width:0; }
+    body[data-role=admin] .record-actions { display:flex; justify-content:flex-end; margin-left:auto; }
+    body[data-role=admin] .record-actions .action-button { margin-left:auto; }
+    @media(max-width:360px) {
+      body[data-role=admin] .visible-filters { grid-template-columns: minmax(0,1fr); }
+      body[data-role=admin] .admin-heading-row h1 { flex-basis: 100%; }
+    }
+    /* EXORA: compact branding, quiet academic navigation, and result overview. */
+    .brand .brand-name,.brand.has-logo .brand-name { display:inline-block; color:#253943; font-weight:750; letter-spacing:.035em; font-size:17px; }
+    .brand .brand-mark { display:grid; place-items:center; width:34px; height:34px; flex:0 0 34px; border-radius:8px; color:#243b4a; background:#eff7fc; }
+    .brand .brand-mark svg { width:28px; height:28px; display:block; stroke:none; }
+    .brand.has-logo .brand-mark { display:none; }
+    .brand.has-logo img { display:block; width:34px; height:34px; flex:0 0 34px; object-fit:contain; border-radius:4px; }
+    body[data-role=admin] .action-button:not(.secondary),
+    body[data-role=admin] .admin-heading-row .action-button,
+    body[data-role=admin] #bankSchedule { background:#fff8e2; border:1px solid #e7dfc2; color:#394651; box-shadow:none; }
+    body[data-role=admin] .action-button:not(.secondary):hover,
+    body[data-role=admin] #bankSchedule:hover { background:#fff3c7; border-color:#dbd0a7; }
+    body[data-role=admin] .module-grid { gap:10px; }
+    body[data-role=admin] .module-grid button { min-height:78px; padding:14px 15px; display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:12px; text-align:left; border-radius:9px; background:#fff; box-shadow:none; }
+    body[data-role=admin] .module-grid button .metric-icon,
+    body[data-role=admin] .grouped-menu button .metric-icon { margin:0; width:30px; height:30px; flex:0 0 30px; padding:3px; border-radius:0; background:transparent; color:#355364; }
+    body[data-role=admin] .module-grid button .metric-icon svg,
+    body[data-role=admin] .grouped-menu button .metric-icon svg { width:24px; height:24px; stroke-width:1.65; }
+    body[data-role=admin] .module-grid b { font-size:13px; font-weight:550; line-height:1.4; }
+    body[data-role=admin] .module-grid button:hover { background:#f1f8fc; border-color:#bcd6e6; }
+    .list-count { font-size:12px; color:#536976; margin:8px 0 6px; }
+    .exam-results-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:14px; margin-bottom:14px; align-items:start; }
+    .exam-results-grid .exam-result { margin:0; }
+    .exam-result { padding:17px; border:1px solid #dbe6eb; border-radius:15px; box-shadow:none; gap:13px; min-width:0; background:#fff; }
+    .result-identity { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:7px; }
+    .result-identity>div { flex:1 1 130px; min-width:0; }
+    .result-identity h2 { font-size:17px; font-weight:650; line-height:1.35; margin:4px 0 0; overflow-wrap:anywhere; }
+    .result-identity .tag { margin:0; white-space:normal; flex-shrink:0; }
+    .result-student { display:grid; gap:2px; color:#324e5e; }
+    .result-student b { font-size:13px; overflow-wrap:anywhere; }
+    .result-student small { color:#637782; overflow-wrap:anywhere; }
+    .final-score { display:grid; gap:7px; padding:20px 18px 18px; border:1px solid #d8e9f3; border-radius:13px; background:linear-gradient(125deg,#f6fbfd 5%,#e6f4ff 56%,#c5e7ff 100%); min-width:0; }
+    .final-score-label { color:#365468; font-size:14px; font-weight:600; }
+    .final-score-number { display:flex; align-items:baseline; flex-wrap:wrap; gap:7px; min-width:0; color:#243b4a; line-height:1; }
+    .final-score-number strong { font-size:clamp(34px,6vw,45px); font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+    .final-score-number span { font-size:14px; color:#557183; font-weight:500; }
+    .final-score-track { margin-top:6px; height:7px; border-radius:20px; background:rgba(255,255,255,.92); overflow:hidden; }
+    .final-score-track i { display:block; height:100%; border-radius:20px; background:#74ab65; }
+    .final-score-details h3 { font-size:13px; font-weight:650; margin:3px 0 9px; color:#304653; }
+    .final-score-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .final-score-stat { border:1px solid #d9e6eb; border-radius:10px; padding:12px 11px; min-width:0; display:flex; gap:10px; flex-direction:column; }
+    .final-score-stat span { font-size:12px; line-height:1.35; font-weight:500; color:#405766; }
+    .final-score-stat div { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px; }
+    .final-score-stat strong { font-size:23px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.1; }
+    .final-score-stat small { font-size:11px; color:#506570; }
+    .final-score-stat.stat-pg { background:#edf7ff; border-color:#cfe4f4; color:#315a76; }
+    .final-score-stat.stat-essay { background:#fff8e2; border-color:#eadfbf; color:#7a652a; }
+    .final-score-stat.stat-correct { grid-column:1/-1; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; background:#eaf7e4; border-color:#d5eacb; color:#3a7043; }
+    .final-score-stat.stat-correct div { margin-left:auto; }
+    @media(max-width:540px) {
+      body[data-role=admin] .module-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      body[data-role=admin] .module-grid button { min-height:62px; padding:11px 9px; gap:8px; }
+      body[data-role=admin] .module-grid b { font-size:12px; }
+      body[data-role=admin] .module-grid button .metric-icon { flex-basis:25px; width:25px; height:25px; padding:2px; }
+      .exam-result { padding:14px; }
+    }
+    @media(max-width:420px) { body[data-role=admin] .visible-filters { grid-template-columns:minmax(0,1fr); } }
+    @media(max-width:320px) { .final-score-grid { grid-template-columns:minmax(0,1fr); } body[data-role=admin] .module-grid {grid-template-columns:minmax(0,1fr);} }
+    /* Refined academic dashboard and hierarchical subpage navigation. */
+    .brand#exoraBrand { cursor:default; user-select:none; }
+    .brand#exoraBrand .brand-mark { width:30px; height:30px; flex-basis:30px; background:transparent; border-radius:0; }
+    .brand#exoraBrand .brand-mark svg { width:30px; height:30px; }
+    .brand#exoraBrand .brand-name { font-size:17px; letter-spacing:.025em; }
+    body[data-role=admin] .academic-greeting {
+      display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:8px 24px;
+      min-height:0; margin:0 0 20px; padding:19px 20px; background:#fff; border:1px solid #dee5e8; border-radius:10px;
+    }
+    body[data-role=admin] .academic-greeting .welcome-copy { flex:1 1 240px; min-width:0; }
+    body[data-role=admin] .academic-greeting h1 { font-family:inherit; font-size:clamp(20px,2.1vw,29px); font-weight:650; line-height:1.3; letter-spacing:-.035em; margin:0 0 5px; color:#293942; overflow-wrap:anywhere; }
+    body[data-role=admin] .academic-greeting p { margin:0; font-size:12px; color:#62737d; line-height:1.5; }
+    body[data-role=admin] .greeting-date { color:#65747d; font-size:12px; line-height:1.45; padding-top:4px; }
+    body[data-role=admin] .admin-metrics { gap:10px; margin-bottom:18px; }
+    body[data-role=admin] .admin-metrics .metric { background:#fff; color:#293942; border:1px solid #dde4e7; border-radius:9px; padding:13px 15px; min-height:86px; gap:8px; align-content:start; text-align:left; box-shadow:none; }
+    body[data-role=admin] .admin-metrics .metric:nth-child(1) { border-left:3px solid #a8cde2; }
+    body[data-role=admin] .admin-metrics .metric:nth-child(2) { border-left:3px solid #dccb96; }
+    body[data-role=admin] .admin-metrics .metric:nth-child(3) { border-left:3px solid #b3d5a7; }
+    body[data-role=admin] .admin-metrics .metric:nth-child(4) { border-left:3px solid #becbd3; }
+    body[data-role=admin] .admin-metrics .metric small { color:#5c6b74; font-size:12px; font-weight:500; line-height:1.35; }
+    body[data-role=admin] .admin-metrics .metric strong { color:#26343e; font-size:27px; font-weight:650; font-variant-numeric:tabular-nums; line-height:1.1; }
+    body[data-role=admin] .admin-metrics .metric:hover { background:#f8fbfc; border-top-color:#bdccd4; border-right-color:#bdccd4; border-bottom-color:#bdccd4; }
+    body[data-role=admin] .admin-page-heading { margin:0 0 16px; }
+    body[data-role=admin] .admin-page-heading .admin-heading-row { display:flex; align-items:center; justify-content:space-between; gap:10px 14px; flex-wrap:wrap; }
+    body[data-role=admin] .heading-main { display:flex; align-items:center; gap:12px; flex:1 1 240px; min-width:0; }
+    body[data-role=admin] .heading-main h1 { flex:1 1 auto; margin:0; min-width:0; overflow-wrap:anywhere; }
+    body[data-role=admin] .admin-back-button { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; gap:6px; padding:6px 9px; min-height:34px; margin:0; background:#fff; color:#485b66; border:1px solid #dce3e6; border-radius:7px; font-size:12px; font-weight:550; line-height:1.2; white-space:nowrap; }
+    body[data-role=admin] .admin-back-button svg { width:14px; height:14px; flex:0 0 14px; }
+    body[data-role=admin] .admin-back-button:hover { background:#eef3f6; border-color:#b8c8d0; color:#293b46; }
+    body[data-role=admin] .admin-page-heading p { margin:8px 0 0; }
+    body[data-role=admin] .action-button:not(.secondary),
+    body[data-role=admin] .admin-heading-row .action-button,
+    body[data-role=admin] #bankSchedule { background:#35434c; color:#fff; border:1px solid #35434c; border-radius:7px; font-weight:550; box-shadow:none; min-height:35px; padding:8px 12px; }
+    body[data-role=admin] .action-button:not(.secondary):hover,
+    body[data-role=admin] .admin-heading-row .action-button:hover,
+    body[data-role=admin] #bankSchedule:hover { background:#465761; border-color:#465761; color:#fff; }
+    body[data-role=admin] .admin-heading-row .action-button { margin-left:auto; }
+    @media(max-width:600px) {
+      body[data-role=admin] .academic-greeting { padding:16px 14px; gap:6px; margin-bottom:15px; }
+      body[data-role=admin] .greeting-date { font-size:11px; padding:0; }
+      body[data-role=admin] .admin-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:16px; }
+      body[data-role=admin] .admin-metrics .metric { min-height:73px; padding:12px 11px; gap:6px; }
+      body[data-role=admin] .admin-metrics .metric strong { font-size:24px; }
+      body[data-role=admin] .heading-main { flex-basis:100%; gap:9px; }
+      body[data-role=admin] .heading-main h1 { font-size:20px; flex-basis:auto; }
+      body[data-role=admin] .admin-back-button { padding:6px 8px; font-size:11px; min-height:32px; }
+    }
+    /* =========================================================
+       EXORA — SATU SISTEM VISUAL
+       Diadaptasi dari kartu Nilai Akhir: biru susu, butter yellow,
+       hijau lembut, teks arang kebiruan, garis halus, tanpa ornamen.
+       Hanya presentasi; seluruh logika portal dipertahankan.
+       ========================================================= */
+    :root {
+      --theme-canvas: #f5f9fc;
+      --theme-white: #fff;
+      --theme-blue: #eaf5fd;
+      --theme-blue-line: #cfe4f4;
+      --theme-blue-text: #315a76;
+      --theme-yellow: #fff8e2;
+      --theme-yellow-line: #eadfbf;
+      --theme-yellow-text: #7a652a;
+      --theme-green: #eaf7e4;
+      --theme-green-line: #d5eacb;
+      --theme-green-text: #3a7043;
+      --theme-neutral: #f1f5f7;
+      --theme-neutral-line: #dce7ed;
+      --theme-fill: linear-gradient(125deg,#f6fbfd 5%,#e6f4ff 56%,#c5e7ff 100%);
+      --theme-primary: #dcefff;
+      --theme-primary-hover: #c5e7ff;
+      --theme-primary-border: #b8d9ed;
+      --theme-track: #74ab65;
+      --theme-radius: 15px;
+      --theme-field-radius: 10px;
+      --surface: var(--theme-canvas);
+      --ink: #243b4a;
+      --muted: #607480;
+      --line: #dbe6eb;
+      --soft: #f1f5f7;
+      --blue-soft: var(--theme-blue);
+    }
+
+    /* Typography, page frame, and fixed brand. */
+    html { background:var(--theme-canvas); color-scheme:light; }
+    body { font:14px/1.55 "Inter","Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--theme-canvas); }
+    main { max-width:1180px; margin-inline:auto; padding:20px clamp(14px,2.4vw,28px) 30px; }
+    body:not([data-role=login]) > header {
+      min-height:62px; border-radius:0; border-bottom:1px solid var(--line);
+      padding-inline:max(14px,calc((100% - 1180px)/2 + 24px)); background:#fff;
+    }
+    .brand#exoraBrand { gap:8px; }
+    .brand#exoraBrand .brand-name { color:var(--ink); font-size:18px; font-weight:750; letter-spacing:.015em; }
+    .brand#exoraBrand .brand-mark { background:transparent; color:var(--ink); }
+    #logout { min-height:34px; width:34px; height:34px; padding:8px; color:#48616f; border-color:var(--line); background:#fff; border-radius:10px; }
+    #logout:hover { background:var(--theme-blue); border-color:var(--theme-blue-line); }
+    .shell > aside { background:#fff; border-top:1px solid var(--line); border-radius:0; justify-content:center; gap:6px; }
+    .nav { flex:0 1 158px; color:#526a78; font-size:11px; font-weight:500; border:1px solid transparent; background:#fff; min-height:52px; border-radius:11px; padding:8px 4px; }
+    .nav.active { color:#304f65; font-weight:650; background:var(--theme-blue); border-color:var(--theme-blue-line); }
+    .nav:hover:not(.active) { background:#f5f9fc; }
+    .nav-icon { width:19px; height:19px; }
+    h1 { font-size:clamp(21px,2.1vw,27px); line-height:1.28; letter-spacing:-.025em; color:var(--ink); font-weight:700; overflow-wrap:anywhere; }
+    h2 { font-size:16px; line-height:1.4; font-weight:650; letter-spacing:-.012em; color:var(--ink); }
+    h3 { font-size:15px; line-height:1.4; font-weight:650; color:var(--ink); }
+    small,.muted { color:var(--muted); font-size:12px; }
+    p.muted,.page-heading p { color:var(--muted); font-size:13px; line-height:1.55; }
+    .eyebrow { color:#617b88; font-size:11px; letter-spacing:.045em; }
+    .page-heading { margin-bottom:16px; }
+    .section-heading { margin:21px 0 10px; }
+    .section-link { color:#345f7a; font-size:12px; font-weight:600; }
+    .list-count { color:var(--muted); font-size:12px; }
+
+    /* Reusable controls: pale blue primary, white secondary, visible focus. */
+    button {
+      border:1px solid var(--theme-primary-border); background:var(--theme-primary); color:var(--ink);
+      font-size:13px; font-weight:600; line-height:1.35; border-radius:10px;
+      min-height:40px; padding:10px 14px; box-shadow:none;
+      transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+    }
+    button:hover:not(:disabled):not(.nav) { border-color:#a8cadf; }
+    button:not(.secondary):not(:disabled):not(.nav):hover { background-color:var(--theme-primary-hover); }
+    button.secondary { border:1px solid var(--line); color:#3d596a; background:#fff; }
+    button.secondary:hover:not(:disabled) { background:var(--theme-blue); border-color:var(--theme-blue-line); }
+    button:disabled,button.secondary:disabled { background:var(--theme-neutral); border-color:var(--theme-neutral-line); color:#788a95; cursor:not-allowed; }
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.option:focus-within {
+      outline:2px solid #6a9fbe; outline-offset:2px;
+    }
+    body[data-role=admin] .action-button:not(.secondary),
+    body[data-role=admin] .admin-heading-row .action-button,
+    body[data-role=admin] #bankSchedule {
+      background:var(--theme-blue); border:1px solid var(--theme-blue-line); color:#304e64;
+      border-radius:var(--theme-field-radius); min-height:38px; padding:8px 12px; box-shadow:none;
+    }
+    body[data-role=admin] .action-button:not(.secondary):hover,
+    body[data-role=admin] .admin-heading-row .action-button:hover, body[data-role=admin] #bankSchedule:hover {
+      background:var(--theme-primary); border-color:var(--theme-primary-border); color:var(--ink);
+    }
+    body[data-role=admin] .action-button.secondary:not(#bankSchedule) { border:1px solid var(--line); border-radius:var(--theme-field-radius); }
+    body[data-role=admin] .admin-back-button,.back-home,#roleBack {
+      color:#48616f; background:#fff; border:1px solid var(--line); box-shadow:none;
+      border-radius:var(--theme-field-radius); min-height:36px; font-size:12px; padding:7px 10px;
+    }
+    body[data-role=admin] .admin-back-button:hover,.back-home:hover,#roleBack:hover {
+      background:var(--theme-blue); border-color:var(--theme-blue-line); color:#304f65; box-shadow:none;
+    }
+    body[data-role=admin] .admin-back-button:focus-visible,.back-home:focus-visible { outline:2px solid #6a9fbe; outline-offset:2px; }
+    .section-link,.recent-heading button { min-height:30px; }
+    .password-toggle { min-height:0; background:transparent!important; border:0!important; color:#597382; }
+    .password-toggle:hover { background:var(--theme-blue)!important; }
+
+    /* All information panels have the same quiet outlines as the result card. */
+    .card,.sim-record,.sim-course,.calendar-card,.result-card:not(.exam-result),.recent-card,.record,
+    .agenda-row article,.bank-preview {
+      background:#fff; border:1px solid var(--line); border-radius:var(--theme-radius);
+      box-shadow:none; padding:16px; margin:12px 0;
+    }
+    .sim-record,.sim-course,.result-card:not(.exam-result),.dashboard-course { gap:10px; }
+    .sim-record>b,.sim-course>b,.course-title b,.identity-name,.record-head h3 { color:var(--ink); font-size:15px; font-weight:650; overflow-wrap:anywhere; }
+    .sim-course .row,.monitoring .row,.sim-record .row,.result-identity { flex-wrap:wrap; }
+    .sim-course .full { min-height:38px; padding:9px 12px; border-radius:10px; font-size:13px; }
+    .sim-course button.secondary { background:#fff; border:1px solid var(--line); color:#3d596a; }
+    .sim-course button.secondary:hover:not(:disabled) { background:var(--theme-blue); }
+    .sim-course button:disabled { background:var(--theme-neutral); border:1px solid var(--theme-neutral-line); color:#718590; }
+    .sim-record-foot { border-color:var(--line); gap:10px; font-size:12px; }
+    .sim-record-foot button { border-radius:10px; min-height:35px; font-size:12px; }
+    .sim-record-foot>div { font-size:12px; overflow-wrap:anywhere; }
+    .record-list { gap:11px; }
+    .record-list .record { margin:0; }
+    .record-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; margin:12px 0 0; }
+    .record-fields>div { padding:10px; border-radius:10px; background:#f5f9fc; min-width:0; }
+    .record-fields dt { font-size:11px; color:var(--muted); }
+    .record-fields dd { margin:3px 0 0; font-size:13px; color:var(--ink); overflow-wrap:anywhere; }
+    .empty { text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; }
+    .empty h3 { color:#355163; margin-bottom:6px; }
+    hr { border-color:var(--line); }
+
+    /* Pastel status chips, matching the final-score states. */
+    .tag { background:var(--theme-neutral); color:#526975; border-radius:999px; padding:4px 8px; font-size:11px; font-weight:600; line-height:1.2; }
+    .tag.green { background:#dff2e1; color:#35744d; }
+    .tag.blue { background:#e0f0fc; color:#356481; }
+    .tag.grading-status { background:var(--theme-yellow); color:var(--theme-yellow-text); }
+    .exam-result .tag { padding:3px 7px; font-size:11px; }
+    .metric-icon,.sim-course .metric-icon { background:var(--theme-blue); color:var(--theme-blue-text); border-radius:10px; }
+    .sim-course:has(button.secondary) .metric-icon { background:var(--theme-green); color:var(--theme-green-text); }
+    .sim-course:has(button:disabled) .metric-icon { background:var(--theme-yellow); color:var(--theme-yellow-text); }
+
+    /* Dashboard: use the exact color family from the approved grade card. */
+    .admin-greeting,body[data-role=admin] .academic-greeting {
+      background:var(--theme-fill); border:1px solid var(--theme-blue-line); border-radius:var(--theme-radius);
+      padding:20px; margin:0 0 18px; min-height:0; box-shadow:none;
+    }
+    .admin-greeting h1,body[data-role=admin] .academic-greeting h1 {
+      font-family:inherit; font-size:clamp(21px,2.3vw,29px); font-weight:700; letter-spacing:-.035em;
+      line-height:1.3; color:var(--ink); margin:4px 0 5px;
+    }
+    .admin-greeting p,body[data-role=admin] .academic-greeting p { color:#526e7d; font-size:13px; line-height:1.55; }
+    .admin-greeting .eyebrow,.greeting-date,body[data-role=admin] .greeting-date { color:#5b7483; font-size:11px; text-transform:none; letter-spacing:.01em; }
+    body[data-role=admin] .admin-metrics,.student-metrics,.grading-metrics,.catalog-summary { gap:10px; margin:10px 0 18px; }
+    body[data-role=admin] .admin-metrics .metric,.grading-metrics .metric,.student-metrics>div,.catalog-summary>div {
+      display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:11px;
+      min-width:0; min-height:92px; padding:14px 15px; border:1px solid var(--theme-blue-line);
+      background:var(--theme-blue); color:var(--theme-blue-text); border-radius:var(--theme-radius); box-shadow:none;
+    }
+    body[data-role=admin] .admin-metrics .metric:nth-child(1) { border:1px solid var(--theme-blue-line); }
+    body[data-role=admin] .admin-metrics .metric:nth-child(2),.grading-metrics .metric:nth-child(2),.student-metrics>div:nth-child(3) {
+      background:var(--theme-yellow); color:var(--theme-yellow-text); border:1px solid var(--theme-yellow-line);
+    }
+    body[data-role=admin] .admin-metrics .metric:nth-child(3),.grading-metrics .metric:nth-child(3),.student-metrics>div:nth-child(2),.catalog-summary>div+div {
+      background:var(--theme-green); color:var(--theme-green-text); border:1px solid var(--theme-green-line);
+    }
+    body[data-role=admin] .admin-metrics .metric:nth-child(4) {
+      background:#edf3f7; color:#4a6575; border:1px solid #d8e4eb;
+    }
+    body[data-role=admin] .admin-metrics .metric:hover { background-color:#f1f8fd; border-color:#abcbdc; }
+    body[data-role=admin] .admin-metrics .metric:nth-child(2):hover { background:#fff3cf; border-color:#dfd2aa; }
+    body[data-role=admin] .admin-metrics .metric:nth-child(3):hover { background:#e1f2d9; border-color:#c5dfb8; }
+    body[data-role=admin] .admin-metrics .metric:nth-child(4):hover { background:#e5eef4; border-color:#c9dae5; }
+    body[data-role=admin] .admin-metrics .metric strong,.grading-metrics .metric strong,.student-metrics strong,.catalog-summary strong {
+      flex:0 0 auto; font-size:29px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.025em; line-height:1.1; color:inherit;
+    }
+    body[data-role=admin] .admin-metrics .metric small,.grading-metrics .metric small,.student-metrics small,.catalog-summary small {
+      color:#48616f; font-size:12px; font-weight:550; line-height:1.35;
+    }
+    .student-metrics svg { width:18px; height:18px; stroke-width:1.55; }
+    .progress-panel {
+      padding:18px; margin:12px 0 17px; border:1px solid var(--theme-blue-line); border-radius:var(--theme-radius);
+      background:var(--theme-fill); box-shadow:none; color:var(--ink);
+    }
+    .progress-panel strong { font-size:28px; font-weight:700; letter-spacing:-.025em; font-variant-numeric:tabular-nums; }
+    .progress-panel p { font-size:12px; color:#526e7d; }
+    .progress-track,.course-progress,.monitoring .progress-track {
+      height:8px; border-radius:999px; background:#e7eff4; overflow:hidden;
+    }
+    .progress-panel .progress-track,.progress-panel .course-progress { background:rgba(255,255,255,.9); }
+    .progress-track i,.course-progress i,.progress-panel .progress-track i {
+      border-radius:999px; background:var(--theme-track);
+    }
+    .module-grid,.grouped-menu { gap:10px; }
+    .module-grid button,body[data-role=admin] .module-grid button,
+    .grouped-menu button { background:#fff; border:1px solid var(--line); border-radius:var(--theme-radius); min-height:68px; padding:14px; box-shadow:none; color:#304a5c; }
+    .module-grid button:hover:not(:disabled),body[data-role=admin] .module-grid button:hover,.grouped-menu button:hover { background:#f1f8fd; border-color:var(--theme-blue-line); }
+    .module-grid b,body[data-role=admin] .module-grid b,.grouped-menu button b { font-size:13px; font-weight:600; color:var(--ink); }
+    body[data-role=admin] .module-grid button .metric-icon,body[data-role=admin] .grouped-menu button .metric-icon {
+      background:transparent; color:#486779; border-radius:0;
+    }
+    .module-grid button .metric-icon { width:32px; height:32px; border-radius:9px; }
+    .module-grid button:nth-child(3n+2) .metric-icon { background:var(--theme-yellow); color:var(--theme-yellow-text); }
+    .module-grid button:nth-child(3n) .metric-icon { background:var(--theme-green); color:var(--theme-green-text); }
+    .recent-heading button { border:0; background:transparent; color:#426983; }
+
+    /* Filter, calendar, schedule, and bank soal. */
+    input:not([type=radio]):not([type=checkbox]):not([type=hidden]),select,textarea {
+      min-height:42px; background:#fff; border:1px solid #d5e3eb; border-radius:var(--theme-field-radius);
+      color:var(--ink); padding:10px 12px; font-size:14px; line-height:1.4;
+    }
+    input::placeholder,textarea::placeholder { color:#8497a2; }
+    input:not([type=radio]):not([type=checkbox]):is([readonly],:disabled),textarea:disabled,select:disabled { background:#f2f6f9; color:#728793; }
+    textarea { min-height:76px; }
+    input[type=radio],input[type=checkbox] { accent-color:#507c96; }
+    label,.field { color:#435f70; font-size:13px; font-weight:500; }
+    body[data-role=admin] .visible-filters,.grading-controls {
+      background:#fff; border:1px solid var(--line); padding:16px; border-radius:var(--theme-radius); gap:12px; margin:12px 0 16px;
+    }
+    body[data-role=admin] .visible-filters label,.grading-controls label { color:#435f70; font-size:13px; display:grid; gap:5px; }
+    body[data-role=admin] .visible-filters select,body[data-role=admin] .visible-filters input {
+      border:1px solid #d5e3eb; border-radius:var(--theme-field-radius); min-height:42px; padding:9px 11px; color:var(--ink); font-size:14px;
+    }
+    .calendar-card { gap:12px; }
+    .calendar-controls button { width:34px; min-height:34px; padding:3px; font-size:19px; }
+    .week-grid { gap:6px; }
+    .week-grid span { min-width:0; border:1px solid #e7eef3; border-radius:9px; padding:10px 2px; background:#f5f9fc; color:#496373; font-size:13px; }
+    .week-grid .scheduled-day,.week-grid .scheduled-day+.scheduled-day {
+      background:var(--theme-blue); border-color:var(--theme-blue-line); color:var(--theme-blue-text); font-weight:700;
+    }
+    .calendar-legend i { background:#9ec9e5; }
+    .agenda-time { border-color:var(--theme-blue-line); color:var(--theme-blue-text); }
+    .agenda-row article { margin:0; }
+    .agenda-row article b,.bank-preview h2 { font-size:15px; font-weight:650; color:var(--ink); }
+    .agenda-note,.note,.grading-pending {
+      background:var(--theme-yellow); border:1px solid var(--theme-yellow-line); color:#665726;
+      border-radius:12px; padding:13px; font-size:13px; line-height:1.55;
+    }
+    .grading-pending b { color:#665726; }
+    .bank-preview .bank-status-note,body[data-role=admin] #modal .schedule-note {
+      border:1px solid var(--theme-yellow-line); border-radius:12px; background:var(--theme-yellow); color:#665726; padding:12px;
+    }
+
+    /* Modal forms; keep existing scroll, date picker and password-eye behavior. */
+    dialog { background:#fff; border:1px solid var(--line); border-radius:var(--theme-radius); box-shadow:0 12px 36px #253b4a20; }
+    dialog::backdrop { background:#29455728; backdrop-filter:blur(2px); }
+    body[data-role=admin] #modal { border-color:var(--line); border-radius:var(--theme-radius); box-shadow:0 12px 36px #253b4a20; }
+    body[data-role=admin] #modal > #mt { font-weight:700; color:var(--ink); border-color:var(--line); }
+    body[data-role=admin] #modal > #modalTools,body[data-role=admin] #modal > .row { border-color:var(--line); }
+    body[data-role=admin] #modal input:not([type=radio]),body[data-role=admin] #modal select,body[data-role=admin] #modal textarea {
+      color:var(--ink); border-color:#d5e3eb; border-radius:var(--theme-field-radius); min-height:42px;
+    }
+    body[data-role=admin] #modal .edit-context,.edit-context {
+      background:var(--theme-blue); border:1px solid var(--theme-blue-line); border-radius:12px; color:var(--ink);
+    }
+    body[data-role=admin] #modal .radio-line label { border-color:var(--line); border-radius:var(--theme-field-radius); }
+    body[data-role=admin] #modal .radio-line label:has(input:checked) { background:var(--theme-blue); border-color:var(--theme-primary-border); }
+    body[data-role=admin] #modal .bank-navigation select { background:var(--theme-blue); border-color:var(--theme-blue-line); border-radius:10px; }
+    body[data-role=admin] #modal .bank-navigation button { border-radius:10px; }
+    body[data-role=admin] #modal #confirm:not(:disabled),body[data-role=admin] #uiPopup[data-simple=true] #uiOkay,#uiOkay:not(:disabled) {
+      background:var(--theme-primary); color:var(--ink); border:1px solid var(--theme-primary-border); border-radius:10px;
+    }
+    body[data-role=admin] #modal #cancel { border-color:var(--line); border-radius:10px; color:#435f70; }
+    body[data-role=admin] #modal > .row button { border-radius:10px; }
+    body[data-role=admin] #uiPopup[data-simple=true] { border-radius:var(--theme-radius); box-shadow:0 12px 36px #253b4a20; }
+    #uiPopup #uiMessage { color:var(--ink); line-height:1.55; }
+
+    /* Sign in: compact blue greeting instead of decorative waves or illustrations. */
+    body[data-role=login] { background:var(--theme-canvas); }
+    .clean-login {
+      max-width:470px; min-height:0!important; margin:24px auto; border:1px solid var(--line); border-radius:18px;
+      box-shadow:none; padding:14px; background:#fff; overflow:visible!important;
+    }
+    .clean-hero {
+      height:auto; min-height:110px; display:flex; align-items:center; justify-content:center; padding:28px 18px;
+      background:var(--theme-fill); border:1px solid var(--theme-blue-line); border-radius:var(--theme-radius);
+    }
+    .clean-hero:before,.clean-hero:after,.clean-hero>svg { display:none; content:none; }
+    .login-wordmark { font:700 28px/1.2 "Inter","Segoe UI",Arial,sans-serif; letter-spacing:.02em; color:var(--ink); }
+    .clean-content { padding:18px 5px 10px; }
+    body[data-role=login] #root > .clean-content {
+      width:min(470px,calc(100% - 32px)); margin:24px auto; padding:20px;
+      background:#fff; border:1px solid var(--line); border-radius:var(--theme-radius);
+    }
+    body[data-role=login] #root > .clean-content button { margin-top:10px; }
+
+    .clean-brand { font-size:12px; line-height:1.5; color:var(--muted); margin-bottom:10px; }
+    .clean-content h1 { color:var(--ink); font-size:23px; font-weight:700; }
+    .clean-content h1:empty { display:none; }
+    .clean-content p.muted { font-size:13px; color:var(--muted); line-height:1.55; margin:8px 0 0; }
+    .role-choice { gap:10px; margin:18px 0 10px; }
+    .clean-content .role-choice button {
+      min-height:74px; padding:13px; background:#fff; border:1px solid var(--line); border-radius:var(--theme-radius); gap:11px;
+    }
+    .clean-content .role-choice button:hover { background:#f5faff; border-color:var(--theme-blue-line); }
+    .role-choice b { font-size:14px; font-weight:650; color:var(--ink); }
+    .role-choice small { font-size:12px; color:var(--muted); }
+    .role-symbol { background:var(--theme-blue); color:var(--theme-blue-text); border-radius:10px; width:40px; height:40px; }
+    .role-choice button:nth-child(2) .role-symbol { background:var(--theme-yellow); color:var(--theme-yellow-text); }
+    .role-choice button:nth-child(3) .role-symbol { background:var(--theme-green); color:var(--theme-green-text); }
+    .role-choice button:nth-child(4) .role-symbol { background:#edf3f7; color:#496575; }
+    .role-symbol svg { width:20px; height:20px; }
+    .clean-content form input { min-height:44px; border-radius:10px; border-color:#d5e3eb; font-size:14px; }
+    .clean-content .password-wrap input { padding-right:46px; }
+    .clean-content form label { color:#435f70; }
+    .clean-content #roleBack { margin-top:12px; }
+    .clean-submit { min-height:44px; background:var(--theme-primary); border-color:var(--theme-primary-border); color:var(--ink); border-radius:10px; }
+    .clean-support { margin:14px 5px 3px; padding:13px 2px 6px; border-color:var(--line); font-size:12px; color:var(--muted); }
+
+    /* Examination workspace: calm backgrounds, distinct timer and current question. */
+    body[data-role=exam] main { max-width:1000px; }
+    .exam-head { padding:16px; background:var(--theme-fill); border:1px solid var(--theme-blue-line); border-radius:var(--theme-radius); align-items:center; flex-wrap:wrap; gap:12px; }
+    .exam-head>div:first-child { flex:1 1 180px; min-width:0; }
+    .exam-head h1 { margin-top:4px; font-size:21px; overflow-wrap:anywhere; }
+    .timer {
+      background:var(--theme-yellow); border:1px solid var(--theme-yellow-line); color:#705b27;
+      border-radius:12px; padding:9px 13px; font-size:17px; font-variant-numeric:tabular-nums; flex-shrink:0; white-space:nowrap;
+    }
+    .exam-progress { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; margin:12px 0; display:grid; gap:8px; color:#496575; font-size:13px; }
+    .question { gap:0; }
+    .question .card { margin:0 0 12px; }
+    .question .card h2 { font-size:17px; line-height:1.55; overflow-wrap:anywhere; }
+    .option { background:#fff; border:1px solid var(--line); border-radius:12px; min-height:46px; padding:12px; margin:8px 0; color:var(--ink); font-size:14px; font-weight:400; overflow-wrap:anywhere; cursor:pointer; }
+    .option:has(input:checked) { background:var(--theme-blue); border-color:#99c5e1; color:var(--ink); }
+    .option input { margin-right:6px; vertical-align:middle; }
+    .essay-input { min-height:160px; }
+    .nums { gap:7px; }
+    .nums button { min-height:38px; background:#f3f7fa; border:1px solid #e1eaf0; border-radius:9px; color:#496575; padding:6px; }
+    .nums .answered { background:var(--theme-green); border:1px solid var(--theme-green-line); color:var(--theme-green-text); }
+    .nums .current { border:2px solid #709cba; color:var(--theme-blue-text); font-weight:700; }
+    .nums .current.answered { color:var(--theme-green-text); }
+    #saveStatus { display:block; margin:7px 0 12px; line-height:1.45; }
+    #finish,#back { margin:4px 0; }
+
+    /* Staff assessment: identical score blocks and gentle supporting panels. */
+    .grading-controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:end; }
+    .grading-course .progress-track { margin:6px 0; }
+    .grading-answer {
+      background:#f3f8fc; color:var(--ink); border:1px solid var(--theme-blue-line); border-radius:12px; padding:14px; font-size:14px;
+    }
+    .grading-answer-label { color:var(--muted); font-size:12px; font-weight:600; }
+    .grading-summary { gap:10px; margin:13px 0; }
+    .grading-summary div { background:var(--theme-blue); border:1px solid var(--theme-blue-line); color:var(--theme-blue-text); border-radius:12px; padding:13px; gap:8px; }
+    .grading-summary div:nth-child(2) { background:var(--theme-yellow); border-color:var(--theme-yellow-line); color:var(--theme-yellow-text); }
+    .grading-summary div:nth-child(3) { background:var(--theme-green); border-color:var(--theme-green-line); color:var(--theme-green-text); }
+    .grading-summary strong { color:inherit; font-size:25px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+    .grading-summary small { color:#4d6573; font-size:12px; }
+    .grade-history article { background:#f5f9fc; border-color:var(--line); border-radius:12px; }
+    .grading-score input { border-radius:10px; }
+    .grading-footer { border-color:var(--line); gap:10px; }
+
+    /* Responsive layouts without changing navigation, inputs or data logic. */
+    @media(min-width:900px) {
+      .record-list { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+      .grouped-menu { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      body[data-role=exam] .question { grid-template-columns:minmax(0,1fr) minmax(240px,300px); align-items:start; gap:12px; }
+      body[data-role=exam] .question .card:last-child { position:sticky; top:76px; }
+    }
+    @media(max-width:700px) {
+      main { padding:16px 14px 24px; }
+      .shell > aside { gap:4px; }
+      .nav { flex:1 1 0; min-height:52px; font-size:10px; padding:7px 2px; }
+      .grading-controls { grid-template-columns:1fr; }
+      .clean-login { margin:14px auto; width:min(470px,calc(100% - 24px)); }
+      body[data-role=admin] .admin-metrics .metric,.student-metrics>div,.grading-metrics .metric,.catalog-summary>div { min-height:77px; padding:12px 11px; gap:8px; }
+      body[data-role=admin] .admin-metrics .metric strong,.student-metrics strong,.grading-metrics .metric strong,.catalog-summary strong { font-size:25px; }
+      .admin-greeting,body[data-role=admin] .academic-greeting { padding:17px 15px; }
+      .module-grid button,body[data-role=admin] .module-grid button,.grouped-menu button { padding:12px 10px; min-height:62px; }
+      .record-fields { gap:8px; }
+    }
+    @media(max-width:480px) {
+      .clean-login { margin:8px auto; width:calc(100% - 16px); padding:12px; border-radius:16px; }
+      .clean-hero { min-height:86px; padding:20px 12px; }
+      .card,.sim-record,.sim-course,.calendar-card,.record,.result-card:not(.exam-result),.bank-preview,.recent-card { padding:14px; }
+      .week-grid { gap:4px; }
+      .week-grid span { font-size:12px; padding:9px 1px; }
+      input:not([type=radio]):not([type=checkbox]):not([type=hidden]),select,textarea,
+      body[data-role=admin] .visible-filters input,body[data-role=admin] .visible-filters select,
+      .clean-content form input { font-size:16px; }
+      .grading-summary { gap:6px; }
+      .grading-summary div { padding:10px; }
+      .grading-summary strong { font-size:22px; }
+      .grading-summary small { font-size:11px; }
+      body[data-role=admin] #modal { border-radius:14px; }
+      body[data-role=admin] .visible-filters { padding:12px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      button { transition:none!important; }
+    }
+
+    /* Logo EXORA seragam dengan header, tanpa tombol maupun unggah dari web. */
+    .clean-hero .login-brand {
+      display:flex; align-items:center; justify-content:center; gap:9px;
+      color:var(--ink); cursor:default; user-select:none; background:transparent;
+    }
+    .clean-hero .login-brand .brand-name {
+      font-size:clamp(25px,5.5vw,32px); font-weight:750; letter-spacing:.025em;
+      line-height:1.2; color:var(--ink);
+    }
+    .clean-hero .login-brand .brand-mark {
+      width:43px; height:43px; flex:0 0 43px; background:transparent; border-radius:0;
+    }
+    .clean-hero .login-brand .brand-mark svg { width:43px; height:43px; stroke:none; }
+    .clean-hero .login-brand.has-logo img {
+      width:43px; height:43px; flex:0 0 43px; object-fit:contain; border-radius:4px;
+    }
+    @media(max-width:380px) {
+      .clean-hero .login-brand { gap:7px; }
+      .clean-hero .login-brand .brand-mark,.clean-hero .login-brand.has-logo img { width:37px; height:37px; flex-basis:37px; }
+      .clean-hero .login-brand .brand-mark svg { width:37px; height:37px; }
+    }
+    /* Entry page: calm, editorial campus portal instead of stacked hero cards.
+       Desktop uses a quiet identity panel and an uncluttered access area.
+       The layout collapses to one natural column on compact screens. */
+    body[data-role=login] #root {
+      min-height:100dvh;
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+      background:#f5f8fa;
+    }
+    .clean-login.entry-layout {
+      display:grid;
+      grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+      width:min(100%,880px);
+      max-width:880px;
+      min-height:0!important;
+      margin:0;
+      padding:0;
+      border:1px solid #dce6eb;
+      border-radius:18px;
+      box-shadow:0 8px 32px rgba(35,58,74,.045);
+      background:#fff;
+      overflow:hidden!important;
+    }
+    .entry-layout .entry-brand {
+      width:auto;
+      height:auto;
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:36px;
+      padding:30px 27px 32px;
+      border:0;
+      border-right:1px solid #dce9f0;
+      border-radius:0;
+      background:#e8f4fc;
+      text-align:left;
+    }
+    .entry-layout .entry-brand .login-brand {
+      display:inline-flex;
+      justify-content:flex-start;
+      align-items:center;
+      gap:9px;
+      min-width:0;
+      max-width:100%;
+    }
+    .entry-layout .entry-brand .login-brand .brand-name {
+      font-size:25px;
+      font-weight:750;
+      letter-spacing:.015em;
+      line-height:1.15;
+    }
+    .entry-layout .entry-brand .login-brand .brand-mark,
+    .entry-layout .entry-brand .login-brand.has-logo img {
+      width:35px;
+      height:35px;
+      flex:0 0 35px;
+    }
+    .entry-layout .entry-brand .login-brand .brand-mark svg { width:35px; height:35px; }
+    .entry-identity { max-width:250px; }
+    .entry-identity h2 {
+      margin:0 0 8px;
+      color:#294656;
+      font-size:29px;
+      font-weight:650;
+      line-height:1.15;
+      letter-spacing:-.045em;
+      overflow-wrap:anywhere;
+    }
+    .entry-identity p {
+      color:#4b6778;
+      font-size:14px;
+      line-height:1.5;
+      margin:0;
+      overflow-wrap:anywhere;
+    }
+    .entry-layout .entry-content {
+      min-width:0;
+      padding:32px 34px 26px;
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+      background:#fff;
+    }
+    .entry-layout .entry-content h1 {
+      font-size:clamp(23px,2.7vw,28px);
+      line-height:1.25;
+      letter-spacing:-.035em;
+      font-weight:680;
+      margin:0 0 7px;
+    }
+    .entry-layout .entry-content p.muted {
+      color:#607480;
+      font-size:13px;
+      line-height:1.55;
+      margin:0;
+      max-width:360px;
+    }
+    .entry-layout .entry-content .role-choice {
+      display:flex;
+      flex-direction:column;
+      gap:0;
+      margin:23px 0 18px;
+      border-top:1px solid #e5edf1;
+    }
+    .entry-layout .entry-content .role-choice button {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-height:68px;
+      width:100%;
+      margin:0;
+      padding:12px 6px;
+      background:#fff;
+      border:0;
+      border-bottom:1px solid #e5edf1;
+      border-radius:0;
+      box-shadow:none;
+      color:#314b5b;
+      text-align:left;
+      justify-content:flex-start;
+    }
+    .entry-layout .entry-content .role-choice button:hover,
+    .entry-layout .entry-content .role-choice button:focus-visible {
+      background:#f1f8fc;
+      border-bottom-color:#cfe0eb;
+      outline-offset:2px;
+    }
+    .entry-layout .role-choice button .role-symbol {
+      display:grid;
+      place-items:center;
+      flex:0 0 30px;
+      width:30px;
+      height:30px;
+      color:#537287;
+      background:transparent;
+      border-radius:0;
+    }
+    .entry-layout .role-symbol svg {
+      width:21px;
+      height:21px;
+      stroke-width:1.65;
+    }
+    .entry-layout .role-choice button>span:nth-child(2) {
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      text-align:left;
+      flex:1 1 auto;
+      min-width:0;
+      gap:3px;
+    }
+    .entry-layout .role-choice b {
+      font-size:14px;
+      font-weight:650;
+      line-height:1.35;
+      color:#263d4c;
+    }
+    .entry-layout .role-choice small {
+      font-size:12px;
+      line-height:1.4;
+      color:#657a87;
+      overflow-wrap:anywhere;
+    }
+    .entry-layout .role-choice .role-arrow {
+      flex:0 0 15px;
+      width:15px;
+      height:15px;
+      color:#7794a5;
+      margin-left:auto;
+    }
+    .entry-layout .entry-content #roleBack {
+      display:inline-flex;
+      width:max-content;
+      max-width:100%;
+      align-self:flex-start;
+      align-items:center;
+      gap:6px;
+      margin:0 0 17px;
+      min-height:32px;
+      padding:5px 0;
+      border:0;
+      border-radius:4px;
+      color:#426a82;
+      font-size:12px;
+      font-weight:600;
+      background:transparent;
+    }
+    .entry-layout .entry-content #roleBack:hover {
+      color:#294a60;
+      text-decoration:underline;
+      background:transparent;
+    }
+    .entry-layout .entry-content form {
+      display:grid;
+      gap:15px;
+      margin:23px 0 12px;
+    }
+    .entry-layout .entry-content form[hidden] { display:none!important; }
+    .entry-layout .entry-content form label {
+      color:#385366;
+      font-size:13px;
+      line-height:1.4;
+      font-weight:600;
+    }
+    .entry-layout .entry-content form input {
+      min-height:44px;
+      margin:6px 0 0;
+      border:1px solid #d5e2ea;
+      border-radius:9px;
+      padding:11px 12px;
+      background:#fff;
+      color:#243b4a;
+      font-weight:400;
+    }
+    .entry-layout .entry-content .password-wrap input { padding-right:44px; }
+    .entry-layout .entry-content input:focus-visible { border-color:#92bbd3; }
+    .entry-layout .entry-content .clean-submit {
+      margin-top:5px;
+      min-height:44px;
+      background:#dcefff;
+      color:#263d4c;
+      border:1px solid #bdd9ed;
+      border-radius:9px;
+      font-size:14px;
+      font-weight:650;
+    }
+    .entry-layout .entry-content .clean-submit:hover:not(:disabled) {
+      background:#c5e7ff;
+      border-color:#a9cade;
+    }
+    .entry-layout .entry-content .clean-submit:disabled {
+      background:#eef3f7;
+      border-color:#dce6eb;
+      color:#738694;
+    }
+    .entry-layout .entry-content #err:empty { display:none; }
+    .entry-layout .entry-content .clean-support {
+      margin:auto 0 0;
+      padding:15px 0 0;
+      border:0;
+      text-align:left;
+      font-size:12px;
+      line-height:1.55;
+      color:#647986;
+    }
+    .entry-layout .entry-content .clean-support strong {
+      font-weight:600;
+      color:#476c82;
+      overflow-wrap:anywhere;
+    }
+    .entry-layout .entry-content .clean-support small {
+      display:block;
+      margin:9px 0 0;
+      color:#708593;
+      font-size:11px;
+      line-height:1.4;
+    }
+    @media(max-width:700px) {
+      body[data-role=login] #root { padding:12px; }
+      .clean-login.entry-layout {
+        grid-template-columns:minmax(0,1fr);
+        width:min(100%,440px);
+        max-width:440px;
+        border-radius:15px;
+      }
+      .entry-layout .entry-brand {
+        padding:19px 21px 18px;
+        gap:13px;
+        border-right:0;
+        border-bottom:1px solid #dce9f0;
+      }
+      .entry-layout .entry-brand .login-brand .brand-name { font-size:23px; }
+      .entry-layout .entry-brand .login-brand .brand-mark,
+      .entry-layout .entry-brand .login-brand.has-logo img { width:32px; height:32px; flex-basis:32px; }
+      .entry-layout .entry-brand .login-brand .brand-mark svg { width:32px; height:32px; }
+      .entry-identity { max-width:none; }
+      .entry-identity h2 { margin:0 0 3px; font-size:19px; letter-spacing:-.025em; line-height:1.25; font-weight:650; }
+      .entry-identity p { font-size:12px; }
+      .entry-layout .entry-content { padding:21px 21px 20px; }
+      .entry-layout .entry-content h1 { font-size:23px; }
+      .entry-layout .entry-content .role-choice { margin:18px 0 11px; }
+      .entry-layout .entry-content .role-choice button { min-height:61px; padding:10px 2px; gap:9px; }
+      .entry-layout .role-choice button .role-symbol { flex-basis:25px; width:25px; height:25px; }
+      .entry-layout .entry-content form { margin:19px 0 10px; }
+      .entry-layout .entry-content form input { font-size:16px; }
+    }
+    @media(max-width:360px) {
+      body[data-role=login] #root { padding:8px; }
+      .entry-layout .entry-brand,.entry-layout .entry-content { padding-inline:16px; }
+      .entry-layout .entry-content h1 { font-size:22px; }
+      .entry-layout .role-choice small { font-size:11px; }
+    }
+    /* Mobile-first finishing: the portrait-phone layout is the main design,
+       not a miniature desktop card. Desktop remains available as a fallback. */
+    @media(max-width:700px) {
+      body[data-role=login] #root {
+        display:block; padding:0; background:#fff; min-height:100dvh; min-height:100svh;
+      }
+      .clean-login.entry-layout {
+        width:100%; max-width:480px; min-height:100dvh!important; min-height:100svh!important;
+        display:flex; flex-direction:column; margin:0 auto; gap:0;
+        padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+        border:0; border-radius:0; background:#fff; box-shadow:none; overflow:visible!important;
+      }
+      .entry-layout .entry-brand {
+        flex:0 0 auto; padding:17px 17px 15px; gap:9px;
+        background:var(--theme-fill); border:1px solid var(--theme-blue-line); border-radius:15px;
+      }
+      .entry-layout .entry-brand .login-brand { gap:8px; }
+      .entry-layout .entry-brand .login-brand .brand-name { font-size:24px; }
+      .entry-layout .entry-brand .login-brand .brand-mark,
+      .entry-layout .entry-brand .login-brand.has-logo img { width:32px; height:32px; flex-basis:32px; }
+      .entry-layout .entry-brand .login-brand .brand-mark svg { width:32px; height:32px; }
+      .entry-identity h2 { font-size:17px; line-height:1.3; margin:0 0 2px; font-weight:650; }
+      .entry-identity p { font-size:12px; line-height:1.45; }
+      .entry-layout .entry-content {
+        flex:1 0 auto; padding:22px 3px 0; min-height:0; min-width:0;
+      }
+      .entry-layout .entry-content h1 { font-size:24px; line-height:1.25; margin:0 0 6px; overflow-wrap:anywhere; }
+      .entry-layout .entry-content p.muted { font-size:13px; line-height:1.5; }
+      .entry-layout .entry-content .role-choice { margin:17px 0 13px; }
+      .entry-layout .entry-content .role-choice button {
+        min-height:64px; padding:11px 3px; gap:10px; touch-action:manipulation;
+      }
+      .entry-layout .role-choice b { font-size:15px; }
+      .entry-layout .role-choice small { font-size:12px; line-height:1.45; }
+      .entry-layout .role-choice button .role-symbol { flex-basis:26px; width:26px; height:26px; }
+      .entry-layout .entry-content form { gap:15px; margin:19px 0 8px; }
+      .entry-layout .entry-content form input { min-height:48px; font-size:16px; }
+      .entry-layout .entry-content .clean-submit { min-height:48px; font-size:15px; }
+      .entry-layout .entry-content #roleBack { min-height:44px; padding:8px 0; margin:0 0 8px; }
+      .entry-layout .entry-content .clean-support { padding:14px 0 0; margin:auto 0 0; font-size:12px; }
+      .entry-layout .entry-content .clean-support small { margin-top:7px; }
+      /* Portal controls remain usable by touch without horizontal scrolling. */
+      body:not([data-role=login]) > header {
+        padding-left:max(14px,env(safe-area-inset-left));
+        padding-right:max(14px,env(safe-area-inset-right));
+        padding-top:max(10px,env(safe-area-inset-top));
+      }
+      main {
+        padding-left:max(14px,env(safe-area-inset-left));
+        padding-right:max(14px,env(safe-area-inset-right));
+        padding-bottom:20px;
+      }
+      .shell > aside { gap:3px; padding-bottom:max(8px,env(safe-area-inset-bottom)); }
+      .nav { min-height:54px; font-size:10px; line-height:1.2; padding:7px 2px; }
+      #logout { width:40px; height:40px; min-height:40px; padding:9px; }
+      .exam-results-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+      body[data-role=admin] .visible-filters { grid-template-columns:minmax(0,1fr); padding:12px; gap:11px; }
+      body[data-role=admin] .visible-filters input,body[data-role=admin] .visible-filters select,
+      .grading-controls input,.grading-controls select { min-height:44px; font-size:16px; }
+      body[data-role=admin] .admin-back-button,body[data-role=admin] .action-button,
+      body[data-role=admin] .admin-heading-row .action-button,.sim-course .full { min-height:42px; }
+      body[data-role=admin] .admin-heading-row .action-button { margin-left:auto; max-width:100%; }
+      .sim-record-foot { flex-wrap:wrap; }
+      .sim-record-foot>div { flex:1 1 140px; min-width:0; }
+      .sim-record-foot .action-button { margin-left:auto; }
+      body[data-role=admin] #modal > .row button,
+      body[data-role=admin] #modal input:not([type=radio]),
+      body[data-role=admin] #modal select { min-height:44px; }
+      body[data-role=admin] #modal .bank-navigation button,
+      body[data-role=admin] #modal .bank-navigation select { min-height:44px; }
+      body[data-role=exam] main { max-width:540px; }
+      .exam-head { padding:13px; flex-wrap:nowrap; gap:8px; }
+      .exam-head>div:first-child { flex:1 1 auto; min-width:0; }
+      .exam-head h1 { font-size:18px; overflow-wrap:anywhere; }
+      .exam-head .eyebrow { font-size:10px; overflow-wrap:anywhere; }
+      .timer { padding:8px 10px; font-size:15px; }
+      .question .card .option { min-height:46px; }
+      .nums button { min-height:42px; }
+      .question .card .row button { min-height:44px; }
+      #finish,#back { min-height:44px; }
+    }
+    @media(max-width:360px) {
+      .clean-login.entry-layout {
+        padding-left:max(12px,env(safe-area-inset-left));
+        padding-right:max(12px,env(safe-area-inset-right));
+      }
+      .entry-layout .entry-brand { padding:14px; }
+      .entry-layout .entry-content { padding-top:19px; }
+      .entry-layout .entry-content h1 { font-size:22px; }
+      .entry-layout .role-choice b { font-size:14px; }
+      .entry-layout .role-choice small { font-size:11px; }
+      .nav { font-size:9.5px; }
+      .record-fields { grid-template-columns:minmax(0,1fr); }
+      .exam-head h1 { font-size:16px; }
+    }
   </style>
 </head>
 
 <body>
   <header>
     <div>
-      <button type="button" class="brand" id="brandUpload" title="Unggah logo (khusus administrator)" aria-label="Unggah logo portal">
-        <img id="brandLogo" alt="Logo portal">
-        <span>EXORA.</span>
-      </button>
-      <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="brand" id="exoraBrand"></div>
       <div class="eyebrow">Seamless Portal Akademik Universitas Sembagi Arutala</div>
     </div>
     <div id="top" class="row"></div>
   </header>
   <div id="root"></div>
   <footer>Mengalami kendala? Hubungi Biro Akademik melalui @BAUNISEMAROBOT.</footer>
-  <dialog id="modal">
+  <dialog id="modal" aria-labelledby="mt">
     <div class="modal-top">
       <span class="popup-mark" id="modalMark"></span>
       <button type="button" class="secondary" id="modalX" aria-label="Tutup">×</button>
     </div>
     <h2 id="mt"></h2>
+    <div id="modalTools" hidden></div>
     <div id="mb"></div>
     <div class="row">
       <button class="secondary" id="cancel">Batal</button>
@@ -2882,66 +4147,63 @@
     let prodis = [], students = [], courses = [], questions = [], sessions = [], raw = {}, offset = 0, saving = false, finishing = false;
     const now = () => Date.now() + offset;
     const STORAGE_KEY = 'UNISEMA:portal:v2:' + API_URL;
-    const BRAND_LOGO_KEY = 'UNISEMA:portal:brand-logo:v1:' + API_URL;
-
-    function applyBrandLogo(dataUrl) {
-      const brand = $('brandUpload'), image = $('brandLogo');
-      if (!brand || !image) return;
-      if (dataUrl) {
-        image.src = dataUrl;
-        brand.classList.add('has-logo');
-      } else {
-        image.removeAttribute('src');
-        brand.classList.remove('has-logo');
+    // LOGO EXORA — ubah nilai ini di kode sumber menggunakan URL gambar HTTPS
+    // atau data URI (misalnya data:image/png;base64,...). Kosong = monogram bawaan.
+    // Logo tidak dapat diunggah, diubah, atau disimpan dari antarmuka portal.
+    const EXORA_LOGO_URL = '';
+    // Satu markup logo dipakai untuk header portal dan halaman masuk.
+    function exoraBrandMarkup(imageId) {
+      return '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 8h11v4H7zM7 14h8v4H7zM7 20h11v4H7z" fill="currentColor"/><path d="m19 8 7 8-7 8h-5l7-8-7-8z" fill="#527b93"/></svg></span><img id="'+esc(imageId)+'" alt=""><span class="brand-name">EXORA.</span>';
+    }
+    function mountExoraBrand(brandId,imageId) {
+      const brand=$(brandId);
+      if(!brand)return;
+      brand.innerHTML=exoraBrandMarkup(imageId);
+      if(EXORA_LOGO_URL) {
+        const image=$(imageId);
+        image.addEventListener('load',()=>brand.classList.add('has-logo'),{once:true});
+        image.addEventListener('error',()=>brand.classList.remove('has-logo'),{once:true});
+        image.src=EXORA_LOGO_URL;
       }
     }
-
-    try { applyBrandLogo(localStorage.getItem(BRAND_LOGO_KEY)); } catch (e) {}
-
-    $('brandUpload').addEventListener('click', () => {
-      if (user?.role !== 'admin') return;
-      $('logoInput').click();
-    });
-
-    $('logoInput').addEventListener('change', event => {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
-        uiAlert('Pilih file logo berformat PNG, JPG, atau WEBP.');
-        event.target.value = '';
-        return;
-      }
-      if (file.size > 1024 * 1024) {
-        uiAlert('Ukuran file logo maksimal 1 MB.');
-        event.target.value = '';
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          localStorage.setItem(BRAND_LOGO_KEY, reader.result);
-          applyBrandLogo(reader.result);
-          uiAlert('Logo portal berhasil diperbarui pada browser ini.', 'Logo diperbarui');
-        } catch (e) {
-          uiAlert('Logo tidak dapat disimpan. Coba gunakan gambar dengan ukuran file lebih kecil.');
-        }
-        event.target.value = '';
-      };
-      reader.onerror = () => uiAlert('File logo tidak dapat dibaca. Silakan coba kembali.');
-      reader.readAsDataURL(file);
-    });
+    mountExoraBrand('exoraBrand','brandLogo');
 
     let restoring = false, modalContext = null, modalValues = {}, mutationDepth = 0;
     let pendingStart = '', autoSaveTimer = null, autoSavePromise = null, retryCount = 0, saveDue=0;
 
+    function parseBrowserStorage(storage,key) {
+      try { return JSON.parse(storage.getItem(key) || 'null'); } catch (e) { return null; }
+    }
     function readStorage(key) {
-      try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) { return null; }
+      let primary=null;
+      try { primary=parseBrowserStorage(sessionStorage,key); } catch(e) {}
+      if (primary) return primary;
+      if (key!==STORAGE_KEY) return null;
+      // Backup login dan navigasi saja, bukan isi jawaban, bank soal, nilai, atau kata sandi.
+      let backup=null;
+      try { backup=parseBrowserStorage(localStorage,STORAGE_KEY); } catch(e) {}
+      if(!backup?.token)return null;
+      if(backup.expiresAt && Number(backup.expiresAt)<=Date.now()){
+        try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+        return null;
+      }
+      return backup;
     }
     function writeStorage(key, value) {
-      try { sessionStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+      let primary=false, backup=false;
+      try { sessionStorage.setItem(key, JSON.stringify(value)); primary=true; } catch (e) {}
+      if(key===STORAGE_KEY){
+        // Jangan menyimpan isi formulir/data penilaian di cadangan lintas tab.
+        const {bankDraft,grade,modal,...navigation}=value;
+        const minimal={...navigation,bankDraft:null,grade:grade?{id:grade.id,version:grade.version,editing:false,dirty:false}:null,modal:null,
+          backupOnly:true,hadDraft:!!(bankDraft||modal||grade?.dirty)};
+        try { localStorage.setItem(key,JSON.stringify(minimal)); backup=true; } catch(e){}
+      }
+      return primary||backup;
     }
     function removeStorage(key) {
       try { sessionStorage.removeItem(key); } catch (e) {}
+      if(key===STORAGE_KEY)try { localStorage.removeItem(key); } catch(e){}
     }
     function examKey(sid) { return STORAGE_KEY + ':exam:' + user.id + ':' + sid; }
     function rememberExam() {
@@ -2952,7 +4214,7 @@
     function rememberPage() {
       if (!user || restoring) return;
       writeStorage(STORAGE_KEY, {
-        token: user.token, role: user.role, id: user.id, page, filter, query,
+        token: user.token, role: user.role, id: user.id, expiresAt: user.expiresAt||null, page, filter, query,
         calendarShift, bankProdi, bankKode, bankDraft: bankDirty ? bankDraft : null,
         gradeCourse, gradeStatus, gradeSearch,
         grade: gradingEdit ? {id:gradingEdit.id,version:gradingEdit.data.version,
@@ -3125,8 +4387,8 @@
           tutup: e ? dateWib(e.Tanggal_Tutup, e.Jam_Tutup) : '',
           open: e?.open ?? (e ? new Date(dateWib(e.Tanggal_Buka, e.Jam_Buka) + '+07:00').getTime() : NaN),
           close: e?.close ?? (e ? new Date(dateWib(e.Tanggal_Tutup, e.Jam_Tutup) + '+07:00').getTime() : NaN),
-          count: e?.count ?? (raw['Bank Soal'] || []).filter(q => str(q.ID_Ujian) === str(e?.ID_Ujian)).length,
-          scheduled: !!e,
+          count: e?.count ?? (raw['Bank Soal'] || []).filter(q => str(q.ID_Ujian) === str(e?.ID_Ujian) && !['NONAKTIF','RESET'].includes(str(q.Status).toUpperCase())).length,
+          scheduled: !!(e && dateWib(e.Tanggal_Buka, e.Jam_Buka) && dateWib(e.Tanggal_Tutup, e.Jam_Tutup) && Number(e.Durasi_Menit) > 0),
           courseStatus: c.Status || 'AKTIF',
           status: e ? (e.Status || 'AKTIF') : 'NONAKTIF'
         }));
@@ -3208,9 +4470,12 @@
       if (popupBusy || !popupQueue.length) return;
       popupBusy = true;
       const p = popupQueue.shift(), d = $('uiPopup');
-      $('uiTitle').textContent = p.title;
+      $('uiTitle').textContent = p.title || '';
+      $('uiTitle').hidden = !p.title;
+      d.dataset.simple = String(!p.title && !p.choice);
+      d.setAttribute('aria-labelledby', p.title ? 'uiTitle' : 'uiMessage');
       $('uiMessage').textContent = String(p.message);
-      $('uiMark').textContent = p.choice ? '?' : '!';
+      $('uiMark').textContent = user?.role === 'admin' ? '' : p.choice ? '?' : '!';
       $('uiCancel').hidden = !p.choice;
       $('uiOkay').textContent = p.yes;
       let result = false;
@@ -3236,6 +4501,10 @@
       return showPopup(message, title, 'Oke', false)
     }
 
+    function dataSaved(editing) {
+      return showPopup(editing ? 'Data Berhasil Diubah' : 'Data Berhasil Ditambahkan', '', 'Oke', false);
+    }
+
     function uiConfirm(message, title = 'Konfirmasi', yes = 'Ya, lanjutkan') {
       return showPopup(message, title, yes, true)
     }
@@ -3250,11 +4519,12 @@
       const bad = Array.from(form.elements).find(el => el.willValidate && !el.validity.valid);
       if (!bad) return true;
 
+      if (typeof form.revealInvalid === 'function') form.revealInvalid(bad);
       const field = bad.closest('label') || bad.parentElement;
       const labelText = field?.childNodes?.[0]?.textContent?.trim();
       const message = bad.validity.valueMissing
-        ? 'Bagian ini belum diisi. Yuk, lengkapi dulu.'
-        : bad.validationMessage || 'Coba periksa kembali bagian ini.';
+        ? (user?.role === 'admin' ? 'Bagian ini wajib diisi.' : 'Bagian ini belum diisi. Yuk, lengkapi dulu.')
+        : (user?.role === 'admin' ? 'Periksa kembali isian ini.' : bad.validationMessage || 'Coba periksa kembali bagian ini.');
       const warning = document.createElement('small');
       warning.className = 'field-error';
       warning.setAttribute('role', 'alert');
@@ -3312,6 +4582,30 @@
       admin: ['Dashboard', 'Data Mahasiswa', 'Program Studi', 'Mata Kuliah', 'Bank Soal', 'Jadwal UAS', 'Monitoring Ujian', 'Rekap Nilai'],
       student: ['Dashboard', 'Mata Kuliah', 'Jadwal UAS', 'Hasil Ujian']
     };
+    const adminPages=()=>[...menus.admin,'Master Data','Kelola Ujian','Log Aktivitas'];
+    const adminParent=Object.freeze({
+      'Data Mahasiswa':'Master Data','Program Studi':'Master Data','Mata Kuliah':'Master Data','Log Aktivitas':'Master Data',
+      'Bank Soal':'Kelola Ujian','Jadwal UAS':'Kelola Ujian',
+      'Master Data':'Dashboard','Kelola Ujian':'Dashboard','Monitoring Ujian':'Dashboard','Rekap Nilai':'Dashboard'
+    });
+    const adminParentLabel=Object.freeze({'Master Data':'Data','Kelola Ujian':'Ujian','Dashboard':'Beranda'});
+    function navigateAdmin(target, overrides={}) {
+      if(!adminPages().includes(target))return;
+      if(target!==page){page=target;filter='';query='';}
+      if(Object.hasOwn(overrides,'filter'))filter=overrides.filter;
+      if(Object.hasOwn(overrides,'query'))query=overrides.query;
+      if(Object.hasOwn(overrides,'bankProdi'))bankProdi=overrides.bankProdi;
+      if(Object.hasOwn(overrides,'bankKode'))bankKode=overrides.bankKode;
+      rememberPage();
+    }
+    async function backAdmin() {
+      if(user?.role!=='admin'||mutationDepth||!adminParent[page])return;
+      if(page==='Bank Soal'&&bankDirty&&!await uiConfirm('Soal yang kamu ubah belum disimpan. Mau tetap keluar dari halaman ini?'))return;
+      bankDirty=false;
+      navigateAdmin(adminParent[page]);
+      render();
+      if(page==='Dashboard')syncInBackground();
+    }
     const iconPaths = [
       '<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',
       '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 4a4 4 0 0 1 0 8m5 9v-2a4 4 0 0 0-3-3"/><circle cx="10" cy="8" r="4"/>',
@@ -3331,16 +4625,27 @@
       '<path d="m5 12 4 4L19 6"/>'
     ];
     const icons = iconPaths.map(p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>');
+    const menuPaths={
+      1:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M7.5 16.5v-1.2c0-2 2-3.2 4.5-3.2s4.5 1.2 4.5 3.2v1.2"/>',
+      2:'<path d="m2 8.5 10-4.5 10 4.5-10 4.5zM6 10.5v5c3.5 3 8.5 3 12 0v-5M22 9v6"/>',
+      3:'<path d="M4 4h6a2 2 0 0 1 2 2v14a3 3 0 0 0-3-2H4zM20 4h-6a2 2 0 0 0-2 2v14a3 3 0 0 1 3-2h5zM7 8h2m-2 3h2m6-3h2m-2 3h2"/>',
+      4:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
+      5:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m4 0h2m-8 4h2m4 0h2"/>',
+      6:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M6 11h3l2-3 2.5 5 1.5-2h3"/>',
+      7:'<path d="M4 4v16h16M8 16v-4m4 4V8m4 8V5"/>',
+      8:'<path d="M5 4h14v16H5zM9 8h6m-6 4h6m-6 4h4"/><path d="M3 8h3m-3 4h3m-3 4h3"/>'
+    };
+    const menuIcon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(menuPaths[i]||iconPaths[i])+'</svg>';
     $('modalMark').innerHTML = icons[10];
     $('modalX').innerHTML = icons[13];
     const eyeOpen = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
     const eyeClosed = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 5.1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.8M6.4 6.4C3.5 8.5 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.6-1.6M10 10a3 3 0 0 0 4 4"/></svg>';
 
-    function passwordField(name, required = true, autocomplete = 'new-password') {
+    function passwordField(name, required = true, autocomplete = 'new-password', plain = false) {
       return '<span class="password-wrap"><input type="password" name="' + esc(name) + '" autocomplete="'
         + esc(autocomplete) + '" ' + (required ? 'required' : '') + ' placeholder="Masukkan kata sandi">'
-        + '<button type="button" class="password-toggle" aria-label="Tampilkan kata sandi" aria-pressed="false">'
-        + eyeOpen + '</button></span>';
+        + '<button type="button" class="password-toggle' + (plain ? ' password-text' : '') + '" aria-label="Tampilkan kata sandi" aria-pressed="false">'
+        + (plain ? 'Tampilkan' : eyeOpen) + '</button></span>';
     }
 
     document.addEventListener('click', e => {
@@ -3351,7 +4656,8 @@
       if (!password) return;
       const show = password.type === 'password';
       password.type = show ? 'text' : 'password';
-      toggle.innerHTML = show ? eyeClosed : eyeOpen;
+      if (toggle.classList.contains('password-text')) toggle.textContent = show ? 'Sembunyikan' : 'Tampilkan';
+      else toggle.innerHTML = show ? eyeClosed : eyeOpen;
       toggle.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
       toggle.setAttribute('aria-pressed', String(show));
     });
@@ -3380,10 +4686,31 @@
       questions = [];
       sessions = [];
       bankDirty = false;
-      root.innerHTML = `<section class="clean-login"><div class="clean-hero"><svg viewBox="0 0 160 120" aria-hidden="true"><path d="M12 43 80 9l68 34-68 34z" fill="#fff" stroke="#233d53" stroke-width="2" stroke-linejoin="round"/><path d="M39 67v25c13 13 26 18 41 18s28-5 41-18V67L80 89z" fill="#fff" stroke="#233d53" stroke-width="2" stroke-linejoin="round"/><path d="M148 43v42" stroke="#233d53" stroke-width="3" stroke-linecap="round"/><circle cx="148" cy="88" r="4" fill="#233d53"/></svg><div class="login-wordmark">UNISEMA.</div><svg class="wave" viewBox="0 0 400 44" preserveAspectRatio="none"><path fill="white" d="M0 28 Q70 -6 180 19 T400 7 V44 H0Z"/></svg></div><section class="clean-content"><div class="clean-brand">Seamless Portal Akademik Universitas Sembagi Arutala</div><h1>${selectedRole ? 'Login ' + (roleLabels[selectedRole] || 'Mahasiswa') : '' }</h1><p class="muted">${selectedRole ? 'Masukkan identitas akun dan kata sandi Anda untuk mengakses portal akademik EXORA.' : 'Pilih jenis akun sesuai dengan identitas Anda untuk melanjutkan.' }</p>${!selectedRole ? '<div class="role-choice"><button data-role-choice="student"><span class="role-symbol">' + icons[2]
-        + '</span><span><b>Mahasiswa</b><small>Lihat jadwal ujian, mengikuti ujian, dan memeriksa hasil penilaian.</small></span><span class="role-arrow">'
-        + icons[11] + '</span></button><button data-role-choice="admin"><span class="role-symbol"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-4 8-8 10-4-2-8-5-8-10V7zM9 12l2 2 4-5"/></svg></span><span><b>Biro Akademik</b><small>Kelola data akademik, akun pengguna, dan pelaksanaan ujian.</small></span><span class="role-arrow">'
-        + icons[11] + '</span></button>' + staffRoleButtons() + '</div>' : '<button class="secondary" id="roleBack">' + icons[12] + ' Kembali</button>' }<form id="login" novalidate ${selectedRole ? '' : 'hidden' }><label>${selectedRole === 'student' ? 'NIM' : 'NIP' }<input name="id" required autocomplete="username"></label><label>Password${passwordField('pw', true, 'current-password') }</label><button type="submit" class="clean-submit">Masuk</button><p id="err" class="error" role="alert"></p></form></section><p class="clean-support">Memerlukan bantuan? Hubungi Biro Akademik melalui @BAUNISEMAROBOT.<br><small>© 2026 UNISEMA</small></p></section>`;
+      const role=selectedRole ? (roleLabels[selectedRole] || 'Mahasiswa') : '';
+      const idLabel=selectedRole==='student' ? 'NIM' : 'NIP';
+      root.innerHTML = `<section class="clean-login entry-layout" aria-labelledby="entryTitle">
+        <div class="clean-hero entry-brand">
+          <div class="brand login-brand" id="loginExoraBrand"></div>
+          <div class="entry-identity"><h2>Portal akademik</h2><p>Universitas Sembagi Arutala</p></div>
+        </div>
+        <section class="clean-content entry-content">
+          ${selectedRole ? '<button type="button" class="secondary" id="roleBack">' + icons[12] + ' Ganti jenis akun</button>' : ''}
+          <h1 id="entryTitle">${selectedRole ? 'Masuk sebagai ' + esc(role) : 'Masuk ke portal'}</h1>
+          <p class="muted">${selectedRole ? 'Gunakan ' + idLabel + ' dan kata sandi yang terdaftar.' : 'Pilih jenis akun untuk melanjutkan.'}</p>
+          ${!selectedRole ? '<div class="role-choice"><button type="button" data-role-choice="student"><span class="role-symbol">' + icons[2]
+            + '</span><span><b>Mahasiswa</b><small>Jadwal, ujian, dan hasil penilaian.</small></span><span class="role-arrow">' + icons[11]
+            + '</span></button><button type="button" data-role-choice="admin"><span class="role-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8m-8 4h8m-8 3h4"/></svg></span><span><b>Biro Akademik</b><small>Data akademik dan pelaksanaan ujian.</small></span><span class="role-arrow">' + icons[11]
+            + '</span></button>' + staffRoleButtons() + '</div>' : ''}
+          <form id="login" novalidate ${selectedRole ? '' : 'hidden'}>
+            <label>${idLabel}<input name="id" required autocomplete="username" placeholder="Masukkan ${idLabel}"></label>
+            <label>Kata sandi${passwordField('pw', true, 'current-password')}</label>
+            <button type="submit" class="clean-submit">Masuk</button>
+            <p id="err" class="error" role="alert"></p>
+          </form>
+          <p class="clean-support">Memerlukan bantuan? Hubungi Biro Akademik melalui <strong>@BAUNISEMAROBOT</strong>.<small>© 2026 UNISEMA</small></p>
+        </section>
+      </section>`;
+      mountExoraBrand('loginExoraBrand','loginBrandLogo');
       $('top').innerHTML = '';
       root.querySelectorAll('[data-role-choice]').forEach(b => b.onclick = () => login(b.dataset.roleChoice));
       if ($('roleBack')) $('roleBack').onclick = () => login();
@@ -3423,6 +4750,7 @@
           }
         }
         catch (e) {
+          if(user?.token&&!forceLogin(e)){await restorePortal();return;}
           user = null;
           removeStorage(STORAGE_KEY);
           if($('err'))$('err').textContent=e.message;else{login(selectedRole);$('err').textContent=e.message;}
@@ -3446,19 +4774,48 @@
     }
 
     function badge(s) {
-      return '<span class="tag ' + (['Selesai', 'Tersedia', 'AKTIF', 'Aktif'].includes(s) ? 'green' : '') + '">'
+      return '<span class="tag ' + (['Selesai', 'Lengkap', 'Tersedia', 'AKTIF', 'Aktif'].includes(s) ? 'green' : '') + '">'
         + esc(s === 'AKTIF' ? 'Aktif' : s === 'NONAKTIF' ? 'Nonaktif' : s) + '</span>'
     }
 
     function tbl(h, rows) {
-      return rows.length ? '<div class="record-list" role="list">' + rows.map(r => '<article class="record" role="listitem"><div class="record-head"><small>' + esc(h[0]) + ' · ' + r[0]
-        + '</small><h3>' + r[1] + '</h3></div><dl class="record-fields">' + r.slice(2).map((x, i) => h[i + 2] === 'Aksi' ? '' : '<div><dt>' + esc(h[i + 2]) + '</dt><dd>' + x + '</dd></div>').join('')
-        + '</dl>' + (h.includes('Aksi') ? '<div class="record-actions">' + r[h.indexOf('Aksi')] + '</div>' : '')
+      return rows.length ? '<div class="record-list" role="list">' + rows.map(r => '<article class="record" role="listitem"><div class="record-head'+(h.includes('Aksi')?' with-action':'')+'"><div class="record-title"><small>' + esc(h[0]) + ' · ' + r[0]
+        + '</small><h3>' + r[1] + '</h3></div>' + (h.includes('Aksi') ? '<div class="record-actions">' + r[h.indexOf('Aksi')] + '</div>' : '') + '</div><dl class="record-fields">' + r.slice(2).map((x, i) => h[i + 2] === 'Aksi' ? '' : '<div><dt>' + esc(h[i + 2]) + '</dt><dd>' + x + '</dd></div>').join('')
+        + '</dl>'
         + '</article>').join('') + '</div>' : '<div class="card empty"><h3>Data belum tersedia</h3><p>Data akan ditampilkan setelah tersedia di sistem.</p></div>'
     }
 
+    function adminHeading(t,sub,action='') {
+      const parent=adminParent[page], destination=adminParentLabel[parent]||'Beranda';
+      return '<div class="page-heading admin-page-heading"><div class="admin-heading-row"><div class="heading-main">'
+        +(parent?'<button type="button" class="admin-back-button" id="adminBack" aria-label="Kembali ke '+esc(destination)+'" title="Kembali ke '+esc(destination)+'">'+icons[12]+'<span>'+esc(destination)+'</span></button>':'')
+        +'<h1>'+esc(t)+'</h1></div>'
+        +(action?'<button type="button" class="action-button" id="add">'+esc(action)+'</button>':'')
+        +'</div>'+(sub?'<p class="muted">'+esc(sub)+'</p>':'')+'</div>';
+    }
     function title(t, sub) {
-      return '<div class="page-heading"><h1>' + t + '</h1><p class="muted">' + sub + '</p></div>'
+      return user?.role==='admin'?adminHeading(t,sub):'<div class="page-heading"><h1>' + t + '</h1><p class="muted">' + sub + '</p></div>'
+    }
+    function actionTitle(t,sub,action) {return adminHeading(t,sub,action);}
+
+    function visibleFilters({prodi=true, placeholder='Cari mata kuliah', searchLabel='Pencarian', selectId='filter', searchId='search'}={}) {
+      return '<div class="visible-filters'+(prodi?'':' single')+'">'
+        +(prodi?'<label>Program studi<select id="'+selectId+'"><option value="">Semua program studi</option>'+prodis.map(p=>'<option value="'+esc(p)+'" '+(p===filter?'selected':'')+'>'+esc(p)+'</option>').join('')+'</select></label>':'')
+        +'<label>'+esc(searchLabel)+'<input type="search" id="'+searchId+'" placeholder="'+esc(placeholder)+'" value="'+esc(query)+'"></label></div>';
+    }
+    function bindLiveSearch(id,update,repaint) {
+      const field=$(id);if(!field)return;
+      let timer;
+      field.oninput=()=>{
+        update(field.value);rememberPage();clearTimeout(timer);
+        const owner=user, currentPage=page;
+        timer=setTimeout(()=>{
+          if(user!==owner||page!==currentPage||$(id)!==field||mutationDepth)return;
+          const start=field.selectionStart,end=field.selectionEnd, focused=document.activeElement===field;
+          repaint();
+          const after=$(id);if(focused&&after){after.focus({preventScroll:true});try{after.setSelectionRange(start,end);}catch(e){}}
+        },180);
+      };
     }
 
     function fields(name, label, type = 'text') {
@@ -3470,24 +4827,32 @@
         + '</select></label>'
     }
 
-    function form(t, html, fn, context = null) {
+    function form(t, html, fn, context = null, options = {}) {
+      const editing = options.editing === true;
       modalContext=context; modalValues={};
+      $('modal').classList.toggle('bank-dialog', context?.kind === 'bank');
       $('mt').textContent = t;
-      $('modalMark').innerHTML = t.startsWith('Edit') ? icons[10] : icons[4];
-      $('mb').innerHTML = (t.startsWith('Edit') ? '<p class="muted modal-caption">Perbarui informasi ' + esc(t.slice(5)) + ' yang dipilih.</p>' : '')
-        + '<form id="modalform" novalidate>' + html + '<p id="modalError" class="error" role="alert"></p></form>';
-      $('confirm').textContent = t.startsWith('Edit') ? 'Simpan perubahan' : 'Simpan';
+      $('modalMark').innerHTML = user?.role === 'admin' ? '' : editing ? icons[10] : icons[4];
+      $('modalTools').innerHTML = options.tools || '';
+      $('modalTools').hidden = !options.tools;
+      $('mb').innerHTML = '<form id="modalform" novalidate>' + html + '<p id="modalError" class="error" role="alert"></p></form>';
+      $('mb').scrollTop = 0;
+      $('confirm').textContent = 'Simpan';
       const mf=$('modalform');
-      mf.addEventListener('input',()=>{
+      const capture = () => {
         modalValues=Object.fromEntries([...new FormData(mf)].filter(([key])=>!/password/i.test(key)));
         rememberPage();
-      });
+      };
+      mf.addEventListener('input', capture);
+      mf.addEventListener('change', capture);
+      mf.addEventListener('submit', e => { e.preventDefault(); $('confirm').click(); });
       $('confirm').onclick = async() => {
         if ($('confirm').disabled || !validateForm($('modalform'))) return;
         const btn = $('confirm'), label=btn.textContent, values=Object.fromEntries(new FormData(mf));
         btn.disabled=true; $('cancel').disabled=true; $('modalX').disabled=true;
         btn.textContent='Menyimpan…'; mf.setAttribute('aria-busy','true');
-        mf.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=true);
+        const controls = [...mf.querySelectorAll('input,select,textarea,button'), ...$('modalTools').querySelectorAll('input,select,textarea,button')].filter(el=>!el.disabled);
+        controls.forEach(el=>el.disabled=true);
         $('modalError').textContent='';
         beginMutation();
         try {
@@ -3495,21 +4860,28 @@
           clearModalDraft();
           $('modal').close();
           render();
-          uiAlert('Perubahan berhasil disimpan.', 'Tersimpan');
+          dataSaved(editing);
         } catch (e) {
           if ($('modalError')) $('modalError').textContent=e.message; else uiAlert(e.message);
         } finally {
           btn.disabled=false; btn.textContent=label;
           $('cancel').disabled=false; $('modalX').disabled=false;
           mf.removeAttribute('aria-busy');
-          mf.querySelectorAll('input,select,textarea').forEach(el=>el.disabled=false);
+          controls.forEach(el=>el.disabled=false);
+          if ($('modal').open && typeof mf.syncNavigation === 'function') mf.syncNavigation();
           endMutation();
         }
       };
       $('modal').showModal();
-      rememberPage();
+      capture();
+      return mf;
     }
-    $('modal').addEventListener('close',clearModalDraft);
+    $('modal').addEventListener('close', () => {
+      $('modal').classList.remove('bank-dialog');
+      $('modalTools').innerHTML = '';
+      $('modalTools').hidden = true;
+      clearModalDraft();
+    });
     $('cancel').onclick = () => $('modal').close();
     $('modalX').onclick = () => {
       if (!$('confirm').disabled) $('modal').close()
@@ -3590,12 +4962,43 @@
     }
 
     function filters() {
-      return '<div class="filter">' + (user.role === 'admin' ? '<select id="filter"><option value="">Semua program studi</option>'
-        + prodis.map(p => '<option ' + (p === filter ? 'selected' : '') + '>' + esc(p) + '</option>').join('')
-        + '</select>' : '<span class="tag blue">' + esc(user.prodi) + '</span>') + '<input id="search" placeholder="Cari mata kuliah" value="'
-        + esc(query) + '"><button class="secondary" id="apply">Cari</button></div>'
+      if(user.role==='admin')return visibleFilters({placeholder:'Cari mata kuliah',searchLabel:'Mata kuliah'});
+      return '<div class="filter"><span class="tag blue">'+esc(user.prodi)+'</span><input id="search" type="search" placeholder="Cari mata kuliah" value="'+esc(query)+'"></div>';
     }
 
+    function sessionProdi(s) {
+      return students.find(x=>str(x.nim)===str(s.nim))?.prodi || courses.find(c=>c.kode===s.kode)?.prodi || '';
+    }
+    function matchesStudentFilter(s) {
+      const term=query.trim().toLowerCase();
+      return (!filter||sessionProdi(s)===filter)&&(!term||[s.nim,studentName(s.nim)].some(v=>str(v).toLowerCase().includes(term)));
+    }
+    function studentFilters() {
+      return visibleFilters({placeholder:'Nama atau NIM',searchLabel:'Cari mahasiswa'});
+    }
+    function valueOrDash(v) {
+      return v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'—':score(v);
+    }
+    function finalScorePanel(v) {
+      if(!resultFinal(v))return '';
+      const pct=Math.max(0,Math.min(100,Number(v.Nilai_Akhir)));
+      return '<div class="final-score"><div class="final-score-label">Nilai akhir</div><div class="final-score-number"><strong>'+score(v.Nilai_Akhir)+'</strong><span>/ 100</span></div>'
+        +'<div class="final-score-track" role="meter" aria-label="Nilai akhir" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div></div>'
+        +'<div class="final-score-details"><h3>Rincian penilaian</h3><div class="final-score-grid">'
+        +'<div class="final-score-stat stat-pg"><span>Pilihan ganda</span><div><strong>'+valueOrDash(v.Nilai_PG)+'</strong><small>/ 65</small></div></div>'
+        +'<div class="final-score-stat stat-essay"><span>Esai</span><div><strong>'+valueOrDash(v.Nilai_Esai)+'</strong><small>/ 35</small></div></div>'
+        +'<div class="final-score-stat stat-correct"><span>Jawaban pilihan ganda benar</span><div><strong>'+valueOrDash(v.Jawaban_Benar)+'</strong><small>/ 20 soal</small></div></div></div></div>';
+    }
+    function examResultCard(x,admin) {
+      const c=courses.find(y=>y.kode===x.kode), v=x.result, final=resultFinal(v), inactive=str(v.Status).toUpperCase()==='NONAKTIF';
+      return '<article class="result-card exam-result"><div class="result-identity"><div><small>'+esc(c?.courseId||x.kode)+'</small><h2>'+esc(c?.nama||x.kode)+'</h2></div>'+(inactive?badge('NONAKTIF'):gradeBadge(final))+'</div>'
+        +'<div class="result-student"><b>'+esc(admin?studentName(x.nim):user.nama)+'</b><small>NIM '+esc(x.nim)+(admin&&sessionProdi(x)?' · '+esc(sessionProdi(x)):'')+'</small></div>'
+        +(inactive?'<div class="grading-pending"><b>Hasil ujian nonaktif</b><small>Data tetap tercatat, tetapi tidak digunakan.</small></div>':final?finalScorePanel(v):'<div class="grading-pending"><b>Menunggu penilaian esai</b><small>Nilai akhir tersedia setelah seluruh esai dinilai.</small></div>')+'</article>';
+    }
+    function resultList(rows,admin) {
+      return rows.length?'<div class="exam-results-grid">'+rows.map(x=>examResultCard(x,admin)).join('')+'</div>'
+        :'<div class="card empty">'+(admin&&(filter||query.trim())?'Tidak ada hasil ujian sesuai filter.':'Belum ada hasil ujian.')+'</div>';
+    }
     function render() {
       if(!user)return;
       rememberPage();
@@ -3614,7 +5017,7 @@
         ['Dashboard', 'Beranda', 0, ['Dashboard']],
         ['Master Data', 'Data', 1, ['Master Data', 'Data Mahasiswa', 'Program Studi', 'Mata Kuliah', 'Log Aktivitas']],
         ['Kelola Ujian', 'Ujian', 4, ['Kelola Ujian', 'Bank Soal', 'Jadwal UAS']],
-        ['Monitoring Ujian', 'Pantauan Ujian', 6, ['Monitoring Ujian']],
+        ['Monitoring Ujian', 'Pantau ujian', 6, ['Monitoring Ujian']],
         ['Rekap Nilai', 'Nilai', 7, ['Rekap Nilai']]
       ] : menus.student.map((n, i) => [n, ['Beranda', 'Mata kuliah', 'Jadwal UAS', 'Hasil ujian'][i], [0, 3, 5, 7][i], [n]])).map(([n, label, icon, children]) => '<button class="nav ' + (children.includes(page) ? 'active' : '') + '" data-page="' + n + '" '
         + (children.includes(page) ? 'aria-current="page"' : '') + '><span class="nav-icon">' + icons[icon]
@@ -3624,29 +5027,28 @@
         if (admin) {
           let metrics = [
             ['Data Mahasiswa', (raw['Akun Mahasiswa'] || []).length, 'Mahasiswa', 1],
-            ['Program Studi', prodis.length, 'Prodi', 2],
-            ['Mata Kuliah', (raw['Mata Kuliah'] || []).length, 'Matkul', 3],
+            ['Program Studi', prodis.length, 'Program studi', 2],
+            ['Mata Kuliah', (raw['Mata Kuliah'] || []).length, 'Mata kuliah', 3],
             ['Monitoring Ujian', sessions.filter(x => !x.done).length, 'Sesi aktif', 6]
           ];
-          m.innerHTML = '<section class="admin-greeting"><div class="eyebrow">' + esc(new Date(now()).toLocaleDateString('id-ID', {
+          m.innerHTML = '<section class="admin-greeting academic-greeting"><div class="welcome-copy"><h1>Selamat datang, '+esc(user.nama)+'.</h1><p>Biro Akademik · Universitas Sembagi Arutala</p></div><div class="greeting-date">' + esc(new Date(now()).toLocaleDateString('id-ID', {
             weekday: 'long',
             day: 'numeric',
             month: 'long',
             year: 'numeric',
             timeZone: 'Asia/Jakarta'
-          })) + '</div><h1>Selamat datang, ' + esc(user.nama) + '.</h1><p>Biro Akademik · Universitas Sembagi Arutala</p></section><div class="row section-heading"><h>Beranda Akademik</h2></div><div class="admin-metrics">'
-            + metrics.map(([p, n, l, i]) => '<button class="metric" data-page="' + p + '"><span class="metric-icon">' + icons[i] + '</span><strong>' + n
-            + '</strong><small>' + l + '</small></button>').join('') + '</div><div class="row section-heading"><h2>Ruang Kerja Akademik</h2></div><div class="module-grid">'
+          })) + '</div></section><div class="row section-heading"><h2>Ringkasan akademik</h2></div><div class="admin-metrics">'
+            + metrics.map(([p, n, l]) => '<button class="metric" data-page="' + p + '"><small>' + l + '</small><strong>' + n + '</strong></button>').join('') + '</div><div class="row section-heading"><h2>Ruang Kerja Akademik</h2></div><div class="module-grid">'
             + [
             ['Data Mahasiswa', 'Data mahasiswa', 1],
             ['Program Studi', 'Program studi', 2],
             ['Mata Kuliah', 'Mata kuliah', 3],
             ['Bank Soal', 'Bank soal', 4],
             ['Jadwal UAS', 'Jadwal UAS', 5],
-            ['Monitoring Ujian', 'Monitoring ujian', 6],
+            ['Monitoring Ujian', 'Pantau ujian', 6],
             ['Rekap Nilai', 'Rekap nilai', 7],
-            ['Log Aktivitas', 'Riwayat Aktivitas', 8]
-          ].map(([p, l, i]) => '<button data-page="' + p + '"><span class="metric-icon">' + icons[i] + '</span><b>' + l + '</b></button>').join('')
+            ['Log Aktivitas', 'Riwayat aktivitas', 8]
+          ].map(([p, l, i]) => '<button data-page="' + p + '"><span class="metric-icon">' + menuIcon(i) + '</span><b>' + l + '</b></button>').join('')
             + '</div>';
           m.innerHTML += '<div class="row section-heading recent-heading"><h2>Catatan Terbaru</h2><button class="secondary" data-page="Log Aktivitas">Buka riwayat</button></div>'
             + ((raw['Log Aktivitas'] || []).length ? '<div class="recent-card">' + (raw['Log Aktivitas'] || []).slice(-2).reverse().map(r => '<div class="row"><span class="metric-icon">' + icons[4] + '</span><div><b>' + esc(r.Aktivitas) + ' · '
@@ -3693,13 +5095,14 @@
       }
       else if (admin && ['Master Data', 'Kelola Ujian'].includes(page)) {
         let master = page === 'Master Data';
-        m.innerHTML = '<div class="page-heading"><h1>' + (master ? 'Data Administrasi Mahasiswa' : 'Data Administrasi Ujian') + '</h1><p>Seluruh kebutuhan akademik UNISEMA dapat dikelola melalui portal ini. Silakan pilih menu yang tersedia untuk mengakses dan mengelola informasi sesuai kebutuhan.</p></div><div class="admin-actions grouped-menu">'
-          + (master ? [['Data Mahasiswa', 'Akun dan identitas mahasiswa', 1], ['Program Studi', 'Daftar program studi', 2], ['Mata Kuliah', 'Mata kuliah per program studi', 3]] : [['Bank Soal', 'Paket soal dan kunci jawaban', 4], ['Jadwal UAS', 'Tanggal dan durasi ujian', 5]]).map(([p, d, i]) => '<button data-page="' + p + '"><span class="metric-icon">' + icons[i] + '</span><span><b>'
+        m.innerHTML = title(master?'Data akademik':'Pengelolaan ujian',master?'Kelola data mahasiswa, program studi, dan mata kuliah.':'Kelola bank soal dan jadwal UAS.')+'<div class="admin-actions grouped-menu">'
+          + (master ? [['Data Mahasiswa', 'Akun dan identitas mahasiswa', 1], ['Program Studi', 'Daftar program studi', 2], ['Mata Kuliah', 'Mata kuliah per program studi', 3], ['Log Aktivitas', 'Riwayat aktivitas', 8]] : [['Bank Soal', 'Paket soal dan kunci jawaban', 4], ['Jadwal UAS', 'Tanggal dan durasi ujian', 5]]).map(([p, d, i]) => '<button data-page="' + p + '"><span class="metric-icon">' + menuIcon(i) + '</span><span><b>'
           + ({
           'Data Mahasiswa': 'Mahasiswa',
           'Program Studi': 'Program studi',
           'Mata Kuliah': 'Mata kuliah',
-          'Bank Soal': 'Bank soal'
+          'Bank Soal': 'Bank soal',
+          'Log Aktivitas':'Riwayat aktivitas'
         } [p] || p) + '</b></span><span class="arrow">' + icons[11] + '</span></button>').join('') + '</div>'
       }
       else if (admin && page === 'Log Aktivitas') m.innerHTML = title('Riwayat Aktivitas', 'Catatan perubahan data yang dilakukan oleh Biro Akademik.') + tbl(['Waktu', 'Nama admin', 'Aktivitas', 'Data', 'ID'], (raw['Log Aktivitas'] || []).slice().reverse().map(r => [esc(r.Timestamp), esc(r.Nama_Admin || adminName(r.NIP_Admin)), esc(r.Aktivitas), esc(r.Nama_Sheet), esc(r.ID_Data)]));
@@ -3712,7 +5115,7 @@
         renderBank(m)
       }
       else if (!admin && page === 'Jadwal UAS') m.innerHTML = title('Jadwal UAS', 'Lihat jadwal ujian yang sudah ditetapkan. Seluruh waktu mengikuti WIB.') + studentAgenda(cs);
-      else if (page === 'Jadwal UAS') m.innerHTML = title(page, 'Atur waktu mulai, batas akhir, dan durasi setiap ujian (WIB).') + filters()
+      else if (page === 'Jadwal UAS') m.innerHTML = title(page, 'Tetapkan jadwal setelah paket bank soal lengkap. Seluruh waktu mengikuti WIB.') + filters()
         + tbl(['Mata kuliah', 'Prodi', 'Buka', 'Tutup', 'Durasi', ...(admin ? ['Status', 'Dibuat oleh', 'Diubah oleh', 'Aksi'] : [])], cs.map(c => [
         esc(c.nama),
         esc(c.prodi),
@@ -3720,40 +5123,31 @@
         esc(c.tutup || '—'),
         c.durasi ? c.durasi + ' menit' : '—',
         ...(admin ? [
-          esc(c.status),
-          esc(adminName((raw['Jadwal UAS'] || []).find(x => str(x.ID_Ujian) === c.kode)?.Dibuat_Oleh)),
-          esc(adminName((raw['Jadwal UAS'] || []).find(x => str(x.ID_Ujian) === c.kode)?.Diubah_Oleh)),
-          '<button class="secondary" data-schedule="' + esc(c.kode) + '">' + (c.scheduled ? 'Edit' : 'Atur jadwal')
-            + '</button>'
+          esc(c.scheduled ? c.status : packetReady(c) ? 'Belum dijadwalkan' : 'Bank soal belum lengkap'),
+          esc(c.scheduled ? adminName((raw['Jadwal UAS'] || []).find(x => str(x.ID_Ujian) === c.kode)?.Dibuat_Oleh) : '—'),
+          esc(c.scheduled ? adminName((raw['Jadwal UAS'] || []).find(x => str(x.ID_Ujian) === c.kode)?.Diubah_Oleh) : '—'),
+          packetReady(c)
+            ? '<button class="'+(c.scheduled?'secondary ':'')+'action-button" data-schedule="' + esc(c.kode) + '">'+(c.scheduled?'Edit':'Tambahkan Jadwal UAS')+'</button>'
+            : '<button class="secondary action-button" data-bank-course="' + esc(c.kode) + '">Lengkapi bank soal</button>'
         ] : [])
       ]));
       else if (page === 'Hasil Ujian' || page === 'Rekap Nilai') {
-        m.innerHTML = title(admin ? 'Nilai' : 'Hasil ujian', admin ? 'Rekap hasil ujian seluruh mahasiswa.' : 'Hasil ujian kamu.') + (sessions.filter(x => x.done && x.result && (admin || x.nim === user.nim)).map(x => {
-          let c = courses.find(y => y.kode === x.kode), v = x.result, final = resultFinal(v), inactive = str(v.Status).toUpperCase() === 'NONAKTIF';
-          return '<section class="result-card"><div class="row"><div><small>NIM ' + esc(x.nim) + '</small><b class="identity-name">'
-            + esc(admin ? studentName(x.nim) : user.nama) + '</b></div>' + (inactive ? badge('NONAKTIF') : gradeBadge(final))
-            + '</div><hr><b>' + esc(c?.nama || x.kode) + '</b>' + (inactive ? '<div class="grading-pending"><b>Hasil ujian nonaktif</b><small>Data tetap tercatat, tetapi tidak digunakan.</small></div>' : final ? '<div class="score-panel grading-complete"><small>Nilai akhir</small><strong>' + score(v.Nilai_Akhir)
-            + '/100</strong></div><div class="result-stats"><div><b>' + score(v.Nilai_PG) + '</b><small>PG / 65</small></div><div><b>'
-            + score(v.Nilai_Esai) + '</b><small>Esai / 35</small></div><div><b>' + esc(v.Jawaban_Benar)
-            + '/20</b><small>PG benar</small></div></div>' : '<div class="grading-pending"><b>Menunggu penilaian esai</b><small>Ujian telah dikumpulkan. Nilai akhir akan muncul otomatis setelah kelima esai selesai dinilai.</small></div>')
-            + '</section>'
-        }).join('') || '<div class="card empty">Belum ada hasil ujian.</div>') + '<button class="secondary full" id="refresh">Perbarui hasil</button>'
+        const rows=sessions.filter(x=>x.done&&x.result&&(admin?matchesStudentFilter(x):x.nim===user.nim));
+        m.innerHTML=title(admin?'Nilai':'Hasil ujian',admin?'Rekap hasil ujian seluruh mahasiswa.':'Hasil ujian kamu.')
+          +(admin?studentFilters()+'<div class="list-count">'+rows.length+' hasil ujian</div>':'')
+          +resultList(rows,admin)+'<button class="secondary full" id="refresh">Perbarui hasil</button>';
       }
       else if (page === 'Monitoring Ujian') {
-        m.innerHTML = title('Pantauan Ujian', 'Lihat ujian yang sedang berlangsung dan perkembangan pengerjaan mahasiswa.') + (sessions.map(x => {
-          let n = Object.values(x.answers).filter(v => str(v).trim()).length;
-          let total = x.count || 0;
-          return '<article class="sim-record monitoring"><small>' + esc(x.nim) + '</small><b>' + esc(studentName(x.nim))
-            + '</b><small>' + esc(students.find(y => y.nim === x.nim)?.prodi || '') + '</small><hr><div class="row"><small>Progres jawaban</small><span class="tag '
-            + (x.done ? 'green' : 'blue') + '">' + n + '/' + total + '</span></div><div class="progress-track"><i style="width:'
-            + Math.min(100, total ? n / total * 100 : 0) + '%"></i></div><small>' + esc(x.status === 'NONAKTIF' ? 'Nonaktif' : x.done ? 'Selesai' : 'Sedang mengerjakan')
-            + '</small><small>' + esc(courses.find(c => c.kode === x.kode)?.nama || x.kode) + '</small></article>'
-        }).join('') || '<div class="card empty">Belum ada ujian yang tercatat di sini.</div>') + '<button class="secondary full" id="refresh">Perbarui data</button>'
+        const rows=sessions.filter(matchesStudentFilter);
+        m.innerHTML=title('Pantau ujian','Pantau perkembangan pengerjaan ujian mahasiswa.')+studentFilters()+'<div class="list-count">'+rows.length+' sesi ujian</div>'
+          +(rows.map(x=>{
+            const n=Object.values(x.answers).filter(v=>str(v).trim()).length, total=x.count||0;
+            return '<article class="sim-record monitoring"><div class="row"><div><small>NIM '+esc(x.nim)+'</small><b class="identity-name">'+esc(studentName(x.nim))+'</b><small>'+esc(sessionProdi(x))+'</small></div>'
+              +badge(x.status==='NONAKTIF'?'Nonaktif':x.done?'Selesai':'Sedang mengerjakan')+'</div><hr><b>'+esc(courses.find(c=>c.kode===x.kode)?.nama||x.kode)+'</b><div class="row"><small>Progres jawaban</small><span class="tag '+(x.done?'green':'blue')+'">'+n+'/'+total+'</span></div><div class="progress-track"><i style="width:'+Math.min(100,total?n/total*100:0)+'%"></i></div></article>';
+          }).join('')||'<div class="card empty">'+(filter||query.trim()?'Tidak ada sesi ujian sesuai filter.':'Belum ada ujian yang tercatat.')+'</div>')
+          +'<button class="secondary full" id="refresh">Perbarui data</button>';
       }
-      // Tombol kembali selalu tersedia pada setiap halaman pengelolaan admin.
-      if (admin && page !== 'Dashboard') {
-        m.insertAdjacentHTML('afterbegin', '<button type="button" class="back-home" data-page="Dashboard" aria-label="Kembali ke beranda">' + icons[12] + ' Kembali ke beranda</button>')
-      }
+      if (admin && $('adminBack')) $('adminBack').onclick=backAdmin;
       if ($('weekPrev')) $('weekPrev').onclick = () => {
         calendarShift--;
         render()
@@ -3762,20 +5156,16 @@
         calendarShift++;
         render()
       };
-      if ($('apply')) $('apply').onclick = () => {
-        filter = $('filter')?.value || '';
-        query = $('search').value;
-        render()
-      };
+      if ($('filter')) $('filter').onchange = e => {filter=e.target.value;render();};
+      bindLiveSearch('search',value=>{query=value;},render);
       if ($('refresh')) $('refresh').onclick = () => refreshButton($('refresh'));
       root.querySelectorAll('[data-page]').forEach(b => b.onclick = async() => {
         if(mutationDepth)return;
         if (page === 'Bank Soal' && bankDirty && !await uiConfirm('Soal yang kamu ubah belum disimpan. Mau tetap keluar dari halaman ini?')) return;
         try {
           bankDirty = false;
-          page = b.dataset.page;
-          filter = '';
-          query = '';
+          if(admin)navigateAdmin(b.dataset.page);
+          else {page=b.dataset.page;filter='';query='';}
           render();
           if (['Monitoring Ujian', 'Rekap Nilai', 'Hasil Ujian', 'Dashboard'].includes(page)) syncInBackground()
         } catch (e) {
@@ -3784,10 +5174,15 @@
       });
       m.querySelectorAll('[data-start]').forEach(b => b.onclick = () => begin(b.dataset.start));
       m.querySelectorAll('[data-schedule]').forEach(b => b.onclick = () => schedule(courses.find(x => x.kode === b.dataset.schedule)));
+      m.querySelectorAll('[data-bank-course]').forEach(b => b.onclick = () => {
+        const c = courses.find(x => x.kode === b.dataset.bankCourse);
+        if (!c || mutationDepth) return;
+        bankDirty=false; navigateAdmin('Bank Soal',{bankProdi:c.prodi,bankKode:c.kode});render();
+      });
     }
 
     function input(name, label, value = '', type = 'text', required = true, readonly = false) {
-      if (type === 'password') return '<label class="field">' + esc(label) + passwordField(name, required) + '</label>';
+      if (type === 'password') return '<label class="field">' + esc(label) + passwordField(name, required, 'new-password') + '</label>';
       return '<label class="field">' + label + '<input name="' + name + '" type="' + type + '" value="' + esc(value) + '" '
         + (required ? 'required' : '') + ' ' + (readonly ? 'readonly' : '') + '></label>'
     }
@@ -3808,25 +5203,26 @@
     // 07. Pengelolaan data oleh Biro Akademik
     // ==================================================
     function renderMaster(m) {
-      let[sheet, key, cols] = masterConfig[page], rs = (raw[sheet] || []).filter(r => !filter || pname(r.Kode_Prodi) === filter).slice().sort((a, b) => pname(a.Kode_Prodi).localeCompare(pname(b.Kode_Prodi)));
+      let[sheet, key, cols] = masterConfig[page];
+      const term=query.trim().toLowerCase();
+      const rs=(raw[sheet]||[]).filter(r=>(sheet==='Program Studi'||!filter||pname(r.Kode_Prodi)===filter)&&(!term||[r[key],r.Nama,r.Nama_Matkul,r.Nama_Prodi].some(v=>str(v).toLowerCase().includes(term)))).slice().sort((a,b)=>pname(a.Kode_Prodi).localeCompare(pname(b.Kode_Prodi)));
       const label = sheet === 'Mata Kuliah' ? 'mata kuliah' : sheet === 'Program Studi' ? 'program studi' : 'mahasiswa';
-      m.innerHTML = title(label[0].toUpperCase() + label.slice(1), sheet === 'Mata Kuliah' ? 'Atur mata kuliah sesuai program studi masing-masing.' : 'Data ' + label + ' UNISEMA. Silakan tambah atau perbarui bila ada perubahan.')
-        + '<button class="full" id="add">+ Tambah ' + label + '</button>' + (sheet === 'Program Studi' ? '' : '<details class="filter-disclosure" ' + (filter ? 'open' : '') + '><summary>' + icons[11] + ' '
-        + (filter ? esc(filter) : 'Filter program studi') + '</summary><select id="masterFilter"><option value="">Semua program studi</option>'
-        + prodis.map(p => '<option ' + (p === filter ? 'selected' : '') + '>' + esc(p) + '</option>').join('')
-        + '</select></details>') + (rs.length ? rs.map((r, i) => '<article class="sim-record"><div class="row"><small>' + esc(r[key]) + '</small>' + badge(r.Status)
+      const action=sheet==='Akun Mahasiswa'?'Tambahkan Data Mahasiswa':sheet==='Program Studi'?'Tambahkan Program Studi':'Tambahkan Mata Kuliah';
+      m.innerHTML = actionTitle(sheet === 'Akun Mahasiswa' ? 'Data Mahasiswa' : sheet, sheet === 'Mata Kuliah' ? 'Daftar mata kuliah berdasarkan program studi.' : 'Daftar ' + label + ' UNISEMA.',action)
+        +visibleFilters({prodi:sheet!=='Program Studi',selectId:'masterFilter',searchId:'masterSearch',placeholder:sheet==='Akun Mahasiswa'?'Nama atau NIM':'Nama atau kode',searchLabel:'Pencarian'}) + (rs.length ? rs.map((r, i) => '<article class="sim-record"><div class="row"><small>' + esc(r[key]) + '</small>' + badge(r.Status)
         + '</div><b>' + esc(r.Nama || r.Nama_Prodi || r.Nama_Matkul) + '</b>' + (sheet === 'Program Studi' ? '' : '<small>' + esc(pname(r.Kode_Prodi)) + '</small>')
         + '<div class="sim-record-foot"><div><small>Diubah oleh</small><span>' + esc(adminName(r.Diubah_Oleh || r.Dibuat_Oleh))
         + '</span>' + (r.Dibuat_Oleh && r.Diubah_Oleh && r.Dibuat_Oleh !== r.Diubah_Oleh ? '<details class="audit-detail"><summary>Riwayat pengelola</summary>Dibuat: '
         + esc(adminName(r.Dibuat_Oleh)) + '<br>Diubah: ' + esc(adminName(r.Diubah_Oleh)) + '</details>' : '')
-        + '</div><button class="secondary" data-edit="' + i + '">' + icons[10] + ' Edit</button></div>'
-        + (sheet === 'Akun Mahasiswa' ? '<button class="secondary full" data-reset-password="' + i + '">Reset password</button>' : '')
+        + '</div><button class="secondary action-button" data-edit="' + i + '">Edit</button></div>'
+        + (sheet === 'Akun Mahasiswa' ? '<button class="secondary full" data-reset-password="' + i + '">Atur ulang kata sandi</button>' : '')
         + '</article>').join('') : '<div class="card empty">Belum ada data.</div>');
       $('add').onclick = () => editMaster(sheet, key, null);
       if ($('masterFilter')) $('masterFilter').onchange = e => {
         filter = e.target.value;
         render()
       };
+      bindLiveSearch('masterSearch',value=>{query=value;},render);
       m.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editMaster(sheet, key, rs[+b.dataset.edit]));
       m.querySelectorAll('[data-reset-password]').forEach(b => b.onclick = () => resetStudentPassword(rs[+b.dataset.resetPassword]));
     }
@@ -3834,31 +5230,31 @@
     function resetStudentPassword(r) {
       if (!r) return;
       const id = str(r.NIM);
-      form('Reset password mahasiswa', '<p class="muted">' + esc(r.Nama) + ' · ' + esc(id) + '</p><p class="muted">Password lama tidak dapat ditampilkan. Masukkan password baru minimal 8 karakter.</p>'
-        + input('Password', 'Password baru', '', 'password') + input('ConfirmPassword', 'Ulangi password baru', '', 'password'), async f => {
-        if (f.Password.length < 8) throw Error('Password minimal 8 karakter.');
-        if (f.Password !== f.ConfirmPassword) throw Error('Pastikan dulu password tidak sama.');
+      form('Formulir Pengaturan Ulang Kata Sandi', '<div class="edit-context"><small>NIM: ' + esc(id) + '</small><b>' + esc(r.Nama) + '</b></div><p class="form-note">Kata sandi lama tidak dapat ditampilkan. Gunakan kata sandi baru dengan sekurang-kurangnya 8 karakter.</p>'
+        + input('Password', 'Kata sandi baru', '', 'password') + input('ConfirmPassword', 'Ulangi kata sandi baru', '', 'password'), async f => {
+        if (f.Password.length < 8) throw Error('Kata sandi harus terdiri atas sekurang-kurangnya 8 karakter.');
+        if (f.Password !== f.ConfirmPassword) throw Error('Kata sandi yang dimasukkan tidak sama.');
         await api('saveRecord', {
           sheet: 'Akun Mahasiswa',
           id,
           data: { Password: f.Password }
         });
-      }, {kind:'password',id});
+      }, {kind:'password',id}, {editing:true});
     }
 
     function editMaster(sheet, key, r) {
       const x = r || {}, prodiOptions = (raw['Program Studi'] || []).filter(x => x.Status === 'AKTIF').map(x => [x.Kode_Prodi, x.Nama_Prodi]);
       let html = (r ? '<div class="edit-context"><small>' + esc(x[key]) + '</small><b>' + esc(x.Nama || x.Nama_Prodi || x.Nama_Matkul)
-        + '</b></div>' : '') + input(key, key === 'Kode_Matkul' ? 'Kode mata kuliah' : key.replaceAll('_', ' '), x[key] || '', 'text', true, !!r);
-      if (sheet === 'Akun Mahasiswa') html += input('Nama', 'Nama', x.Nama) + select('Kode_Prodi', 'Program studi', prodiOptions, x.Kode_Prodi)
-        + input('Password', r ? 'Password baru (opsional)' : 'Password', '', 'password', !r);
+        + '</b></div>' : '') + input(key, ({Kode_Matkul:'Kode mata kuliah',Kode_Prodi:'Kode program studi',NIM:'NIM'})[key] || key, x[key] || '', 'text', true, !!r);
+      if (sheet === 'Akun Mahasiswa') html += input('Nama', 'Nama lengkap', x.Nama) + select('Kode_Prodi', 'Program studi', prodiOptions, x.Kode_Prodi)
+        + input('Password', r ? 'Kata sandi baru (opsional)' : 'Kata sandi', '', 'password', !r);
       else if (sheet === 'Program Studi') html += input('Nama_Prodi', 'Nama program studi', x.Nama_Prodi);
       else html += input('Nama_Matkul', 'Nama mata kuliah', x.Nama_Matkul) + select('Kode_Prodi', 'Program studi', prodiOptions, x.Kode_Prodi)
         + input('NIP_Dosen', 'NIP dosen pengampu', x.NIP_Dosen || '', 'text', false);
-      html += '<label class="field">Status ' + (sheet === 'Mata Kuliah' ? 'mata kuliah' : '') + '</label><div class="radio-line">'
+      html += '<div class="form-status"><label>Status' + (sheet === 'Mata Kuliah' ? ' mata kuliah' : '') + '</label><div class="radio-line">'
         + statusOptions.map(([v, l]) => '<label><input type="radio" name="Status" value="' + v + '" ' + ((x.Status || 'AKTIF') === v ? 'checked' : '') + '>'
-        + l + '</label>').join('') + '</div>';
-      form((r ? 'Edit ' : 'Tambah ') + (sheet === 'Mata Kuliah' ? 'mata kuliah' : sheet === 'Program Studi' ? 'program studi' : 'mahasiswa'), html, async f => {
+        + l + '</label>').join('') + '</div></div>';
+      form('Formulir ' + (sheet === 'Mata Kuliah' ? 'Mata Kuliah' : sheet === 'Program Studi' ? 'Program Studi' : 'Data Mahasiswa'), html, async f => {
         if (!r && (raw[sheet] || []).some(x => str(x[key]) === f[key].trim())) throw Error('ID sudah terdaftar.');
         if (f.Password === '') delete f.Password;
         await api('saveRecord', {
@@ -3866,14 +5262,17 @@
           id: f[key].trim(),
           data: f
         });
-      }, {kind:'master',sheet,key,id:r?str(r[key]):null});
+      }, {kind:'master',sheet,key,id:r?str(r[key]):null}, {editing:!!r});
     }
 
     function schedule(c) {
+      if (!c) return;
+      if (!packetReady(c)) { uiAlert('Lengkapi dan simpan bank soal terlebih dahulu.'); return; }
       const e = (raw['Jadwal UAS'] || []).find(x => str(x.ID_Ujian) === c.kode), id = e ? c.kode : 'UAS-' + c.courseId;
-      form('Atur jadwal · ' + c.nama, input('buka', 'Waktu buka (WIB)', c.buka, 'datetime-local') + input('tutup', 'Waktu tutup (WIB)', c.tutup, 'datetime-local')
-        + input('Durasi_Menit', 'Durasi menit', c.durasi || '', 'number') + select('Status', 'Status', statusOptions, e?.Status || 'AKTIF'), async f => {
-        if (f.tutup <= f.buka || +f.Durasi_Menit < 1) throw Error('Jadwal tidak valid');
+      form('Formulir Jadwal UAS', '<div class="edit-context"><small>Kode mata kuliah: '+esc(c.courseId)+'</small><b>'+esc(c.nama)+'</b></div>' + input('buka', 'Waktu mulai (WIB)', c.buka, 'datetime-local') + input('tutup', 'Waktu berakhir (WIB)', c.tutup, 'datetime-local')
+        + input('Durasi_Menit', 'Durasi (menit)', c.durasi || '', 'number') + select('Status', 'Status', statusOptions, c.scheduled ? e?.Status || 'AKTIF' : 'AKTIF')
+        + (c.scheduled ? '<p class="schedule-note">Jadwal baru berlaku bagi mahasiswa yang belum memulai ujian. Sesi yang telah dimulai tetap mengikuti batas waktu semula.</p>' : ''), async f => {
+        if (f.tutup <= f.buka || +f.Durasi_Menit < 1) throw Error('Waktu berakhir harus setelah waktu mulai dan durasi harus lebih dari 0 menit.');
         await api('saveRecord', {
           sheet: 'Jadwal UAS',
           id,
@@ -3888,7 +5287,7 @@
             Status: f.Status
           }
         });
-      }, {kind:'schedule',kode:c.kode});
+      }, {kind:'schedule',kode:c.kode}, {editing:c.scheduled});
     }
     let bankProdi = '', bankKode = '', bankDraft = [], bankDirty = false;
 
@@ -3912,170 +5311,126 @@
     // ==================================================
     // 08. Bank soal dan pengaturan ujian
     // ==================================================
+    function bankExamId(c) {
+      return c.kode.startsWith('course:') ? 'UAS-' + c.courseId : c.kode;
+    }
+
+    function bankQuestions(c) {
+      return (raw['Bank Soal'] || []).filter(q => str(q.ID_Ujian) === bankExamId(c) && str(q.Status).toUpperCase() !== 'RESET')
+        .sort((a,b) => Number(a.Nomor_Soal)-Number(b.Nomor_Soal));
+    }
+
+    function packetReady(c) {
+      const qs=bankQuestions(c).filter(q=>str(q.Status).toUpperCase() !== 'NONAKTIF');
+      return qs.length===25 && new Set(qs.map(q=>str(q.ID_Soal))).size===25 && qs.filter(isEssay).length===5 &&
+        qs.every((q,i)=>Number(q.Nomor_Soal)===i+1 && str(q.Pertanyaan).trim() && (isEssay(q)
+          ? !!str(q.Kriteria_Penilaian).trim() && Number(q.Bobot)===7
+          : str(q.Jenis_Soal).toUpperCase()==='PG' && Number(q.Bobot)===3.25 &&
+            ['Pilihan_A','Pilihan_B','Pilihan_C','Pilihan_D'].every(k=>str(q[k]).trim()) && /^[A-D]$/.test(str(q.Kunci_Jawaban))));
+    }
+
     function renderBank(m) {
-      m.innerHTML += '<section class="card"><div class="bank-steps"><label>Program studi<select id="bp"><option value="">Pilih program studi</option>'
-        + prodis.map(p => '<option value="' + esc(p) + '" ' + (p === bankProdi ? 'selected' : '') + '>' + esc(p) + '</option>').join('')
-        + '</select></label><label>Mata kuliah<select id="bk" disabled><option value="">Pilih mata kuliah</option></select></label><div class="bank-amount"><label>Paket soal<input id="bn" type="number" value="25" readonly disabled></label><button id="generate" disabled>Atur</button></div></div><div id="bankStatus" class="bank-status" role="status"></div></section><div id="bankModal"><div id="editor"></div></div>';
-      async function leave() {
-        return !bankDirty || await uiConfirm('Perubahan soal belum disimpan. Pindah mata kuliah?')
-      }
-      function load() {
-        let c = courses.find(c => c.kode === bankKode && c.prodi === bankProdi);
-        bankDraft = c ? questions.filter(q => q.kode === c.kode).map(q => ({
-          q: q.q,
-          a: [...q.a],
-          key: q.key,
-          type: q.type,
-          rubric: q.rubric,
-          status: q.status
-        })) : [];
-        bankDirty = false;
-        rememberPage();
-        $('bn').disabled = !c;
-        $('generate').disabled = !c;
-        $('bn').value = 25;
-        $('bankStatus').textContent = c ? bankDraft.length + ' soal tersimpan untuk ' + c.nama + '.' : 'Pilih program studi dan mata kuliah.';
-        draw()
-      }
+      m.innerHTML += '<section class="visible-filters"><label>Program studi<select id="bp"><option value="">Pilih program studi</option>'
+        + prodis.map(p=>'<option value="'+esc(p)+'" '+(p===bankProdi?'selected':'')+'>'+esc(p)+'</option>').join('')
+        + '</select></label><label>Mata kuliah<select id="bk" disabled><option value="">Pilih mata kuliah</option></select></label></section><div id="bankOverview"></div>';
       function fill() {
-        let cs = courses.filter(c => c.prodi === bankProdi && c.scheduled);
-        $('bk').innerHTML = '<option value="">' + (cs.length ? 'Pilih mata kuliah' : 'Belum ada jadwal ujian') + '</option>'
-          + cs.map(c => '<option value="' + esc(c.kode) + '">' + esc(c.nama) + ' · ' + esc(c.kode) + '</option>').join('');
-        $('bk').disabled = !cs.length;
-        if (!cs.some(c => c.kode === bankKode)) bankKode = '';
-        $('bk').value = bankKode;
+        const cs=courses.filter(c=>c.prodi===bankProdi);
+        $('bk').innerHTML='<option value="">'+(cs.length?'Pilih mata kuliah':'Belum ada mata kuliah')+'</option>'
+          + cs.map(c=>'<option value="'+esc(c.kode)+'">'+esc(c.nama)+(cs.filter(x=>x.courseId===c.courseId).length>1?' · '+esc(c.kode):'')+'</option>').join('');
+        $('bk').disabled=!cs.length;
+        if(!cs.some(c=>c.kode===bankKode))bankKode='';
+        $('bk').value=bankKode;
       }
-      function draw() {
-        let c = courses.find(c => c.kode === bankKode);
-        $('editor').innerHTML = !c ? '' : !bankDraft.length ? '<div class="card empty"><h2>Belum ada soal</h2><p>Klik Atur untuk membuat 20 PG dan 5 esai.</p></div>' : '<div class="row section-heading"><h2>Paket soal</h2><span class="tag blue">' + bankDraft.length
-          + ' soal</span></div><form id="bankForm" novalidate>' + bankDraft.map((q, i) => '<section class="card question-editor"><div class="row"><h3>Soal ' + (i + 1) + '</h3><span class="tag">'
-          + (isEssay(q) ? 'Esai · 7 poin' : 'PG · 3,25 poin') + (q.status === 'NONAKTIF' ? ' · Nonaktif' : '')
-          + '</span></div><label class="field">Pertanyaan<textarea required data-i="' + i + '" data-f="q" placeholder="Masukkan pertanyaan">'
-          + esc(q.q) + '</textarea></label>' + (isEssay(q) ? '<label class="field">Kriteria penilaian (0–7)<textarea required data-i="' + i
-          + '" data-f="rubric" placeholder="Pedoman penilaian esai">' + esc(q.rubric) + '</textarea></label>' : Array.from('ABCD').map((a, j) => '<label class="choice-row"><span class="letter">' + a + '</span><input required data-i="' + i + '" data-f="'
-          + j + '" data-correct="' + (q.key === j) + '" placeholder="Pilihan ' + a + '" value="' + esc(q.a[j])
-          + '"></label>').join('') + '<label class="field">Kunci jawaban</label><div class="radio-line">'
-          + Array.from('ABCD').map((a, j) => '<label><input type="radio" name="key-' + i + '" required data-i="' + i + '" data-f="key" value="' + j + '" '
-          + (q.key === j ? 'checked' : '') + '>' + a + '</label>').join('') + '</div>') + '</section>').join('')
-          + '<div class="bank-footer"><div class="bank-weight">20 PG × 3,25 + 5 esai × 7 = 100 poin</div><button type="submit" '
-          + (!bankDirty ? 'disabled' : '') + '>Simpan paket soal</button></div></form>';
-        let f = $('bankForm');
-        if (!f) return;
-        f.oninput = e => {
-          let t = e.target;
-          if (t.dataset.i === undefined) return;
-          let q = bankDraft[+t.dataset.i], k = t.dataset.f;
-          if (k === 'q') q.q = t.value; else if (k === 'rubric') q.rubric = t.value; else if (k === 'key') {
-            q.key = t.value === '' ? null : +t.value;
-            t.closest('.question-editor').querySelectorAll('.choice-row input').forEach((el, j) => el.dataset.correct = String(j === q.key));
-          } else q.a[+k] = t.value;
-          bankDirty = true;
-          rememberPage();
-          f.querySelector('button[type=submit]').disabled = false
-        };
-        f.onsubmit = async e => {
-          e.preventDefault();
-          if (!validateForm(f)) return;
-          if (sessions.some(s => s.kode === bankKode)) {
-            uiAlert('Paket soal tidak dapat diubah setelah ujian dimulai.');
-            return
-          }
-          if (bankDraft.length !== 25 || bankDraft.filter(isEssay).length !== 5 || bankDraft.some(q => !q.q.trim() || (isEssay(q) ? !q.rubric?.trim() : q.a.some(a => !a.trim()) || q.key === null || q.key < 0))) {
-            uiAlert('Lengkapi semua pertanyaan, pilihan dan kunci.');
-            return
-          }
-          let btn = f.querySelector('button[type=submit]');
-          if(btn.disabled || mutationDepth)return;
-          btn.disabled = true;
-          btn.textContent='Menyimpan paket…';
-          beginMutation();
-          f.querySelectorAll('input,textarea,select').forEach(x => x.disabled = true);
-          $('bp').disabled = true;
-          $('bk').disabled = true;
-          $('generate').disabled = true;
-          try {
-            const saved=await api('saveQuestions', {
-              examId: bankKode,
-              questions: bankDraft.map(q => ({
-                Jenis_Soal: isEssay(q) ? 'ESAI' : 'PG',
-                Bobot: isEssay(q) ? 7 : 3.25,
-                Pertanyaan: q.q,
-                Pilihan_A: isEssay(q) ? '' : q.a[0],
-                Pilihan_B: isEssay(q) ? '' : q.a[1],
-                Pilihan_C: isEssay(q) ? '' : q.a[2],
-                Pilihan_D: isEssay(q) ? '' : q.a[3],
-                Kunci_Jawaban: isEssay(q) ? '' : 'ABCD'[q.key],
-                Kriteria_Penilaian: isEssay(q) ? q.rubric : ''
-              }))
-            });
-            bankDirty=false;
-            if(Array.isArray(saved.records)){
-              raw['Bank Soal']=(raw['Bank Soal']||[]).filter(q=>str(q.ID_Ujian)!==bankKode).concat(saved.records);
-              deriveData();
-            }else await refresh();
-            load();
-            rememberPage();
-            $('bankStatus').textContent = 'Semua soal sudah masuk ke penyimpanan.';
-            uiAlert('Paket soal berhasil disimpan. Aman, datanya sudah tercatat.', 'Tersimpan');
-          }
-          catch (e) {
-            uiAlert(e.message)
-          } finally {
-            btn.disabled = false;
-            btn.textContent='Simpan paket soal';
-            endMutation();
-            f.querySelectorAll('input,textarea,select').forEach(x => x.disabled = false);
-            $('bp').disabled = false;
-            $('bk').disabled = false;
-            $('generate').disabled = false;
-          }
-        }
-      }
-      $('bp').onchange = async e => {
-        if (!await leave()) {
-          e.target.value = bankProdi;
-          return
-        }
-        bankProdi = e.target.value;
-        bankKode = '';
-        fill();
-        load()
-      };
-      $('bk').onchange = async e => {
-        if (!await leave()) {
-          e.target.value = bankKode;
-          return
-        }
-        bankKode = e.target.value;
-        load()
-      };
-      $('generate').onclick = async() => {
-        let pg = bankDraft.filter(q => !isEssay(q)), es = bankDraft.filter(isEssay);
-        if ((pg.length > 20 || es.length > 5) && !await uiConfirm('Sesuaikan paket menjadi 20 PG dan 5 esai? Soal yang melebihi kuota akan dihapus dari draf.')) return;
-        bankDraft = Array.from({ length: 25 }, (_, i) => i < 20 ? (pg[i] || {
-          q: '',
-          a: ['', '', '', ''],
-          key: null,
-          type: 'PG',
-          rubric: ''
-        }) : (es[i - 20] || {
-          q: '',
-          a: ['', '', '', ''],
-          key: null,
-          type: 'ESAI',
-          rubric: ''
-        }));
-        bankDirty = true;
+      function draw(){
+        const c=courses.find(c=>c.kode===bankKode && c.prodi===bankProdi), overview=$('bankOverview');
+        if(!c){overview.innerHTML='';rememberPage();return;}
+        const existing=bankQuestions(c), ready=packetReady(c), locked=sessions.some(s=>s.kode===bankExamId(c));
+        overview.innerHTML='<section class="card bank-preview"><div class="bank-heading"><div><h2>'+esc(c.nama)+'</h2><div class="bank-meta">'
+          +(existing.length?badge(ready?'Lengkap':'Belum lengkap'):'')+'<p class="muted">'+(existing.length?existing.length+' soal tersimpan.':'Bank soal belum tersedia.')+'</p></div></div>'
+          +(locked?'':'<button id="bankAction" class="'+(existing.length?'secondary ':'')+'action-button">'+(existing.length?'Edit':'Tambahkan Bank Soal')+'</button>')+'</div>'
+          +(locked?'<p class="bank-status-note">Bank soal terkunci karena ujian telah dimulai.</p>':'')
+          +(ready&&!c.scheduled?'<div class="bank-actions"><button class="secondary action-button" id="bankSchedule">Tambahkan Jadwal UAS</button></div>':'')+'</section>';
+        if($('bankAction'))$('bankAction').onclick=()=>editBank(c);
+        if($('bankSchedule'))$('bankSchedule').onclick=()=>{navigateAdmin('Jadwal UAS',{filter:c.prodi,query:c.nama});render();schedule(c);};
         rememberPage();
-        draw();
-        $('editor').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      };
-      fill();
-      if(bankDirty && bankKode && bankDraft.length){
-        $('bn').disabled=false; $('generate').disabled=false;
-        $('bankStatus').textContent='Draf soal belum disimpan.';
-        draw();
-      }else load();
+      }
+      $('bp').onchange=e=>{bankProdi=e.target.value;bankKode='';bankDirty=false;fill();draw();};
+      $('bk').onchange=e=>{bankKode=e.target.value;bankDirty=false;draw();};
+      fill();draw();
+      // Older versions stored a full-page draft. Recover it in the new dialog.
+      if(bankDirty && bankKode && bankDraft.length && !restoring) {
+        const c=courses.find(x=>x.kode===bankKode);
+        if(c){bankDirty=false;editBank(c,bankDraft);}
+      }
+    }
+
+    function editBank(c, legacyDraft = null, preferredStep = 0) {
+      if(!c)return;
+      const examId=bankExamId(c), existing=bankQuestions(c), editing=existing.length>0;
+      if(sessions.some(s=>s.kode===examId)){uiAlert('Bank soal tidak dapat diubah setelah ujian dimulai.');return;}
+      const old=legacyDraft || existing.map(q=>({q:str(q.Pertanyaan),a:[q.Pilihan_A,q.Pilihan_B,q.Pilihan_C,q.Pilihan_D].map(str),key:'ABCD'.indexOf(str(q.Kunci_Jawaban)),type:isEssay(q)?'ESAI':'PG',rubric:str(q.Kriteria_Penilaian)}));
+      const pg=old.filter(q=>!isEssay(q)), es=old.filter(isEssay);
+      const draft=Array.from({length:25},(_,i)=>i<20?(pg[i]||{q:'',a:['','','',''],key:-1,type:'PG'}):(es[i-20]||{q:'',type:'ESAI',rubric:''}));
+      const tools='<div class="bank-context"><div class="bank-context-name"><small>Mata kuliah</small><strong>'+esc(c.nama)+'</strong></div>'
+        +'<div class="bank-context-code"><small>Kode mata kuliah</small><b>'+esc(c.courseId)+'</b></div></div>'
+        +'<div class="bank-navigation"><button type="button" class="secondary" id="bankPrev">Sebelumnya</button><select id="bankJump" aria-label="Pilih nomor soal">'
+        +draft.map((q,i)=>'<option value="'+i+'">Soal '+(i+1)+' / '+draft.length+'</option>').join('')+'</select><button type="button" class="secondary" id="bankNext">Berikutnya</button></div>';
+      const textArea=(name,label,value,rows=3)=>'<label class="field">'+label+'<textarea name="'+name+'" rows="'+rows+'" required>'+esc(value)+'</textarea></label>';
+      const html=draft.map((q,i)=>'<section class="bank-question-step" data-step="'+i+'" hidden><h3>'+ (isEssay(q)?'Esai':'Pilihan ganda')+'</h3>'
+          +textArea('q_'+i,'Pertanyaan',q.q)+(isEssay(q)?textArea('rubric_'+i,'Kriteria penilaian',q.rubric):
+          '<div class="bank-answer-grid">'+Array.from('ABCD').map((a,j)=>textArea('a_'+i+'_'+j,'Pilihan '+a,q.a?.[j]||'',2)).join('')+'</div>'
+          +'<label class="field bank-key">Kunci jawaban<select name="key_'+i+'" required><option value="">Pilih jawaban yang benar</option>'
+          +Array.from('ABCD').map((a,j)=>'<option value="'+a+'" '+(q.key===j?'selected':'')+'>'+a+'</option>').join('')+'</select></label>')+'</section>').join('');
+      const mf=form('Formulir Bank Soal',html,async f=>{
+        const items=draft.map((q,i)=>{
+          const esai=isEssay(q), item={Jenis_Soal:esai?'ESAI':'PG',Bobot:esai?7:3.25,Pertanyaan:str(f['q_'+i]).trim(),
+            Pilihan_A:'',Pilihan_B:'',Pilihan_C:'',Pilihan_D:'',Kunci_Jawaban:'',Kriteria_Penilaian:''};
+          if(esai)item.Kriteria_Penilaian=str(f['rubric_'+i]).trim();
+          else {Array.from('ABCD').forEach((a,j)=>item['Pilihan_'+a]=str(f['a_'+i+'_'+j]).trim());item.Kunci_Jawaban=str(f['key_'+i]);}
+          if(!item.Pertanyaan||(esai?!item.Kriteria_Penilaian:Array.from('ABCD').some(a=>!item['Pilihan_'+a])||! /^[A-D]$/.test(item.Kunci_Jawaban))){
+            showStep(i);throw Error('Lengkapi semua isian pada soal '+(i+1)+'.');
+          }
+          return item;
+        });
+        const saved=await api('saveQuestions',{examId,courseId:c.courseId,questions:items});
+        if(Array.isArray(saved?.records)){
+          raw['Bank Soal']=(raw['Bank Soal']||[]).filter(q=>str(q.ID_Ujian)!==examId).concat(saved.records);
+          if(saved.exam){
+            const list=raw['Jadwal UAS']||=[];
+            const at=list.findIndex(e=>str(e.ID_Ujian)===examId);
+            if(at<0)list.push(saved.exam);else list[at]=saved.exam;
+            raw['Jadwal UAS']=list;
+          }
+          deriveData();
+          bankKode=courses.some(x=>x.kode===examId)?examId:c.kode;
+        }else{
+          await refresh();
+          bankKode=courses.some(x=>x.kode===examId)?examId:c.kode;
+        }
+        bankDirty=false;bankDraft=[];
+      },{kind:'bank',kode:c.kode,step:preferredStep},{editing,tools});
+      const steps=[...mf.querySelectorAll('.bank-question-step')], jump=$('bankJump'), prev=$('bankPrev'), next=$('bankNext');
+      let current=0;
+      function syncNavigation(){
+        const busy=mf.getAttribute('aria-busy')==='true';
+        jump.disabled=busy;
+        prev.disabled=busy || current===0;
+        next.disabled=busy || current===steps.length-1;
+      }
+      function showStep(i){
+        current=Math.max(0,Math.min(steps.length-1,Number(i)||0));
+        steps.forEach((s,j)=>s.hidden=j!==current);
+        jump.value=String(current);syncNavigation();
+        $('mb').scrollTop=0;
+        if(modalContext?.kind==='bank')modalContext.step=current;
+        rememberPage();
+      }
+      mf.syncNavigation=syncNavigation;
+      prev.onclick=()=>showStep(current-1);
+      next.onclick=()=>showStep(current+1);
+      jump.onchange=()=>showStep(jump.value);
+      mf.revealInvalid=el=>{const section=el.closest('[data-step]');if(section)showStep(+section.dataset.step);};
+      showStep(preferredStep);
     }
 
     async function resetSessionNotice(e) {
@@ -4340,7 +5695,9 @@
     }
     window.addEventListener('online',()=>{if(active&&!finishing)queueSave(1000+Math.random()*2000);});
     window.addEventListener('pagehide',()=>{if(active)rememberExam();rememberPage();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){if(active)rememberExam();rememberPage();}});
     window.addEventListener('beforeunload',e=>{
+      rememberPage();
       if(active&&Object.keys(active.pending).length&&!rememberExam()){
         e.preventDefault();e.returnValue='';
       }
@@ -4353,8 +5710,8 @@
     // 10. Dashboard dosen dan kaprodi
     // ==================================================
     function staffRoleButtons() {
-      return ['dosen', 'kaprodi'].map((r, i) => '<button data-role-choice="' + r + '"><span class="role-symbol">' + icons[i ? 2 : 4] + '</span><span><b>'
-        + roleLabels[r] + '</b><small>' + (i ? 'Pantau dan evaluasi hasil penilaian seluruh mata kuliah dalam program studi.' : 'Periksa jawaban esai dan lakukan penilaian hasil ujian mahasiswa.')
+      return ['dosen', 'kaprodi'].map((r, i) => '<button type="button" data-role-choice="' + r + '"><span class="role-symbol">' + icons[i ? 3 : 4] + '</span><span><b>'
+        + roleLabels[r] + '</b><small>' + (i ? 'Pantau penilaian di program studi.' : 'Periksa dan nilai jawaban esai.')
         + '</small></span><span class="role-arrow">' + icons[11] + '</span></button>').join('')
     }
 
@@ -4445,14 +5802,13 @@
           + cc.filter(c => c.scheduled).map(c => '<option value="' + esc(c.kode) + '" ' + (gradeCourse === c.kode ? 'selected' : '') + '>' + esc(c.nama) + '</option>').join('')
           + '</select></label><label>Status penilaian<select id="gradeStatus"><option value="">Semua status</option><option value="pending" '
           + (gradeStatus === 'pending' ? 'selected' : '') + '>Menunggu penilaian</option><option value="done" '
-          + (gradeStatus === 'done' ? 'selected' : '') + '>Sudah dinilai</option></select></label><form id="gradeSearchForm"><label>Cari mahasiswa<input id="gradeSearch" placeholder="Nama atau NIM" value="'
-          + esc(gradeSearch) + '"></label><button type="submit" class="secondary full" style="margin-top:6px">Cari</button></form></section><div class="row section-heading"><h2>Daftar mahasiswa</h2><small>'
+          + (gradeStatus === 'done' ? 'selected' : '') + '>Sudah dinilai</option></select></label><label>Cari mahasiswa<input type="search" id="gradeSearch" placeholder="Nama atau NIM" value="'
+          + esc(gradeSearch) + '"></label></section><div class="row section-heading"><h2>Daftar mahasiswa</h2><small>'
           + rows.length + ' peserta</small></div>' + (rows.map(s => {
           let c = cc.find(c => c.kode === s.kode), v = s.result, f = resultFinal(v);
           return '<article class="result-card"><div class="row"><div><small>NIM ' + esc(s.nim) + '</small><b class="identity-name">'
             + esc(studentName(s.nim)) + '</b></div>' + gradeBadge(f) + '</div><hr><b>' + esc(c?.nama || s.kode)
-            + '</b><small>Pengampu: ' + esc(c ? courseTeacher(c) : '—') + '</small>' + (f ? '<div class="score-panel grading-complete"><small>Nilai akhir</small><strong>' + score(v.Nilai_Akhir)
-            + '/100</strong></div>' + auditSummary(v) : '<div class="grading-pending"><small>Nilai akhir belum tersedia</small></div>')
+            + '</b><small>Pengampu: ' + esc(c ? courseTeacher(c) : '—') + '</small>' + (f ? finalScorePanel(v) + auditSummary(v) : '<div class="grading-pending"><small>Nilai akhir belum tersedia</small></div>')
             + '<button class="' + (f ? 'secondary ' : '') + 'full" data-grade="' + esc(s.id) + '">' + (f ? 'Detail / koreksi nilai' : 'Periksa & nilai esai')
             + '</button></article>'
         }).join('') || '<div class="card empty">Tidak ada peserta sesuai filter.</div>') + '<button class="secondary full" id="refreshStaff">Perbarui data</button>';
@@ -4480,11 +5836,7 @@
         gradeSearch = '';
         renderGrading()
       };
-      if ($('gradeSearchForm')) $('gradeSearchForm').onsubmit = e => {
-        e.preventDefault();
-        gradeSearch = $('gradeSearch').value.trim();
-        renderGrading()
-      };
+      bindLiveSearch('gradeSearch',value=>{gradeSearch=value;},renderGrading);
       if ($('gradeCourse')) $('gradeCourse').onchange = e => {
         gradeCourse = e.target.value;
         renderGrading()
@@ -4700,6 +6052,10 @@
         editMaster(c.sheet,c.key,old||null);
       }else if(c.kind==='schedule'){
         const course=courses.find(x=>x.kode===c.kode);if(!course)return;schedule(course);
+      }else if(c.kind==='bank'){
+        const course=courses.find(x=>x.kode===c.kode)||courses.find(x=>bankExamId(x)===str(c.kode));
+        if(!course)return;
+        editBank(course,null,c.step);
       }else if(c.kind==='password'){
         const r=(raw['Akun Mahasiswa']||[]).find(x=>str(x.NIM)===str(c.id));if(!r)return;resetStudentPassword(r);
       }else return;
@@ -4719,8 +6075,8 @@
       user={token:saved.token};
       try{
         const u=await api('sessionInfo');
-        if(!u.id||!roleLabels[u.role]||u.id!==saved.id||u.role!==saved.role)throw Error('Sesi login berakhir');
-        user={...u,token:saved.token,nim:u.role==='student'?str(u.id):'',nip:u.role!=='student'?str(u.id):'',prodiCode:u.prodi};
+        if(!u.id||!roleLabels[u.role]||str(u.id)!==str(saved.id)||u.role!==saved.role)throw Error('Sesi login berakhir');
+        user={...u,token:saved.token,expiresAt:u.expiresAt||saved.expiresAt||null,nim:u.role==='student'?str(u.id):'',nip:u.role!=='student'?str(u.id):'',prodiCode:u.prodi};
         const allowed=u.role==='admin'?[...menus.admin,'Master Data','Kelola Ujian','Log Aktivitas']:u.role==='student'?menus.student:['Dashboard','Penilaian Esai','Rekap Nilai'];
         page=allowed.includes(saved.page)?saved.page:'Dashboard';
         filter=str(saved.filter);query=str(saved.query);calendarShift=Number(saved.calendarShift)||0;
@@ -4741,7 +6097,12 @@
             }else if(gradingEdit&&saved.grade.dirty)uiAlert('Nilai telah berubah di server. Draf lama tidak diterapkan agar tidak menimpa penilaian terbaru.');
           }
           if(saved.modal&&!saved.mutation)restoreModal(saved.modal);
+          else if(page==='Bank Soal' && bankDirty && bankDraft.length && !saved.mutation){
+            const course=courses.find(x=>x.kode===bankKode);
+            if(course){bankDirty=false;editBank(course,bankDraft);}
+          }
         }
+        if(saved.backupOnly&&saved.hadDraft&&!saved.mutation&&!active)uiAlert('Halaman terakhir telah dipulihkan. Draf dari tab sebelumnya tidak tersedia pada cadangan sesi.');
         if(saved.mutation&&!active)uiAlert('Halaman telah dipulihkan. Periksa data terbaru sebelum mengulangi aksi yang sedang berlangsung saat refresh. Sistem tidak mengirim ulang perubahan secara otomatis.');
         if(saved.pendingStart&&!active&&!sessions.some(s=>s.kode===saved.pendingStart))uiAlert('Ujian belum bisa dimulai. Coba cek lagi jadwalnya, lalu mulai dari halaman ujian.');
       }catch(e){
