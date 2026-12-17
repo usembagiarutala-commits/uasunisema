@@ -8603,6 +8603,88 @@ body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) .gradin
   body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) .grading-summary strong { font-size:20px; }
 }
 
+
+
+/* Final usability fixes: recap actions, mobile essay scrolling, and back buttons. */
+.exora-recap-actions {
+  display:flex; align-items:center; justify-content:flex-end; gap:9px;
+  flex-wrap:wrap; min-width:0;
+}
+.admin-review-toolbar .exora-recap-actions { margin-left:auto; }
+body #root #main .exora-recap-actions :is(button,.exora-export-recap) {
+  width:auto; min-width:0; min-height:42px; margin:0; padding:10px 14px;
+  border-radius:11px; white-space:nowrap; flex:0 1 auto;
+}
+body #root #main .exora-recap-actions .exora-export-recap {
+  background:#e5f2fc; border:1px solid #c8e1f3; color:#245d7e;
+}
+@media(max-width:480px) {
+  body #root #main .admin-review-toolbar {
+    align-items:flex-start; flex-wrap:wrap; gap:10px;
+  }
+  body #root #main .admin-review-toolbar .exora-recap-actions {
+    width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  body #root #main .exora-recap-actions :is(button,.exora-export-recap) {
+    width:100%; min-height:44px; padding:10px 8px; font-size:12px;
+    white-space:normal; line-height:1.3;
+  }
+}
+
+/* Keep the entire essay form in the document's vertical scroll flow on Android WebView. */
+html, body {
+  height:auto!important; min-height:100%!important;
+  overflow-x:hidden!important; overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:auto!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #root,
+body:is([data-role="dosen"],[data-role="kaprodi"]) #root .shell,
+body:is([data-role="dosen"],[data-role="kaprodi"]) #root #main {
+  height:auto!important; min-height:0!important; max-height:none!important;
+  overflow:visible!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) {
+  padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important;
+  touch-action:pan-y!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main #gradeForm {
+  display:block!important; height:auto!important; min-height:0!important;
+  max-height:none!important; overflow:visible!important;
+  touch-action:pan-y!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main #gradeForm .grading-footer {
+  position:relative!important; display:grid; gap:14px;
+  margin-bottom:30px; padding-bottom:18px;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main #saveGrades {
+  width:100%; min-height:48px; margin-top:8px;
+  position:relative!important; z-index:1;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main .exora-essay-question-card {
+  overflow:visible!important; height:auto!important; max-height:none!important;
+  touch-action:pan-y!important;
+}
+
+/* Back navigation: visible surface, balanced proportions, and clear separation from page background. */
+body #root #main :is(.back-home,.admin-back-button,#gradeBack,#allGradeCourses,#roleBack,#adminBack) {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  width:max-content; min-width:112px; max-width:100%; min-height:44px;
+  padding:10px 17px; margin:0 0 14px;
+  border:1px solid #cbdce8!important; border-radius:12px!important;
+  background:#fff!important; color:#315d73!important;
+  box-shadow:0 2px 7px rgba(38,70,91,.09)!important;
+  font-size:13px; font-weight:600; line-height:1.25;
+}
+body #root #main :is(.back-home,.admin-back-button,#gradeBack,#allGradeCourses,#roleBack,#adminBack):focus-visible {
+  outline:3px solid rgba(91,157,190,.28); outline-offset:2px;
+}
+@media(max-width:480px) {
+  body #root #main :is(.back-home,.admin-back-button,#gradeBack,#allGradeCourses,#roleBack,#adminBack) {
+    min-width:108px; min-height:44px; padding:10px 14px; font-size:12px;
+  }
+}
+
 </style>
 </head>
 
@@ -9739,7 +9821,7 @@ body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) .gradin
             +dates.map((d,i)=>'<span class="agenda-range-cell" aria-hidden="true" style="grid-column:'+(i+1)+'"></span>').join('')
             +'<span aria-hidden="true" class="agenda-range-bar'+(early?' continues-before':'')+(late?' continues-after':'')+'" style="grid-column:'+(first+1)+' / '+(last+2)+'"></span></div></div>';
         }).join('')+'</div>':'<p class="agenda-week-empty">Tidak ada periode ujian pada minggu ini.</p>')
-        +'<div class="agenda-calendar-legend"><span class="agenda-color-key"><i></i> Warna mengikuti mata kuliah</span><span><i class="today-key"></i> Hari ini</span></div></section>';
+        +'</section>';
     }
     function agendaTimelineItem({course:c,start,end,tone}){
       const parts=Object.fromEntries(new Intl.DateTimeFormat('id-ID',{
@@ -9958,9 +10040,11 @@ body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) .gradin
         uiAlert('File Excel belum berhasil dibagikan atau diunduh. Coba buka Mini App melalui Telegram versi terbaru, lalu ulangi.');
       }
     }
-    function adminReviewToolbar(n,label,refresh){
-      return '<div class="admin-review-toolbar"><span class="list-count">'+n+' '+esc(label)+'</span>'
-        +'<button type="button" class="secondary admin-review-refresh" id="refresh">'+esc(refresh)+'</button></div>';
+    function adminReviewToolbar(n,label,refresh,withExport=false){
+      return '<div class="admin-review-toolbar"><span class="list-count">'+n+' '+esc(label)+'</span><div class="exora-recap-actions">'
+        +'<button type="button" class="secondary admin-review-refresh" id="refresh">'+esc(refresh)+'</button>'
+        +(withExport?'<button type="button" class="exora-export-recap" id="exportAdminRecap">↓ Unduh rekap nilai</button>':'')
+        +'</div></div>';
     }
     function examScoreSummary(v){
       return '<div class="student-transcript-content"><div class="student-transcript-total"><small>Nilai akhir</small><strong>'+studentScoreValue(v.Nilai_Akhir)+'</strong></div>'
@@ -10116,8 +10200,7 @@ body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) .gradin
             + prodis.map(p=>'<option value="'+esc(p)+'" '+(filter===p?'selected':'')+'>'+esc(displayName(p))+'</option>').join('')
             + '</select></label><label class="exora-recap-search">Cari nama atau NIM<input type="search" id="search" placeholder="Cari nama atau NIM…" value="'+esc(query)+'"></label></section>';
           m.innerHTML=title(academicFeatureLabel('Rekap Nilai'),'Rekap hasil ujian seluruh mahasiswa.')
-            + filtersHtml+adminReviewToolbar(rows.length,'hasil ujian','Perbarui hasil')+recapPaged(rows,courses,true)
-            + '<button type="button" class="exora-export-recap" id="exportAdminRecap">↓ Unduh rekap nilai</button>';
+            + filtersHtml+adminReviewToolbar(rows.length,'hasil ujian','Perbarui hasil',true)+recapPaged(rows,courses,true);
           $('exportAdminRecap').onclick=()=>downloadRecap(rows,courses,true);
         }else m.innerHTML=studentResultsPage(rows);
       }
@@ -10882,8 +10965,8 @@ body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) .gradin
             + '<section class="card exora-recap-filters exora-kaprodi-recap-filters"><label>Mata kuliah<select id="gradeCourse"><option value="">Semua mata kuliah</option>'
             + cc.filter(c=>c.scheduled).map(c=>'<option value="'+esc(c.kode)+'" '+(gradeCourse===c.kode?'selected':'')+'>'+esc(displayName(c.nama))+'</option>').join('')
             + '</select></label><label>Program studi<select disabled><option>'+esc(pname(user.prodiCode))+'</option></select></label><label class="exora-recap-search">Cari nama atau NIM<input type="search" id="gradeSearch" placeholder="Cari nama atau NIM…" value="'+esc(gradeSearch)+'"></label></section>'
-            + recapPaged(rows,cc)
-            + '<button type="button" class="exora-export-recap" id="exportStaffRecap">↓ Unduh rekap nilai</button>';
+            + '<div class="exora-recap-actions staff-recap-actions"><button type="button" class="secondary" id="refresh">Perbarui hasil</button><button type="button" class="exora-export-recap" id="exportStaffRecap">↓ Unduh rekap nilai</button></div>'
+            + recapPaged(rows,cc);
       }
       // Defensif: satu halaman detail hanya boleh memiliki satu salinan setiap blok utama.
       // Ini mencegah blok lama/duplikat tertinggal pada WebView yang melakukan repaint saat navigasi.
@@ -10910,6 +10993,7 @@ body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) .gradin
       });
       if ($('allGradeCourses')) $('allGradeCourses').onclick = () => {gradeCourse='';gradeStatus='';gradeSearch='';page='Penilaian Esai';renderGrading()};
       if ($('gradeSearch')) bindLiveSearch('gradeSearch',value=>{gradeSearch=value;},renderGrading);
+      if ($('refresh')) $('refresh').onclick = () => refreshButton($('refresh'));
       if ($('gradeCourse')) $('gradeCourse').onchange = e => {gradeCourse=e.target.value;renderGrading()};
       if ($('gradeStatus')) $('gradeStatus').onchange = e => {gradeStatus=e.target.value;renderGrading()};
       if ($('gradeSort')) $('gradeSort').onchange = e => {gradeSort=e.target.value||'name';renderGrading()};
@@ -12326,6 +12410,88 @@ button[aria-busy="true"]::after {content:"";vertical-align:middle;margin-left:8p
       body:is([data-role=dosen],[data-role=kaprodi]) #main .grading-metrics .metric strong,
       body #main .catalog-summary strong { font-size:20px !important; }
     }
+
+
+
+/* Final usability fixes: recap actions, mobile essay scrolling, and back buttons. */
+.exora-recap-actions {
+  display:flex; align-items:center; justify-content:flex-end; gap:9px;
+  flex-wrap:wrap; min-width:0;
+}
+.admin-review-toolbar .exora-recap-actions { margin-left:auto; }
+body #root #main .exora-recap-actions :is(button,.exora-export-recap) {
+  width:auto; min-width:0; min-height:42px; margin:0; padding:10px 14px;
+  border-radius:11px; white-space:nowrap; flex:0 1 auto;
+}
+body #root #main .exora-recap-actions .exora-export-recap {
+  background:#e5f2fc; border:1px solid #c8e1f3; color:#245d7e;
+}
+@media(max-width:480px) {
+  body #root #main .admin-review-toolbar {
+    align-items:flex-start; flex-wrap:wrap; gap:10px;
+  }
+  body #root #main .admin-review-toolbar .exora-recap-actions {
+    width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  body #root #main .exora-recap-actions :is(button,.exora-export-recap) {
+    width:100%; min-height:44px; padding:10px 8px; font-size:12px;
+    white-space:normal; line-height:1.3;
+  }
+}
+
+/* Keep the entire essay form in the document's vertical scroll flow on Android WebView. */
+html, body {
+  height:auto!important; min-height:100%!important;
+  overflow-x:hidden!important; overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:auto!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #root,
+body:is([data-role="dosen"],[data-role="kaprodi"]) #root .shell,
+body:is([data-role="dosen"],[data-role="kaprodi"]) #root #main {
+  height:auto!important; min-height:0!important; max-height:none!important;
+  overflow:visible!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) {
+  padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important;
+  touch-action:pan-y!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main #gradeForm {
+  display:block!important; height:auto!important; min-height:0!important;
+  max-height:none!important; overflow:visible!important;
+  touch-action:pan-y!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main #gradeForm .grading-footer {
+  position:relative!important; display:grid; gap:14px;
+  margin-bottom:30px; padding-bottom:18px;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main #saveGrades {
+  width:100%; min-height:48px; margin-top:8px;
+  position:relative!important; z-index:1;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main .exora-essay-question-card {
+  overflow:visible!important; height:auto!important; max-height:none!important;
+  touch-action:pan-y!important;
+}
+
+/* Back navigation: visible surface, balanced proportions, and clear separation from page background. */
+body #root #main :is(.back-home,.admin-back-button,#gradeBack,#allGradeCourses,#roleBack,#adminBack) {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  width:max-content; min-width:112px; max-width:100%; min-height:44px;
+  padding:10px 17px; margin:0 0 14px;
+  border:1px solid #cbdce8!important; border-radius:12px!important;
+  background:#fff!important; color:#315d73!important;
+  box-shadow:0 2px 7px rgba(38,70,91,.09)!important;
+  font-size:13px; font-weight:600; line-height:1.25;
+}
+body #root #main :is(.back-home,.admin-back-button,#gradeBack,#allGradeCourses,#roleBack,#adminBack):focus-visible {
+  outline:3px solid rgba(91,157,190,.28); outline-offset:2px;
+}
+@media(max-width:480px) {
+  body #root #main :is(.back-home,.admin-back-button,#gradeBack,#allGradeCourses,#roleBack,#adminBack) {
+    min-width:108px; min-height:44px; padding:10px 14px; font-size:12px;
+  }
+}
 
 </style>
 </body>
