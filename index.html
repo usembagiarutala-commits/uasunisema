@@ -9931,12 +9931,32 @@ body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) .gradin
         'xl/worksheets/sheet1.xml':sheet,'xl/styles.xml':styles
       });
     }
-    function downloadRecap(rows, scoped, includeProdi=false) {
+    async function downloadRecap(rows, scoped, includeProdi=false) {
+      let url='';
       try{
-        const blob=buildRecapXlsx(rows,scoped,includeProdi),url=URL.createObjectURL(blob);
-        const a=document.createElement('a');a.href=url;a.download=includeProdi?'rekapitulasi-nilai-biro-akademik.xlsx':user?.role==='dosen'?'rekapitulasi-nilai-dosen.xlsx':'rekapitulasi-nilai-kaprodi.xlsx';
-        document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-      }catch(e){uiAlert('Berkas Excel belum dapat dibuat. Silakan coba lagi.');console.error(e);}
+        const blob=buildRecapXlsx(rows,scoped,includeProdi);
+        const fileName=includeProdi?'rekapitulasi-nilai-biro-akademik.xlsx':user?.role==='dosen'?'rekapitulasi-nilai-dosen.xlsx':'rekapitulasi-nilai-kaprodi.xlsx';
+        const file=new File([blob],fileName,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+
+        // Telegram Mini App berjalan di WebView. Gunakan native share sheet bila
+        // tersedia agar pengguna Android/iOS dapat menyimpan berkas ke perangkat.
+        if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+          await navigator.share({files:[file],title:'Unduh rekap nilai',text:'Rekapitulasi nilai EXORA'});
+          return;
+        }
+
+        // Fallback untuk browser yang mendukung unduhan Blob secara langsung.
+        url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;a.download=fileName;a.rel='noopener';a.style.display='none';
+        document.body.appendChild(a);a.click();
+        setTimeout(()=>{a.remove();if(url)URL.revokeObjectURL(url);},60000);
+      }catch(e){
+        if(url)URL.revokeObjectURL(url);
+        if(e?.name==='AbortError')return;
+        console.error('Export XLSX gagal:',e);
+        uiAlert('File Excel belum berhasil dibagikan atau diunduh. Coba buka Mini App melalui Telegram versi terbaru, lalu ulangi.');
+      }
     }
     function adminReviewToolbar(n,label,refresh){
       return '<div class="admin-review-toolbar"><span class="list-count">'+n+' '+esc(label)+'</span>'
@@ -12258,6 +12278,54 @@ button[aria-busy="true"]::after {content:"";vertical-align:middle;margin-left:8p
 .exora-pagination button {min-height:44px;flex:0 1 auto;}
 .exora-pagination small {color:#526679;font-variant-numeric:tabular-nums;text-align:center;flex:1 1 auto;}
 @media(prefers-reduced-motion:reduce){.exora-spinner,button[aria-busy="true"]::after,.exora-skeleton i{animation:none;}}
+
+
+    /* Dashboard summary cards: lebih ringkas pada layar ponsel di semua role. */
+    @media(max-width:700px) {
+      body[data-role=admin] #main .admin-metrics,
+      body[data-role=student] #main .student-metrics,
+      body:is([data-role=dosen],[data-role=kaprodi]) #main .grading-metrics,
+      body #main .catalog-summary {
+        gap:8px !important;
+        margin:9px 0 15px !important;
+      }
+      body[data-role=admin] #main .admin-metrics .metric,
+      body[data-role=student] #main .student-metrics>div,
+      body:is([data-role=dosen],[data-role=kaprodi]) #main .grading-metrics .metric,
+      body #main .catalog-summary>div {
+        min-height:66px !important;
+        padding:9px 10px !important;
+        gap:6px !important;
+        border-radius:12px !important;
+      }
+      body[data-role=admin] #main .admin-metrics .metric strong,
+      body[data-role=student] #main .student-metrics strong,
+      body:is([data-role=dosen],[data-role=kaprodi]) #main .grading-metrics .metric strong,
+      body #main .catalog-summary strong {
+        font-size:22px !important;
+        line-height:1.05 !important;
+      }
+      body[data-role=admin] #main .admin-metrics .metric small,
+      body[data-role=student] #main .student-metrics small,
+      body:is([data-role=dosen],[data-role=kaprodi]) #main .grading-metrics .metric small,
+      body #main .catalog-summary small {
+        font-size:10px !important;
+        line-height:1.25 !important;
+      }
+    }
+    @media(max-width:380px) {
+      body[data-role=admin] #main .admin-metrics .metric,
+      body[data-role=student] #main .student-metrics>div,
+      body:is([data-role=dosen],[data-role=kaprodi]) #main .grading-metrics .metric,
+      body #main .catalog-summary>div {
+        min-height:61px !important;
+        padding:8px !important;
+      }
+      body[data-role=admin] #main .admin-metrics .metric strong,
+      body[data-role=student] #main .student-metrics strong,
+      body:is([data-role=dosen],[data-role=kaprodi]) #main .grading-metrics .metric strong,
+      body #main .catalog-summary strong { font-size:20px !important; }
+    }
 
 </style>
 </body>
