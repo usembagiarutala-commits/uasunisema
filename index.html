@@ -8685,7 +8685,291 @@ body #root #main :is(.back-home,.admin-back-button,#gradeBack,#allGradeCourses,#
   }
 }
 
-</style>
+
+/* FINAL PATCH v4 — tombol Kembali tidak bantet dan berada di tepi kiri; Tambah di tepi kanan. */
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions > .admin-back-button {
+  order: 0 !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 124px !important;
+  min-height: 50px !important;
+  margin: 0 auto 0 0 !important;
+  padding: 13px 20px !important;
+  box-sizing: border-box !important;
+  border-radius: 14px !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions > :is(.crud-add,#add) {
+  order: 1 !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 124px !important;
+  min-height: 50px !important;
+  margin: 0 0 0 auto !important;
+  padding: 13px 20px !important;
+  box-sizing: border-box !important;
+  border-radius: 14px !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+/* Perbaiki aturan flex-basis lama yang pernah mengecilkan tombol kembali. */
+body[data-role="admin"] #root #main .admin-page-heading .admin-back-button,
+body[data-role="admin"] #root #main .admin-page-banner .admin-back-button,
+body[data-role="admin"] #root #main .back-home,
+body[data-role="admin"] #root #main #roleBack,
+body[data-role="admin"] #root #main #adminBack {
+  flex: 0 1 auto !important;
+  box-sizing: border-box !important;
+}
+/* Tombol kembali pada halaman Biro Akademik lain tetap rata kiri dan tidak melebar aneh. */
+body[data-role="admin"] #root #main :is(.admin-back-button,.back-home,#roleBack,#adminBack) {
+  align-self: flex-start;
+  min-height: 48px !important;
+  padding: 12px 18px !important;
+  border-radius: 14px !important;
+  margin-left: 0 !important;
+}
+@media (max-width: 390px) {
+  body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions { gap: 9px !important; }
+  body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions > :is(.admin-back-button,.crud-add,#add) {
+    min-width: 0 !important;
+    min-height: 48px !important;
+    padding: 12px 15px !important;
+    font-size: 13px !important;
+  }
+}
+
+
+
+/* FINAL PATCH v5 — toolbar Monitoring Ujian: hitung di kiri, Perbarui Data di kanan. */
+body[data-role="admin"] #root #main .admin-review-toolbar {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  flex-wrap:nowrap !important;
+  gap:12px !important;
+  width:100% !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .list-count {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions {
+  display:flex !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  margin:0 0 0 auto !important;
+  justify-content:flex-end !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions:has(> :only-child) {
+  display:flex !important;
+  width:auto !important;
+  margin-left:auto !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions:has(> :only-child) > :only-child {
+  margin-left:auto !important;
+  min-width:150px !important;
+}
+
+/* Tombol Kembali benar-benar rata kiri area aksi banner; Tambah rata kanan. */
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions {
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  align-self:stretch !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions > .admin-back-button {
+  align-self:center !important;
+  margin:0 auto 0 0 !important;
+  flex:0 0 auto !important;
+  min-width:124px !important;
+  min-height:50px !important;
+  padding:13px 20px !important;
+  box-sizing:border-box !important;
+}
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions > :is(.crud-add,#add) {
+  align-self:center !important;
+  margin:0 0 0 auto !important;
+  flex:0 0 auto !important;
+  min-width:124px !important;
+  min-height:50px !important;
+  padding:13px 20px !important;
+  box-sizing:border-box !important;
+}
+@media(max-width:480px) {
+  body[data-role="admin"] #root #main .admin-review-toolbar {
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+  }
+  body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions:has(> :only-child) > :only-child {
+    min-width:132px !important;
+  }
+}
+
+
+/* FINAL PATCH v7 — rekap: tombol sejajar, jumlah sesi/hasil berada setelah tombol. */
+body[data-role="admin"] #root #main .admin-review-toolbar-recap {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  gap:10px !important;
+  width:100% !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar-recap .exora-recap-actions {
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:stretch !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+  width:100% !important;
+  margin:0 !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar-recap .exora-recap-actions > button {
+  flex:1 1 0 !important;
+  width:auto !important;
+  min-width:0 !important;
+  min-height:48px !important;
+  margin:0 !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar-recap .list-count {
+  display:block !important;
+  order:2 !important;
+  width:100% !important;
+  margin:0 !important;
+  text-align:left !important;
+}
+
+
+/* FINAL PATCH v8 — samakan susunan rekap Kaprodi dan Dosen dengan Biro Akademik. */
+body:is([data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  gap:10px !important;
+  width:100% !important;
+  margin:0 0 16px !important;
+  padding:0 !important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar .staff-recap-actions {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:10px !important;
+  width:100% !important;
+  margin:0 !important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar .staff-recap-actions > button {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:48px !important;
+  margin:0 !important;
+  padding:10px 8px !important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar > .list-count {
+  display:block !important;
+  order:2 !important;
+  width:100% !important;
+  margin:0 !important;
+  text-align:left !important;
+}
+@media(max-width:380px) {
+  body:is([data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar .staff-recap-actions {gap:8px !important;}
+  body:is([data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar .staff-recap-actions > button {font-size:11px !important;padding-inline:5px !important;}
+}
+
+
+
+/* Final recap layout: match the approved mobile reference for Admin, Dosen, and Kaprodi.
+   Result count sits above; refresh and export buttons share one aligned row below. */
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .admin-review-toolbar,
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  gap:14px !important;
+  width:100% !important;
+  margin:18px 0 20px !important;
+  padding:0 !important;
+}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .admin-review-toolbar > .list-count,
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar > .list-count {
+  order:0 !important;
+  display:block !important;
+  flex:0 0 auto !important;
+  width:100% !important;
+  margin:0 !important;
+  text-align:left !important;
+}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .admin-review-toolbar > .exora-recap-actions,
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar > .exora-recap-actions,
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar > .staff-recap-actions {
+  order:1 !important;
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:10px !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .admin-review-toolbar .exora-recap-actions > button,
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar .exora-recap-actions > button,
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar .staff-recap-actions > button {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:48px !important;
+  margin:0 !important;
+  padding:10px 8px !important;
+  white-space:normal !important;
+  line-height:1.3 !important;
+}
+@media(max-width:380px) {
+  body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .admin-review-toolbar .exora-recap-actions,
+  body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar .exora-recap-actions,
+  body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar .staff-recap-actions {
+    gap:8px !important;
+  }
+  body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .admin-review-toolbar .exora-recap-actions > button,
+  body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar .exora-recap-actions > button,
+  body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .staff-review-toolbar .staff-recap-actions > button {
+    font-size:11px !important;
+    padding-inline:5px !important;
+  }
+}
+
+  </style>
 </head>
 
 <body>
@@ -10041,10 +10325,14 @@ body #root #main :is(.back-home,.admin-back-button,#gradeBack,#allGradeCourses,#
       }
     }
     function adminReviewToolbar(n,label,refresh,withExport=false){
-      return '<div class="admin-review-toolbar"><span class="list-count">'+n+' '+esc(label)+'</span><div class="exora-recap-actions">'
+      const actions='<div class="exora-recap-actions">'
         +'<button type="button" class="secondary admin-review-refresh" id="refresh">'+esc(refresh)+'</button>'
         +(withExport?'<button type="button" class="exora-export-recap" id="exportAdminRecap">↓ Unduh rekap nilai</button>':'')
-        +'</div></div>';
+        +'</div>';
+      const count='<span class="list-count">'+n+' '+esc(label)+'</span>';
+      return withExport
+        ? '<div class="admin-review-toolbar admin-review-toolbar-recap">'+actions+count+'</div>'
+        : '<div class="admin-review-toolbar">'+count+actions+'</div>';
     }
     function examScoreSummary(v){
       return '<div class="student-transcript-content"><div class="student-transcript-total"><small>Nilai akhir</small><strong>'+studentScoreValue(v.Nilai_Akhir)+'</strong></div>'
@@ -10965,7 +11253,7 @@ body #root #main :is(.back-home,.admin-back-button,#gradeBack,#allGradeCourses,#
             + '<section class="card exora-recap-filters exora-kaprodi-recap-filters"><label>Mata kuliah<select id="gradeCourse"><option value="">Semua mata kuliah</option>'
             + cc.filter(c=>c.scheduled).map(c=>'<option value="'+esc(c.kode)+'" '+(gradeCourse===c.kode?'selected':'')+'>'+esc(displayName(c.nama))+'</option>').join('')
             + '</select></label><label>Program studi<select disabled><option>'+esc(pname(user.prodiCode))+'</option></select></label><label class="exora-recap-search">Cari nama atau NIM<input type="search" id="gradeSearch" placeholder="Cari nama atau NIM…" value="'+esc(gradeSearch)+'"></label></section>'
-            + '<div class="exora-recap-actions staff-recap-actions"><button type="button" class="secondary" id="refresh">Perbarui hasil</button><button type="button" class="exora-export-recap" id="exportStaffRecap">↓ Unduh rekap nilai</button></div>'
+            + '<div class="admin-review-toolbar admin-review-toolbar-recap staff-review-toolbar"><div class="exora-recap-actions staff-recap-actions"><button type="button" class="secondary" id="refresh">Perbarui hasil</button><button type="button" class="exora-export-recap" id="exportStaffRecap">↓ Unduh rekap nilai</button></div><span class="list-count">'+rows.length+' hasil ujian</span></div>'
             + recapPaged(rows,cc);
       }
       // Defensif: satu halaman detail hanya boleh memiliki satu salinan setiap blok utama.
@@ -12493,6 +12781,367 @@ body #root #main :is(.back-home,.admin-back-button,#gradeBack,#allGradeCourses,#
   }
 }
 
+
+/* EXORA — final consistency pass: back buttons and recap actions across roles. */
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-back-button,
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .back-home {
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+ width:auto!important;min-width:104px!important;min-height:42px!important;padding:10px 14px!important;margin:0 0 12px!important;
+ border:1px solid #d8e3e9!important;border-radius:11px!important;background:#fff!important;color:#36596d!important;
+ box-shadow:0 1px 2px rgba(35,65,82,.04)!important;font-family:inherit!important;font-size:13px!important;
+ font-weight:600!important;line-height:1.25!important;white-space:nowrap!important;text-align:center!important;
+}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-back-button svg,
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .back-home svg {width:16px!important;height:16px!important;flex:0 0 16px!important;}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-back-button:hover,
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .back-home:hover {background:#f1f7fb!important;border-color:#bfd5e2!important;color:#234b67!important;}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-page-banner .admin-banner-actions {display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;flex-wrap:wrap!important;}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-page-banner .admin-banner-actions .admin-back-button {margin:0!important;}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .exora-recap-actions {display:flex!important;align-items:stretch!important;justify-content:flex-end!important;gap:9px!important;flex-wrap:wrap!important;min-width:0!important;}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #main .exora-recap-actions :is(button,.exora-export-recap) {
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;min-height:44px!important;
+ margin:0!important;padding:10px 14px!important;border-radius:11px!important;font-family:inherit!important;font-size:12px!important;
+ font-weight:600!important;line-height:1.3!important;white-space:normal!important;text-align:center!important;
+}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #main .exora-recap-actions .exora-export-recap {background:#e5f2fc!important;border:1px solid #c8e1f3!important;color:#245d7e!important;}
+body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-review-toolbar .exora-recap-actions {margin-left:auto!important;}
+@media(max-width:600px){
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-page-heading .admin-heading-row {align-items:flex-start!important;gap:10px!important;}
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-page-heading .heading-main {flex:1 1 100%!important;gap:9px!important;}
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-page-banner .admin-banner-actions {width:100%!important;justify-content:flex-end!important;}
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-back-button,
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .back-home {min-width:100px!important;min-height:40px!important;padding:9px 12px!important;font-size:12px!important;}
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-review-toolbar {align-items:center!important;}
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-review-toolbar .exora-recap-actions {width:auto!important;display:flex!important;justify-content:flex-end!important;margin-left:auto!important;}
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-review-toolbar .exora-recap-actions:has(> :only-child) {width:100%!important;}
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) .admin-review-toolbar .exora-recap-actions:has(> :only-child) > :only-child {margin-left:auto!important;}
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #main .staff-recap-actions {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;}
+ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #main .exora-recap-actions :is(button,.exora-export-recap) {width:100%!important;min-height:44px!important;padding:9px 8px!important;font-size:12px!important;}
+}
+
+
+
+/* Spacing fix: separate recap action buttons from the results content on staff roles. */
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main .staff-recap-actions {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  width:100%!important;
+  margin:0 0 20px!important;
+  padding:0!important;
+  position:relative!important;
+  z-index:1!important;
+  clear:both!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main .staff-recap-actions + * {
+  margin-top:0!important;
+  clear:both!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main .staff-recap-actions > button {
+  min-width:0!important;
+  width:100%!important;
+  min-height:48px!important;
+  margin:0!important;
+}
+@media(max-width:380px) {
+  body:is([data-role="dosen"],[data-role="kaprodi"]) #main .staff-recap-actions {
+    gap:8px!important;
+    margin-bottom:18px!important;
+  }
+  body:is([data-role="dosen"],[data-role="kaprodi"]) #main .staff-recap-actions > button {
+    padding:9px 6px!important;
+    font-size:11px!important;
+  }
+}
+
+
+/* Final spacing refinement: Biro Akademik recap and staff essay detail form. */
+body[data-role="admin"] #main:has(.exora-admin-recap-filters) .admin-review-toolbar {
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  margin:14px 0 20px!important;
+  padding:0!important;
+  position:relative!important;
+  clear:both!important;
+}
+body[data-role="admin"] #main:has(.exora-admin-recap-filters) .admin-review-toolbar + * {
+  margin-top:0!important;
+  clear:both!important;
+}
+body[data-role="admin"] #main:has(.exora-admin-recap-filters) .admin-review-toolbar .exora-recap-actions {
+  gap:10px!important;
+}
+
+/* Separate each question and keep the save area reachable by normal page scrolling. */
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) #gradeForm {
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:16px!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:0 0 calc(36px + env(safe-area-inset-bottom,0px))!important;
+  margin:0!important;
+  touch-action:pan-y!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) #gradeForm > .exora-essay-question-card {
+  width:100%!important;
+  margin:0!important;
+  padding:18px!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) #gradeForm > .grading-footer {
+  width:100%!important;
+  flex:0 0 auto!important;
+  margin:2px 0 34px!important;
+  padding:20px 16px calc(22px + env(safe-area-inset-bottom,0px))!important;
+  gap:16px!important;
+  position:relative!important;
+  overflow:visible!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) #saveGrades {
+  display:block!important;
+  width:100%!important;
+  min-height:52px!important;
+  margin:8px 0 0!important;
+  position:relative!important;
+  z-index:2!important;
+  scroll-margin-bottom:32px!important;
+}
+body:is([data-role="dosen"],[data-role="kaprodi"]) #main:has(#gradeForm) {
+  padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+
+
+
+/* FINAL PATCH v3 — toolbar rekap sejajar dan tombol kembali Biro Akademik proporsional. */
+body[data-role="admin"] #root #main .admin-review-toolbar {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 10px !important;
+  width: 100%;
+  margin: 8px 0 16px !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .list-count {
+  grid-column: 1;
+  margin: 0 !important;
+  align-self: center;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions {
+  grid-column: 1;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  margin: 0 !important;
+  padding: 10px 8px !important;
+  border-radius: 12px !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions > #refresh {
+  grid-column: 1;
+  grid-row: 1;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions > #exportAdminRecap {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Semua tombol kembali pada role Biro Akademik dibuat setinggi dan seimbang dengan tombol Tambah. */
+body[data-role="admin"] #root #main :is(.admin-back-button,.back-home,#roleBack,#adminBack,#allGradeCourses) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: auto !important;
+  min-width: clamp(112px, 35vw, 136px) !important;
+  max-width: 100% !important;
+  min-height: 48px !important;
+  margin: 0 0 14px !important;
+  padding: 12px 17px !important;
+  border: 1px solid #cbdce8 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: #315d73 !important;
+  box-shadow: 0 2px 7px rgba(38,70,91,.09) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  width: 100%;
+}
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions :is(.admin-back-button,.crud-add,#add) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-width: clamp(112px, 35vw, 136px) !important;
+  max-width: 100% !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  padding: 12px 17px !important;
+  border-radius: 12px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions .admin-back-button {
+  background: #fff !important;
+  border: 1px solid #cbdce8 !important;
+  color: #315d73 !important;
+  box-shadow: 0 2px 7px rgba(38,70,91,.09) !important;
+}
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions .crud-add,
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions #add {
+  border: 1px solid #b9def3 !important;
+  background: #dff1ff !important;
+  color: #315d73 !important;
+}
+@media (max-width: 360px) {
+  body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions { gap: 8px !important; }
+  body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions :is(.admin-back-button,.crud-add,#add) {
+    min-width: 108px !important;
+    padding-inline: 12px !important;
+  }
+}
+
+
+
+/* FINAL PATCH v5 — toolbar Monitoring Ujian: hitung di kiri, Perbarui Data di kanan. */
+body[data-role="admin"] #root #main .admin-review-toolbar {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  flex-wrap:nowrap !important;
+  gap:12px !important;
+  width:100% !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .list-count {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions {
+  display:flex !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  margin:0 0 0 auto !important;
+  justify-content:flex-end !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions:has(> :only-child) {
+  display:flex !important;
+  width:auto !important;
+  margin-left:auto !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions:has(> :only-child) > :only-child {
+  margin-left:auto !important;
+  min-width:150px !important;
+}
+
+/* Tombol Kembali benar-benar rata kiri area aksi banner; Tambah rata kanan. */
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions {
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  align-self:stretch !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions > .admin-back-button {
+  align-self:center !important;
+  margin:0 auto 0 0 !important;
+  flex:0 0 auto !important;
+  min-width:124px !important;
+  min-height:50px !important;
+  padding:13px 20px !important;
+  box-sizing:border-box !important;
+}
+body[data-role="admin"] #root #main .admin-page-banner .admin-banner-actions > :is(.crud-add,#add) {
+  align-self:center !important;
+  margin:0 0 0 auto !important;
+  flex:0 0 auto !important;
+  min-width:124px !important;
+  min-height:50px !important;
+  padding:13px 20px !important;
+  box-sizing:border-box !important;
+}
+@media(max-width:480px) {
+  body[data-role="admin"] #root #main .admin-review-toolbar {
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+  }
+  body[data-role="admin"] #root #main .admin-review-toolbar .exora-recap-actions:has(> :only-child) > :only-child {
+    min-width:132px !important;
+  }
+}
+
+
+
+/* FINAL PATCH v6 — semua tombol Perbarui yang berdiri sendiri rata kanan di seluruh role. */
+body:is([data-role="student"],[data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .exora-recap-actions:has(> button:only-child) {
+  display:flex !important;
+  justify-content:flex-end !important;
+  align-items:center !important;
+  width:100% !important;
+  margin-left:auto !important;
+}
+body:is([data-role="student"],[data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .admin-review-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  width:100%;
+}
+body:is([data-role="student"],[data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .student-results-heading #refresh {
+  margin-left:auto !important;
+  flex:0 0 auto !important;
+}
+@media(max-width:480px) {
+  body:is([data-role="student"],[data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #main .exora-recap-actions:has(> button:only-child) {
+    justify-content:flex-end !important;
+  }
+}
 </style>
 </body>
 </html>
