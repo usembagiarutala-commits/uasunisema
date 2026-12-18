@@ -8969,7 +8969,49 @@ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #ma
   }
 }
 
-  </style>
+  
+
+/* Biro Akademik — susunan rekap mengikuti referensi mobile:
+   jumlah hasil di atas, dua tombol sejajar dan sama lebar di bawahnya. */
+body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-recap {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  justify-content:flex-start !important;
+  gap:12px !important;
+  width:100% !important;
+  margin:18px 0 20px !important;
+  padding:0 !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-recap > .list-count {
+  display:block !important;
+  order:0 !important;
+  width:100% !important;
+  margin:0 !important;
+  text-align:left !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-recap > .exora-recap-actions {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;
+  width:100% !important;
+  margin:0 !important;
+}
+body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-recap > .exora-recap-actions > button {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:52px !important;
+  margin:0 !important;
+  padding:10px 8px !important;
+  white-space:normal !important;
+  line-height:1.3 !important;
+  text-align:center !important;
+}
+
+</style>
 </head>
 
 <body>
@@ -9811,6 +9853,30 @@ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #ma
       bankDirty = false;
       const role=selectedRole ? (roleLabels[selectedRole] || 'Mahasiswa') : '';
       const idLabel=selectedRole==='student' ? 'NIM' : 'NIP';
+      const landingDescriptions = {
+        student: 'Ikuti ujian mata kuliah dan akses hasil penilaian secara terintegrasi.',
+        admin: 'Kelola administrasi akademik, data soal, dan penyelenggaraan ujian.',
+        dosen: 'Periksa jawaban esai dan kelola nilai mahasiswa pada mata kuliah yang diampu.',
+        kaprodi: 'Pantau perkembangan akademik mahasiswa dan hasil evaluasi ujian.'
+      };
+      const loginDescriptions = {
+        student: {
+          title: 'Selamat Datang, Mahasiswa',
+          description: 'Ikuti ujian mata kuliah dan lihat hasil penilaian melalui portal akademik EXORA.'
+        },
+        admin: {
+          title: 'Akses Administrasi Akademik',
+          description: 'Kelola administrasi akademik, bank soal, data akademik, dan pelaksanaan ujian dalam satu sistem.'
+        },
+        dosen: {
+          title: 'Ruang Pengelolaan Penilaian Dosen',
+          description: 'Periksa jawaban esai, berikan nilai, dan tinjau hasil penilaian mahasiswa pada mata kuliah yang diampu.'
+        },
+        kaprodi: {
+          title: 'Pemantauan Akademik Program Studi',
+          description: 'Pantau pelaksanaan ujian dan hasil akademik mahasiswa, serta lakukan evaluasi jawaban esai.'
+        }
+      };
       root.innerHTML = `<section class="clean-login entry-layout" aria-labelledby="entryTitle">
         <div class="clean-hero entry-brand">
           <div class="brand login-brand" id="loginExoraBrand"></div>
@@ -9818,12 +9884,12 @@ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #ma
         </div>
         <section class="clean-content entry-content">
           ${selectedRole ? '<button type="button" class="secondary" id="roleBack">' + icons[12] + ' Ganti jenis akun</button>' : ''}
-          <h1 id="entryTitle">${selectedRole ? 'Selamat Datang Kembali' : 'Selamat Datang'}</h1>
-          <p class="muted">${selectedRole ? 'Masuk sebagai ' + esc(role) + ' menggunakan ' + idLabel + ' dan kata sandi yang terdaftar.' : 'Pilih jenis akun untuk melanjutkan.'}</p>
+          <h1 id="entryTitle">${selectedRole ? esc(loginDescriptions[selectedRole]?.title || 'Selamat Datang') : 'Selamat Datang di EXORA'}</h1>
+          <p class="muted">${selectedRole ? esc(loginDescriptions[selectedRole]?.description || '') : 'Portal akademik terpadu untuk mendukung pelaksanaan ujian, pengelolaan penilaian, dan pemantauan hasil akademik Universitas Sembagi Arutala.'}</p>
           ${!selectedRole ? '<div class="role-choice"><button type="button" data-role-choice="student"><span class="role-symbol">' + icons[2]
-            + '</span><span><b>Mahasiswa</b><small>Jadwal, ujian, dan hasil penilaian.</small></span><span class="role-arrow">' + icons[11]
-            + '</span></button><button type="button" data-role-choice="admin"><span class="role-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8m-8 4h8m-8 3h4"/></svg></span><span><b>Biro Akademik</b><small>Data akademik dan pelaksanaan ujian.</small></span><span class="role-arrow">' + icons[11]
-            + '</span></button>' + staffRoleButtons() + '</div>' : ''}
+            + '</span><span><b>Mahasiswa</b><small>' + landingDescriptions.student + '</small></span><span class="role-arrow">' + icons[11]
+            + '</span></button><button type="button" data-role-choice="admin"><span class="role-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8m-8 4h8m-8 3h4"/></svg></span><span><b>Biro Akademik</b><small>' + landingDescriptions.admin + '</small></span><span class="role-arrow">' + icons[11]
+            + '</span></button>' + staffRoleButtons(landingDescriptions) + '</div>' : ''}
           <form id="login" novalidate ${selectedRole ? '' : 'hidden'}>
             <label>${idLabel}<input name="id" required autocomplete="username" placeholder="Masukkan ${idLabel}"></label>
             <label>Kata sandi${passwordField('pw', true, 'current-password')}</label>
@@ -10331,7 +10397,7 @@ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #ma
         +'</div>';
       const count='<span class="list-count">'+n+' '+esc(label)+'</span>';
       return withExport
-        ? '<div class="admin-review-toolbar admin-review-toolbar-recap">'+actions+count+'</div>'
+        ? '<div class="admin-review-toolbar admin-review-toolbar-recap">'+count+actions+'</div>'
         : '<div class="admin-review-toolbar">'+count+actions+'</div>';
     }
     function examScoreSummary(v){
@@ -11127,9 +11193,9 @@ body:is([data-role="admin"],[data-role="dosen"],[data-role="kaprodi"]) #root #ma
     // ==================================================
     // 10. Dashboard dosen dan kaprodi
     // ==================================================
-    function staffRoleButtons() {
+    function staffRoleButtons(descriptions) {
       return ['dosen', 'kaprodi'].map((r, i) => '<button type="button" data-role-choice="' + r + '"><span class="role-symbol">' + icons[i ? 3 : 4] + '</span><span><b>'
-        + roleLabels[r] + '</b><small>' + (i ? 'Pantau penilaian di program studi.' : 'Periksa dan nilai jawaban esai.')
+        + roleLabels[r] + '</b><small>' + descriptions[r]
         + '</small></span><span class="role-arrow">' + icons[11] + '</span></button>').join('')
     }
 
