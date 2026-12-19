@@ -9203,7 +9203,7 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
     const isStaff = () => ['dosen', 'kaprodi'].includes(user?.role);
     const isEssay = q => ['ESAI', 'ESSAY'].includes(str(q?.type ?? q?.Jenis_Soal).toUpperCase());
     const resultFinal = v => !!v && str(v.Status).toUpperCase() !== 'NONAKTIF' && (['DINILAI', 'FINAL', 'SELESAI_DINILAI'].includes(str(v.Status_Penilaian).toUpperCase())) && v.Nilai_Akhir !== null && v.Nilai_Akhir !== '' && v.Nilai_Akhir !== undefined && Number.isFinite(Number(v.Nilai_Akhir));
-    const API_URL = "https://script.google.com/macros/s/AKfycbxIheUIz--Syh7sXy7gxx3vbboWDmUA5M-SzdE2fnzGKqbyWlnmQ9EgTS6Txs38hGqGeg/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzxbLw-A-Dqx6Lwt6arHNy-KHp_SGLNFkQO-eUwzKlNIGDo0alSCzlZU3wORuTP02g15w/exec";
     let user = null, page = 'Dashboard', filter = '', query = '', active = null, idx = 0, interval = null;
     let prodis = [], students = [], courses = [], questions = [], sessions = [], raw = {}, offset = 0, saving = false, finishing = false;
     const now = () => Date.now() + offset;
