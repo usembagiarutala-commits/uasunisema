@@ -10365,10 +10365,23 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
     }
     async function downloadRecap(rows, scoped, includeProdi=false) {
       let url='';
+      if(!rows.length){uiAlert('Tidak ada data sesuai filter.');return;}
+      if(downloadRecap.busy)return;
+      downloadRecap.busy=true;
+      const buttons=Array.from(document.querySelectorAll('.exora-export-recap'));
+      buttons.forEach(b=>{b.disabled=true;b.dataset.oldText=b.textContent;b.textContent='Menyiapkan Excel…';});
       try{
         const blob=buildRecapXlsx(rows,scoped,includeProdi);
         const fileName=includeProdi?'rekapitulasi-nilai-biro-akademik.xlsx':user?.role==='dosen'?'rekapitulasi-nilai-dosen.xlsx':'rekapitulasi-nilai-kaprodi.xlsx';
         const file=new File([blob],fileName,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+
+        const tg=window.Telegram?.WebApp;
+        if(tg?.initData){
+          const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(blob);});
+          await api('sendRecapTelegram',{initData:tg.initData,base64,fileName});
+          uiAlert('File Excel telah dikirim ke chat bot Telegram. Buka chat bot untuk mengunduhnya.');
+          return;
+        }
 
         // Telegram Mini App berjalan di WebView. Gunakan native share sheet bila
         // tersedia agar pengguna Android/iOS dapat menyimpan berkas ke perangkat.
@@ -10387,8 +10400,8 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
         if(url)URL.revokeObjectURL(url);
         if(e?.name==='AbortError')return;
         console.error('Export XLSX gagal:',e);
-        uiAlert('File Excel belum berhasil dibagikan atau diunduh. Coba buka Mini App melalui Telegram versi terbaru, lalu ulangi.');
-      }
+        uiAlert(e?.message || 'File Excel belum berhasil diunduh.');
+      }finally{downloadRecap.busy=false;buttons.forEach(b=>{b.disabled=false;b.textContent=b.dataset.oldText;});}
     }
     function adminReviewToolbar(n,label,refresh,withExport=false){
       const actions='<div class="exora-recap-actions">'
@@ -11302,6 +11315,7 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
         let pct = courseRows.length?Math.round(courseDone/courseRows.length*100):0;
         let rows = courseRows.filter(s => (!gradeStatus || (gradeStatus==='done')===resultFinal(s.result)) && (!gradeSearch || (studentName(s.nim)+' '+s.nim).toLowerCase().includes(gradeSearch.toLowerCase())))
           .sort((a,b)=>gradeSort==='nim' ? String(a.nim).localeCompare(String(b.nim),'id',{numeric:true}) : studentName(a.nim).localeCompare(studentName(b.nim),'id'));
+        recapRows=rows;
         const paged=pageRows('staff-list',rows);
         const staffFilters = '<section class="exora-student-filters exora-student-filters-clean"><label class="exora-student-search"><span class="exora-search-label">Cari nama atau NIM</span><input type="search" id="gradeSearch" placeholder="Cari nama atau NIM…" value="'+esc(gradeSearch)+'"></label><div class="exora-detail-filter-row"><span class="exora-filter-label">Status penilaian</span><div class="exora-filter-chips" role="group" aria-label="Filter status penilaian"><button type="button" class="'+(!gradeStatus?'is-active':'')+'" data-grade-filter="">Semua</button><button type="button" class="'+(gradeStatus==='done'?'is-active':'')+'" data-grade-filter="done">Sudah dinilai</button><button type="button" class="'+(gradeStatus==='pending'?'is-active':'')+'" data-grade-filter="pending">Menunggu</button></div></div></section>';
         m.innerHTML = '<div class="page-heading staff-page-banner"><div class="staff-banner-label">Detail Penilaian</div><h1>'+esc(course?.nama ? displayName(course.nama) : 'Mata Kuliah')+'</h1><p>'+esc(course?.courseId||gradeCourse)+' · Dosen pengampu: '+esc(course?courseTeacher(course):'—')+'</p></div>'
@@ -11309,6 +11323,7 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
           + '<div class="staff-metrics grading-summary-metrics exora-detail-metrics" aria-label="Ringkasan Penilaian Mata Kuliah"><div class="staff-metric staff-metric-blue"><span class="staff-metric-icon" aria-hidden="true">'+icons[3]+'</span><strong>'+courseRows.length+'</strong><small>Total</small></div><div class="staff-metric staff-metric-green"><span class="staff-metric-icon" aria-hidden="true">'+icons[15]+'</span><strong>'+courseDone+'</strong><small>Dinilai</small></div><div class="staff-metric staff-metric-yellow"><span class="staff-metric-icon" aria-hidden="true">'+icons[6]+'</span><strong>'+coursePending+'</strong><small>Menunggu</small></div></div>'
           + '<section class="card exora-detail-progress"><div class="row"><h2>Progres Penilaian</h2><strong>'+pct+'%</strong></div><p>'+courseDone+' dari '+courseRows.length+' mahasiswa</p><div class="progress-track"><i style="width:'+pct+'%"></i></div></section>'
           + staffFilters
+          + '<div class="exora-recap-actions"><button type="button" class="exora-export-recap" id="exportStaffRecap">↓ Unduh rekap nilai</button></div>'
           + '<div class="row section-heading exora-student-list-heading"><h2>Daftar Mahasiswa</h2><small>'+rows.length+' peserta</small></div>'
           + '<section class="exora-student-list">'+(paged.rows.map(s=>{let f=resultFinal(s.result), v=s.result, nm=studentName(s.nim); return '<article class="result-card exora-student-grade-row" data-grade="'+esc(s.id)+'" role="button" tabindex="0" aria-label="'+(f?'Edit penilaian ':'Beri nilai ')+esc(displayName(nm))+'"><div class="exora-student-grade-info"><b class="identity-name">'+esc(displayName(nm))+'</b><small>NIM '+esc(s.nim)+'</small></div><div class="exora-student-grade-action"><div class="exora-student-grade-status">'+gradeBadge(f)+'</div><span class="exora-student-grade-cta">'+(f?'Edit penilaian':'Beri nilai esai')+'</span></div></article>'}).join('') || '<div class="card empty">Tidak ada mahasiswa yang sesuai dengan filter.</div>')+'</section>'+paged.controls;
       }
