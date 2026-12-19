@@ -13253,6 +13253,22 @@ body:is([data-role="student"],[data-role="admin"],[data-role="dosen"],[data-role
     justify-content:flex-end !important;
   }
 }
+
+/* Match Bank Soal and Agenda Ujian add buttons to the admin add-button palette. */
+body[data-role="admin"] #root #main button#bankAction.crud-add,
+body[data-role="admin"] #root #main button#bankSchedule.crud-add,
+body[data-role="admin"] #root #main button[data-schedule].crud-add {
+  background: #dff1ff !important;
+  border-color: #b9def3 !important;
+  color: #315d73 !important;
+}
+body[data-role="admin"] #root #main button#bankAction.crud-add:hover,
+body[data-role="admin"] #root #main button#bankSchedule.crud-add:hover,
+body[data-role="admin"] #root #main button[data-schedule].crud-add:hover {
+  background: #dff1ff !important;
+  border-color: #b9def3 !important;
+  color: #315d73 !important;
+}
 </style>
 </body>
 </html>
