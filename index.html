@@ -9203,7 +9203,7 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
     const isStaff = () => ['dosen', 'kaprodi'].includes(user?.role);
     const isEssay = q => ['ESAI', 'ESSAY'].includes(str(q?.type ?? q?.Jenis_Soal).toUpperCase());
     const resultFinal = v => !!v && str(v.Status).toUpperCase() !== 'NONAKTIF' && (['DINILAI', 'FINAL', 'SELESAI_DINILAI'].includes(str(v.Status_Penilaian).toUpperCase())) && v.Nilai_Akhir !== null && v.Nilai_Akhir !== '' && v.Nilai_Akhir !== undefined && Number.isFinite(Number(v.Nilai_Akhir));
-    const API_URL = "https://script.google.com/macros/s/AKfycbx4AcaWen0YQd5BuRg1Nivv9rDvteNP0xyKukYu4Ygh0bYZT50nz4W5MSTdVtraCrDWZQ/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyAAFUityAg82FYlZvFLC8M8VrekgQTQmWK5PuZ9sKj0uF2Gyiq5XfIxjWYB8k2QFdzRg/exec";
     let user = null, page = 'Dashboard', filter = '', query = '', active = null, idx = 0, interval = null;
     let prodis = [], students = [], courses = [], questions = [], sessions = [], raw = {}, offset = 0, saving = false, finishing = false;
     const now = () => Date.now() + offset;
@@ -9254,6 +9254,30 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
     let adminResultCourse = ''; // Filter mata kuliah pada Rekap Nilai Biro Akademik.
     let pendingStart = '', autoSaveTimer = null, autoSavePromise = null, retryCount = 0, saveDue=0;
 
+    // SecureStorage is scoped to the Telegram bot and survives WebView reloads.
+    const TG_SESSION_KEY='exora_session_v2';
+    let secureQueue=Promise.resolve();
+    function secureSessionStore(){
+      try{const tg=window.Telegram?.WebApp;return tg?.initData&&tg.isVersionAtLeast('9.0')?tg.SecureStorage:null;}catch(e){return null;}
+    }
+    function secureCall(method,...args){
+      return new Promise(resolve=>{
+        const store=secureSessionStore();if(!store||typeof store[method]!=='function'){resolve(null);return;}
+        const timer=setTimeout(()=>resolve(null),3500);
+        try{store[method](...args,(error,value)=>{clearTimeout(timer);resolve(error?null:value);});}catch(e){clearTimeout(timer);resolve(null);}
+      });
+    }
+    function queueSecure(method,...args){
+      secureQueue=secureQueue.then(()=>secureCall(method,...args)).catch(()=>null);
+      return secureQueue;
+    }
+    async function readSecureSession(){
+      // The viewport bridge loads the Telegram SDK asynchronously.
+      const sdk=document.querySelector('script[src="https://telegram.org/js/telegram-web-app.js"]');
+      if(!window.Telegram?.WebApp&&sdk)await new Promise(resolve=>{const t=setTimeout(resolve,1800);const done=()=>{clearTimeout(t);resolve();};sdk.addEventListener('load',done,{once:true});sdk.addEventListener('error',done,{once:true});});
+      const value=await secureCall('getItem',TG_SESSION_KEY);
+      try{const saved=JSON.parse(value||'null');return saved?.token&&(!saved.expiresAt||Number(saved.expiresAt)>Date.now())?saved:null;}catch(e){return null;}
+    }
     function parseBrowserStorage(storage,key) {
       try { return JSON.parse(storage.getItem(key) || 'null'); } catch (e) { return null; }
     }
@@ -9281,12 +9305,13 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
         const minimal={...navigation,bankDraft:null,grade:grade?{id:grade.id,version:grade.version,editing:false,dirty:false}:null,modal:null,
           backupOnly:true,hadDraft:!!(bankDraft||modal||grade?.dirty)};
         try { localStorage.setItem(key,JSON.stringify(minimal)); backup=true; } catch(e){}
+        if(secureSessionStore()){queueSecure('setItem',TG_SESSION_KEY,JSON.stringify(minimal));backup=true;}
       }
       return primary||backup;
     }
     function removeStorage(key) {
       try { sessionStorage.removeItem(key); } catch (e) {}
-      if(key===STORAGE_KEY)try { localStorage.removeItem(key); } catch(e){}
+      if(key===STORAGE_KEY){try { localStorage.removeItem(key); } catch(e){} if(secureSessionStore())queueSecure('removeItem',TG_SESSION_KEY);}
     }
     function examKey(sid) { return STORAGE_KEY + ':exam:' + user.id + ':' + sid; }
     function rememberExam() {
@@ -9730,6 +9755,7 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
         }
       } catch(e) {}
       login();
+      await secureQueue;
       if(logoutConfirmed)uiAlert('Anda berhasil keluar dari sistem.','Sesi berakhir');
       else uiAlert('Anda sudah keluar dari perangkat ini, tetapi server belum mengonfirmasi pengakhiran sesi.','Sesi lokal berakhir');
       }finally{logoutPending=false;if(quit){quit.disabled=false;quit.removeAttribute('aria-busy');}}
@@ -9933,6 +9959,7 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
           bankKode = '';
           bankDirty = false;
           rememberPage();
+          await secureQueue;
           root.innerHTML=loadingSkeleton('Mengambil data akademik…');
           await reload();
           // After token expiry, restore an unfinished exam only from a verified server session.
@@ -10379,7 +10406,7 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
         if(tg?.initData){
           const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=reject;reader.readAsDataURL(blob);});
           await api('sendRecapTelegram',{initData:tg.initData,base64,fileName});
-          uiAlert('File Excel telah dikirim ke chat bot Telegram. Buka chat bot untuk mengunduhnya.');
+          uiAlert('File rekap nilai dalam format Excel telah berhasil dikirimkan ke bot Telegram EXORA, silakan buka chat bot untuk mengunduh file tersebut.','Rekap Nilai Berhasil Diunduh!');
           return;
         }
 
@@ -11599,7 +11626,8 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
       modalValues=values;
     }
     async function restorePortal(){
-      const saved=readStorage(STORAGE_KEY);
+      let saved=readStorage(STORAGE_KEY);
+      if(!saved?.token){root.innerHTML=loadingSkeleton('Memulihkan sesi…');saved=await readSecureSession();}
       if(!saved?.token){login();return;}
       restoring=true;
       document.body.dataset.role='login';
@@ -11647,6 +11675,8 @@ body[data-role="admin"] #root #main .admin-review-toolbar.admin-review-toolbar-r
         }
       }finally{restoring=false;rememberPage();}
     }
+    const sessionSdk=document.querySelector('script[src="https://telegram.org/js/telegram-web-app.js"]');
+    sessionSdk?.addEventListener('load',()=>{if(user?.token&&!restoring){lastPageSnapshot='';rememberPage();}},{once:true});
     restorePortal();
     setInterval(()=>{refreshTimeGreeting();if(user&&!active&&!gradingEdit&&!bankDirty)syncInBackground();},20000+Math.floor(Math.random()*10000));
 
