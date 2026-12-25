@@ -9226,7 +9226,7 @@ body[data-role=student] .ex-photo{position:relative;display:inline-flex;align-it
     const isStaff = () => ['dosen', 'kaprodi'].includes(user?.role);
     const isEssay = q => ['ESAI', 'ESSAY'].includes(str(q?.type ?? q?.Jenis_Soal).toUpperCase());
     const resultFinal = v => !!v && str(v.Status).toUpperCase() !== 'NONAKTIF' && (['DINILAI', 'FINAL', 'SELESAI_DINILAI', 'SUDAH_DINILAI'].includes(str(v.Status_Penilaian).toUpperCase())) && v.Nilai_Akhir !== null && v.Nilai_Akhir !== '' && v.Nilai_Akhir !== undefined && Number.isFinite(Number(v.Nilai_Akhir));
-    const API_URL = "/api";
+    const API_URL = "/api"; // API served by the same Express origin
     let user = null, page = 'Dashboard', filter = '', query = '', active = null, idx = 0, interval = null;
     let prodis = [], students = [], courses = [], questions = [], sessions = [], raw = {}, offset = 0, saving = false, finishing = false;
     const now = () => Date.now() + offset;
@@ -9445,7 +9445,7 @@ body[data-role=student] .ex-photo{position:relative;display:inline-flex;align-it
       let r;
       const readOnly=['dashboard','adminDashboard','gradingDashboard','getGrading','sessionInfo'].includes(action);
       let timeout=null;
-      const controller=readOnly&&typeof AbortController!=='undefined'?new AbortController():null;
+      const controller=(readOnly||action==='login')&&typeof AbortController!=='undefined'?new AbortController():null;
       const transport=(async()=>{
       if (false) {
         return await new Promise((resolve, reject) => google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).cbt(action, p));
@@ -9457,12 +9457,19 @@ body[data-role=student] .ex-photo{position:relative;display:inline-flex;align-it
           body: JSON.stringify({ ...p, action }),
           redirect: 'follow',...(controller?{signal:controller.signal}:{})
         });
-        if (!res.ok) throw Error('Server tidak dapat diakses.');
-        return await res.json();
+        const contentType=res.headers.get('content-type')||'';
+        if(contentType.includes('application/json')){
+          const result=await res.json();
+          if(!res.ok)throw Error(result.message||`Server merespons dengan HTTP ${res.status}.`);
+          return result;
+        }
+        if(res.status===404||res.status===405||res.ok)throw Error('Alamat Mini App tidak terhubung ke API EXORA. Gunakan URL Web Service backend.');
+        if([502,503,504].includes(res.status))throw Error('Server sedang tidak tersedia. Coba masuk kembali sebentar lagi.');
+        throw Error(`Server merespons dengan HTTP ${res.status}.`);
       }
       })();
       try{
-        if(readOnly)r=await Promise.race([transport,new Promise((_,reject)=>{timeout=setTimeout(()=>{reject(Error('Server belum merespons. Silakan coba muat data kembali.'));if(controller)controller.abort();},45000);})]);
+        if(readOnly||action==='login')r=await Promise.race([transport,new Promise((_,reject)=>{timeout=setTimeout(()=>{reject(Error('Server belum merespons. Silakan coba muat data kembali.'));if(controller)controller.abort();},action==='login'?90000:45000);})]);
         else r=await transport;
       }finally{if(timeout!==null)clearTimeout(timeout);}
       if (r.status !== 'success') throw Error(r.message || 'Permintaan gagal.');
