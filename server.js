@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
 import express from 'express';
 import pg from 'pg';
 import ExcelJS from 'exceljs';
@@ -8,10 +10,14 @@ const app=express(), pool=new pg.Pool({connectionString:process.env.DATABASE_URL
 const q=async(sql,args=[]) => (await pool.query(sql,args)).rows;
 const roles={admin:'BA',student:'MAHASISWA',dosen:'DOSEN',kaprodi:'KAPRODI'};
 const hash=t=>createHash('sha256').update(t).digest('hex');
-const sessions=new Map(); // single-process pilot; replace with persistent session store before production
+// Persistent, revocable sessions shared by all Vercel instances.
+let sessionReady;
+function ensureSessions(){return sessionReady ||= pool.query(`CREATE TABLE IF NOT EXISTS exora_web_sessions (token_hash text PRIMARY KEY, uid bigint NOT NULL, role text NOT NULL, expires_at timestamptz NOT NULL, telegram_id bigint)` ).catch(e=>{sessionReady=null;throw e;});}
+app.set('trust proxy', 1); // Vercel reverse proxy
 app.use(express.json({limit:'2mb'}));
-app.use(express.static('public'));
-app.get('/health',async(req,res)=>{try{await q('SELECT 1');res.json({ok:true});}catch{res.status(503).json({ok:false});}});
+const publicDir=path.join(path.dirname(fileURLToPath(import.meta.url)),'public');
+app.use(express.static(publicDir,{setHeaders(res,file){if(file.endsWith('.html'))res.setHeader('Cache-Control','no-store');}}));
+app.get(['/health','/api/health'],async(req,res)=>{try{await q('SELECT 1');res.json({ok:true});}catch{res.status(503).json({ok:false});}});
 const fail=(message)=>{throw new Error(message)};
 async function profile(id,role){
  const r=roles[role]; if(!r)fail('Role tidak valid.');
@@ -66,16 +72,17 @@ async function exportRecap(u,p){
  if(p.initData){const chat=telegramId(p.initData);if(u.telegramId!==chat)fail('Sesi Telegram berbeda. Masuk kembali.');const form=new FormData();form.set('chat_id',String(chat));form.set('document',new Blob([buffer]),fileName);const response=await fetch(`https://api.telegram.org/bot${process.env.BOT_TOKEN}/sendDocument`,{method:'POST',body:form});const result=await response.json();if(!result.ok)fail('Pengiriman gagal. Buka chat bot dan tekan Start.');return {sent:true};}
  return {fileName,base64:buffer.toString('base64')};
 }
-app.post('/api',rateLimit({windowMs:60000,limit:120}),async(req,res)=>{try{
- const p=req.body;let data;
+app.get(['/api','/api/exora'],(req,res)=>res.json({status:'success',service:'EXORA'}));
+app.post(['/api','/api/exora'],rateLimit({windowMs:60000,limit:120,handler:(req,res)=>res.status(429).json({status:'error',message:'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.'})}),async(req,res)=>{try{
+ const p=req.body||{};let data;
  if(p.action==='login'){
   if(!roles[p.role]||typeof p.password!=='string'||p.password.length>72)fail('Login tidak valid.');
   const [r]=await q('SELECT id FROM users WHERE username=$1 AND is_active AND password_hash=crypt($2,password_hash)',[String(p.id),p.password]);if(!r)fail('NIP/NIM atau password salah.');
   const u=await profile(r.id,p.role), token=randomBytes(32).toString('hex');const telegramIdValue=p.initData?telegramId(p.initData):null;
-  sessions.set(hash(token),{uid:r.id,role:p.role,expires:Date.now()+8*3600000,telegramId:telegramIdValue});await q('UPDATE users SET last_login=NOW() WHERE id=$1',[r.id]);data={...publicProfile(u),token};
+  await ensureSessions();await q('DELETE FROM exora_web_sessions WHERE expires_at<=NOW()');await q('UPDATE users SET last_login=NOW() WHERE id=$1',[r.id]);await q("INSERT INTO exora_web_sessions(token_hash,uid,role,expires_at,telegram_id) VALUES($1,$2,$3,NOW()+interval '8 hours',$4)",[hash(token),r.id,p.role,telegramIdValue]);data={...publicProfile(u),token};
  }else{
-  const key=hash(String(p.token||'')),s=sessions.get(key);if(!s||s.expires<Date.now()){sessions.delete(key);fail('Sesi login berakhir');}const u={...await profile(s.uid,s.role),telegramId:s.telegramId};
-  if(p.action==='logout'){sessions.delete(key);data={};}
+  await ensureSessions();const key=hash(String(p.token||''));const [s]=await q('SELECT uid,role,telegram_id FROM exora_web_sessions WHERE token_hash=$1 AND expires_at>NOW()',[key]);if(!s)fail('Sesi login berakhir');const u={...await profile(s.uid,s.role),telegramId:s.telegram_id==null?null:Number(s.telegram_id)};
+  if(p.action==='logout'){await q('DELETE FROM exora_web_sessions WHERE token_hash=$1',[key]);data={};}
   else if(p.action==='sessionInfo')data=publicProfile(u);
   else if(p.action===({admin:'adminDashboard',student:'dashboard',dosen:'gradingDashboard',kaprodi:'gradingDashboard'}[u.role]))data=await dashboard(u);
   else if(p.action==='exportRecap')data=await exportRecap(u,p);
@@ -83,5 +90,6 @@ app.post('/api',rateLimit({windowMs:60000,limit:120}),async(req,res)=>{try{
  }
  res.json({status:'success',data});
 }catch(e){console.error('API error:',e.code||e.message);res.json({status:'error',message:e.code?'Terjadi kesalahan database.':e.message});}});
-setInterval(()=>{for(const [k,v] of sessions)if(v.expires<Date.now())sessions.delete(k);},60000).unref();
-app.listen(process.env.PORT||3000,'0.0.0.0');
+app.use((err,req,res,next)=>{console.error('HTTP error:',err.code||err.name);if(res.headersSent)return next(err);res.status(err.status||500).json({status:'error',message:'Permintaan tidak dapat diproses oleh server.'});});
+export default app;
+if(!process.env.VERCEL && process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) app.listen(process.env.PORT||3000,'0.0.0.0');
