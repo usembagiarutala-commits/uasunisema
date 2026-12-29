@@ -10842,8 +10842,8 @@ body[data-role=student] .ex-photo{position:relative;display:inline-flex;align-it
       let html = (r ? '<div class="edit-context"><small>' + esc(x[key]) + '</small><b>' + esc(displayName(x.Nama || x.Nama_Prodi || x.Nama_Matkul))
         + '</b></div>' : '') + input(key, ({Kode_Matkul:'Kode mata kuliah',Kode_Prodi:'Kode program studi',NIM:'NIM'})[key] || key, x[key] || '', 'text', true, !!r);
       if (sheet === 'Akun Mahasiswa') html += input('Nama', 'Nama lengkap', x.Nama) + select('Kode_Prodi', 'Program studi', prodiOptions, x.Kode_Prodi)
-        + input('Password', r ? 'Kata sandi baru (opsional)' : 'Kata sandi', '', 'password', !r);
-      else if (['Akun Dosen','Akun Kaprodi'].includes(sheet)) html += input('Nama','Nama lengkap',x.Nama)+(sheet==='Akun Kaprodi'?select('Kode_Prodi','Program studi',prodiOptions,x.Kode_Prodi):'')+input('Password',r?'Kata sandi baru (opsional)':'Kata sandi','','password',!r);
+        + input('Generasi','Generasi',x.Generasi||5,'number') + input('Password', r ? 'Kata sandi baru (opsional)' : 'Kata sandi', '', 'password', !r);
+      else if (['Akun Dosen','Akun Kaprodi'].includes(sheet)) html += input('Nama','Nama lengkap',x.Nama)+select('Kode_Prodi','Program studi',prodiOptions,x.Kode_Prodi)+input('Password',r?'Kata sandi baru (opsional)':'Kata sandi','','password',!r);
       else if (sheet === 'Program Studi') html += input('Nama_Prodi', 'Nama program studi', x.Nama_Prodi);
       else html += input('Nama_Matkul', 'Nama mata kuliah', x.Nama_Matkul) + select('Kode_Prodi', 'Program studi', prodiOptions, x.Kode_Prodi)
         + input('NIP_Dosen', 'NIP dosen pengampu', x.NIP_Dosen || '', 'text', false);
