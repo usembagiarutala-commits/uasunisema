@@ -9599,6 +9599,7 @@ body[data-role=student] .ex-photo{position:relative;display:inline-flex;align-it
           courseId: str(c.Kode_Matkul),
           courseCode: str(c.Kode_Asli || c.Kode_Matkul),
           nama: c.Nama_Matkul,
+          teacherName: e ? e.Nama_Dosen : c.Nama_Dosen,
           prodi: pname(c.Kode_Prodi),
           prodiCode: str(c.Kode_Prodi),
           durasi: Number(e?.Durasi_Menit || 0),
@@ -11368,7 +11369,7 @@ body[data-role=student] .ex-photo{position:relative;display:inline-flex;align-it
 
     function courseTeacher(c) {
       let o = (raw['Mata Kuliah'] || []).find(r => str(r.Kode_Matkul) === c.courseId);
-      return o?.Nama_Dosen ? displayName(o.Nama_Dosen) : staffName(o?.NIP_Dosen)
+      return c.teacherName ? displayName(c.teacherName) : (!c.scheduled && o?.Nama_Dosen ? displayName(o.Nama_Dosen) : 'Belum ditetapkan')
     }
 
     function staffSessions() {
@@ -14242,6 +14243,18 @@ body[data-role="exam"] > header #top {display:flex!important;align-items:center!
 body[data-role="exam"] > header .exam-profile-icon {display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#dceaff;color:#0755dc;}
 body[data-role="exam"] > header .exam-profile-icon svg {width:23px;height:23px;}
 @media(max-width:480px){body[data-role="exam"] > header #exoraBrand .brand-name{font-size:17px!important;}}
+</style>
+<style id="exora-dosen-header-spacing-final">
+body[data-role="dosen"] > header {position:sticky!important;top:0!important;z-index:20!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;background:#fff!important;border:0!important;border-bottom:1px solid #d4dfef!important;box-shadow:0 3px 10px rgba(28,55,98,.10)!important;width:100%!important;max-width:560px!important;margin:0 auto 6px!important;padding:12px 16px!important;padding-top:calc(12px + env(safe-area-inset-top,0px))!important;min-height:60px!important;height:auto!important;box-sizing:border-box!important;transform:none!important;}
+body[data-role="dosen"] > header #exoraBrand {margin:0!important;padding:0!important;gap:0!important;}
+body[data-role="dosen"] > header #exoraBrand .brand-name {color:#064bd8!important;font-size:23px!important;font-weight:800!important;letter-spacing:-.7px!important;}
+body[data-role="dosen"] > header #exoraBrand :is(img,.brand-mark) {display:none!important;}
+body[data-role="dosen"] #root {width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important;}
+body[data-role="dosen"] #root .shell {max-width:560px!important;margin:0 auto!important;padding:0!important;}
+body[data-role="dosen"] #root #main {max-width:560px!important;margin:0 auto!important;padding:10px 16px 100px!important;}
+body[data-role="dosen"] #root #main > :first-child {margin-top:0!important;}
+body[data-role="dosen"] #root .shell > aside {max-width:560px!important;}
+@media(max-width:767px){body[data-role="dosen"] #root .shell{max-width:560px!important;}}
 </style>
 </body>
 </html>
