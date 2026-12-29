@@ -1,3 +1,4 @@
+import {operations} from './operations.js';
 import 'dotenv/config';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -35,18 +36,19 @@ function scope(u,alias='j'){
  return `EXISTS(SELECT 1 FROM dosen_pengampu dp WHERE dp.dosen_id=$1 AND dp.mata_kuliah_id=${alias}.mata_kuliah_id AND dp.generasi_id=${alias}.generasi_id AND dp.is_active)`;
 }
 const args=u=>u.role==='admin'?[]:[u.role==='kaprodi'?u.prodi_id:u.pid];
+const ops=operations(pool,roles,fail,scope,args);
 async function dashboard(u){
  const a=args(u), where=scope(u), own=u.role==='student'?' AND pe.mahasiswa_id=$1':'';
  const exams=await q(`SELECT j.id::text AS "ID_Ujian",m.id::text AS "Kode_Matkul",to_char(j.waktu_mulai AT TIME ZONE 'Asia/Jakarta','YYYY-MM-DD') AS "Tanggal_Buka",to_char(j.waktu_mulai AT TIME ZONE 'Asia/Jakarta','HH24:MI') AS "Jam_Buka",to_char(j.waktu_selesai AT TIME ZONE 'Asia/Jakarta','YYYY-MM-DD') AS "Tanggal_Tutup",to_char(j.waktu_selesai AT TIME ZONE 'Asia/Jakarta','HH24:MI') AS "Jam_Tutup",j.durasi_menit AS "Durasi_Menit",CASE WHEN j.is_active AND j.status='PUBLISHED' THEN 'AKTIF' ELSE 'NONAKTIF' END AS "Status",(SELECT count(*)::int FROM soal_ujian s WHERE s.jadwal_ujian_id=j.id) AS count FROM jadwal_ujian j JOIN mata_kuliah m ON m.id=j.mata_kuliah_id WHERE ${where} ${u.role==='student'?"AND j.status='PUBLISHED' AND j.is_active":''}`,a);
- const courses=await q(`SELECT m.id::text AS "Kode_Matkul",m.kode_mata_kuliah AS "Kode_Asli",m.nama_mata_kuliah AS "Nama_Matkul",p.kode_prodi AS "Kode_Prodi",CASE WHEN m.is_active THEN 'AKTIF' ELSE 'NONAKTIF' END AS "Status",ARRAY(SELECT d.nip FROM dosen_pengampu dp JOIN dosen d ON d.id=dp.dosen_id WHERE dp.mata_kuliah_id=m.id AND dp.is_active) AS "NIP_Dosen_List" FROM mata_kuliah m JOIN program_studi p ON p.id=m.prodi_id WHERE ${u.role==='admin'?'TRUE':u.role==='kaprodi'?'m.prodi_id=$1':u.role==='dosen'?'EXISTS(SELECT 1 FROM dosen_pengampu dp WHERE dp.mata_kuliah_id=m.id AND dp.dosen_id=$1 AND dp.is_active)':'EXISTS(SELECT 1 FROM peserta_mata_kuliah pm WHERE pm.mata_kuliah_id=m.id AND pm.mahasiswa_id=$1 AND pm.is_active)'}`,a);
+ const courses=await q(`SELECT m.id::text AS "Kode_Matkul",m.sks AS "SKS",m.kode_mata_kuliah AS "Kode_Asli",m.nama_mata_kuliah AS "Nama_Matkul",p.kode_prodi AS "Kode_Prodi",CASE WHEN m.is_active THEN 'AKTIF' ELSE 'NONAKTIF' END AS "Status",ARRAY(SELECT d.nip FROM dosen_pengampu dp JOIN dosen d ON d.id=dp.dosen_id WHERE dp.mata_kuliah_id=m.id AND dp.is_active) AS "NIP_Dosen_List" FROM mata_kuliah m JOIN program_studi p ON p.id=m.prodi_id WHERE ${u.role==='admin'?'TRUE':u.role==='kaprodi'?'m.prodi_id=$1':u.role==='dosen'?'EXISTS(SELECT 1 FROM dosen_pengampu dp WHERE dp.mata_kuliah_id=m.id AND dp.dosen_id=$1 AND dp.is_active)':'EXISTS(SELECT 1 FROM peserta_mata_kuliah pm WHERE pm.mata_kuliah_id=m.id AND pm.mahasiswa_id=$1 AND pm.is_active)'}`,a);
  const prodis=await q(`SELECT kode_prodi AS "Kode_Prodi",nama_prodi AS "Nama_Prodi",CASE WHEN is_active THEN 'AKTIF' ELSE 'NONAKTIF' END AS "Status" FROM program_studi ${u.role==='admin'?'':'WHERE kode_prodi=$1'}`,u.role==='admin'?[]:[u.prodi]);
- const participants=await q(`SELECT pe.id::text AS "ID_Sesi",m.nim AS "NIM",pe.jadwal_ujian_id::text AS "ID_Ujian",CASE WHEN pe.status='SEDANG_MENGERJAKAN' THEN 'MENGERJAKAN' ELSE pe.status END AS "Status",pe.batas_waktu AS "Batas_Waktu",(SELECT count(*)::int FROM soal_ujian s WHERE s.jadwal_ujian_id=j.id) AS "Jumlah_Soal",m.nama_lengkap AS "Nama",ps.kode_prodi AS "Kode_Prodi",n.nilai_pg AS "Nilai_PG",n.nilai_esai AS "Nilai_Esai",n.nilai_akhir AS "Nilai_Akhir",n.status_penilaian AS "Status_Penilaian" FROM peserta_ujian pe JOIN jadwal_ujian j ON j.id=pe.jadwal_ujian_id JOIN mahasiswa m ON m.id=pe.mahasiswa_id JOIN program_studi ps ON ps.id=m.prodi_id LEFT JOIN nilai_ujian n ON n.peserta_ujian_id=pe.id WHERE pe.is_active AND ${where}${own}`,a);
+ const participants=await q(`SELECT pe.id::text AS "ID_Sesi",m.nim AS "NIM",pe.jadwal_ujian_id::text AS "ID_Ujian",CASE WHEN pe.status='SEDANG_MENGERJAKAN' THEN 'MENGERJAKAN' ELSE pe.status END AS "Status",pe.batas_waktu AS "Batas_Waktu",(SELECT count(*)::int FROM soal_ujian s WHERE s.jadwal_ujian_id=j.id) AS "Jumlah_Soal",m.nama_lengkap AS "Nama",ps.kode_prodi AS "Kode_Prodi",n.nilai_pg AS "Nilai_PG",n.nilai_esai AS "Nilai_Esai",n.nilai_akhir AS "Nilai_Akhir",n.status_penilaian AS "Status_Penilaian" FROM peserta_ujian pe JOIN jadwal_ujian j ON j.id=pe.jadwal_ujian_id JOIN mahasiswa m ON m.id=pe.mahasiswa_id JOIN program_studi ps ON ps.id=m.prodi_id LEFT JOIN nilai_ujian n ON n.peserta_ujian_id=pe.id WHERE pe.is_active AND pe.status<>'BELUM_MULAI' AND ${where}${own}`,a);
  const results=participants.filter(x=>x.Status_Penilaian).map(x=>({...x,Status:x.Status_Penilaian}));
  const students=u.role==='admin'?await q(`SELECT m.nim AS "NIM",m.nama_lengkap AS "Nama",p.kode_prodi AS "Kode_Prodi",g.nomor_generasi AS "Generasi",m.status AS "Status" FROM mahasiswa m JOIN program_studi p ON p.id=m.prodi_id JOIN generasi g ON g.id=m.generasi_id`):[...new Map(participants.map(x=>[x.NIM,{NIM:x.NIM,Nama:x.Nama,Kode_Prodi:x.Kode_Prodi}])).values()];
  const staff=u.role==='admin'?await q(`SELECT d.nip AS "NIP",d.nama_lengkap AS "Nama",p.kode_prodi AS "Kode_Prodi",CASE WHEN d.is_active THEN 'AKTIF' ELSE 'NONAKTIF' END AS "Status" FROM dosen d JOIN program_studi p ON p.id=d.prodi_id`):[];
  const heads=u.role==='admin'?await q(`SELECT d.nip AS "NIP",d.nama_lengkap AS "Nama",p.kode_prodi AS "Kode_Prodi",CASE WHEN k.is_active THEN 'AKTIF' ELSE 'NONAKTIF' END AS "Status" FROM kaprodi k JOIN dosen d ON d.id=k.dosen_id JOIN program_studi p ON p.id=k.prodi_id`):[];
  if(u.role==='student')return {serverNow:Date.now(),prodi:prodis[0],courses,exams,sessions:participants,results,answers:[]};
- return {'Program Studi':prodis,'Mata Kuliah':courses,'Jadwal UAS':exams,'Sesi Ujian':participants,'Hasil Ujian':results,'Akun Mahasiswa':students,'Akun Dosen':staff,'Akun Kaprodi':heads,'Bank Soal':[],'Jawaban Mahasiswa':[]};
+ return {'Program Studi':prodis,'Mata Kuliah':courses,'Jadwal UAS':exams,'Sesi Ujian':participants,'Hasil Ujian':results,'Akun Mahasiswa':students,'Akun Dosen':staff,'Akun Kaprodi':heads,'Bank Soal':u.role==='admin'?await ops.bankRows(q):[],'Jawaban Mahasiswa':[]};
 }
 function telegramId(init){
  if(!process.env.BOT_TOKEN)fail('BOT_TOKEN belum dikonfigurasi.');
@@ -86,10 +88,10 @@ app.post(['/api','/api/exora'],rateLimit({windowMs:60000,limit:120,handler:(req,
   else if(p.action==='sessionInfo')data=publicProfile(u);
   else if(p.action===({admin:'adminDashboard',student:'dashboard',dosen:'gradingDashboard',kaprodi:'gradingDashboard'}[u.role]))data=await dashboard(u);
   else if(p.action==='exportRecap')data=await exportRecap(u,p);
-  else fail('Fitur ini belum diintegrasikan ke Neon.');
+  else data=await ops.run(u,p);
  }
  res.json({status:'success',data});
-}catch(e){console.error('API error:',e.code||e.message);res.json({status:'error',message:e.code?'Terjadi kesalahan database.':e.message});}});
+}catch(e){console.error('API error:',e.code||e.message);res.json({status:'error',message:e.code==='P0001'?e.message:e.code?'Terjadi kesalahan database ('+e.code+').':e.message});}});
 app.use((err,req,res,next)=>{console.error('HTTP error:',err.code||err.name);if(res.headersSent)return next(err);res.status(err.status||500).json({status:'error',message:'Permintaan tidak dapat diproses oleh server.'});});
 export default app;
 if(!process.env.VERCEL && process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) app.listen(process.env.PORT||3000,'0.0.0.0');
