@@ -10846,7 +10846,7 @@ body[data-role=student] .ex-photo{position:relative;display:inline-flex;align-it
       else if (['Akun Dosen','Akun Kaprodi'].includes(sheet)) html += input('Nama','Nama lengkap',x.Nama)+select('Kode_Prodi','Program studi',prodiOptions,x.Kode_Prodi)+input('Password',r?'Kata sandi baru (opsional)':'Kata sandi','','password',!r);
       else if (sheet === 'Program Studi') html += input('Nama_Prodi', 'Nama program studi', x.Nama_Prodi);
       else html += input('Nama_Matkul', 'Nama mata kuliah', x.Nama_Matkul) + select('Kode_Prodi', 'Program studi', prodiOptions, x.Kode_Prodi)
-        + input('NIP_Dosen', 'NIP dosen pengampu', x.NIP_Dosen || '', 'text', false);
+        + '<label class="field">Dosen pengampu<select name="NIP_Dosen"><option value="">Belum ditentukan</option>' + (raw['Akun Dosen'] || []).filter(d=>d.Status==='AKTIF').map(d=>'<option value="'+esc(d.NIP)+'" '+(str(d.NIP)===str(x.NIP_Dosen || x.NIP_Dosen_List?.[0] || '')?'selected':'')+'>'+esc(d.Nama+' — '+d.NIP)+'</option>').join('')+'</select></label>';
       html += '<div class="form-status"><label>Status' + (sheet === 'Mata Kuliah' ? ' mata kuliah' : '') + '</label><div class="radio-line">'
         + statusOptions.map(([v, l]) => '<label><input type="radio" name="Status" value="' + v + '" ' + ((x.Status || 'AKTIF') === v ? 'checked' : '') + '>'
         + l + '</label>').join('') + '</div></div>';
